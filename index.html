@@ -592,7 +592,7 @@ function drawCol(){const found=S.lib.monsters.filter(m=>S.collected.includes(m.i
 
 function drawSet(){if(io)return drawIO();if(sub==='skin'&&!edSkin())sub='skins';if(sub==='lang'&&!edLang())sub='';if(sub==='bg'&&!edBg())sub='bgs';if(sub)return{skins:drawSkins,skin:drawSkin,lang:drawLang,bgs:drawBgs,bg:drawBg,clear:drawClear}[sub]();const hrs=v=>[...Array(24)].map((_,i)=>`<option value="${i}"${i===v?' selected':''}>${i}:00</option>`).join('');$('v-set').innerHTML=`<h2>Settings</h2><div class="card"><h3>Look and language</h3><div class="tools"><button data-do="skins">${pic('gear')}Skins</button><button data-do="bgs">${pic('pic')}Backgrounds</button></div><div class="find"><label>Language<select id="s-lang" data-ch="lang">${opts([['','English'],...S.langs.map(l=>[l.id,l.name])],S.lang)}</select></label>${curLang()?ib('edit','Edit this language','langedit'):''}${ib('plus','New language','langnew')}</div></div><div class="card"><div class="row"><label>Sleeps from<select id="s-from" data-set="sleepFrom">${hrs(S.sleepFrom)}</select></label><label>Wakes at<select id="s-to" data-set="sleepTo">${hrs(S.sleepTo)}</select></label></div>
  <label>Sprite animation speed<select id="s-fps" data-set="fps">${FPS.map(v=>`<option value="${v}"${v===fps()?' selected':''}>${v} frames a second</option>`).join('')}</select></label><label>Sprites face<select id="s-face" data-ch="allface">${opts([['right','Right'],['left','Left']],S.face==='left'?'left':'right')}</select></label><label>Sprite size<select id="s-size" data-ch="sprsize">${opts([['1','Original'],['2','Double'],['fit','Fill the screen']],['2','fit'].includes(S.size)?S.size:'1')}</select></label></div>
- ${alertCard()}
+ ${installCard()}${alertCard()}
  <div class="card"><h3>Creator</h3>${field("s-creator","Your creator name",S.creator,"creator","maxlength=24")}<p class="small">It starts the ID of every new monster and tree you make, such as ${esc(slug(S.creator))}/dragon/7k2f9a. IDs you already have stay the same.</p></div>
  <div class="card"><h3>Files</h3><p class="small">${esc(where)}. Your sprites stay on this device, so back up before changing phones.</p><div class="tools"><button class="main" data-do="export">${pic('down')}Back up everything</button><button data-do="ioopenout">${pic('list')}Export some</button><label class="file">${pic('upl')}Import<input id="imp" type="file"></label></div>
  ${backupText?`<label>File text<input id="bt" readonly value="${esc(backupText)}"></label><button data-do="copytext">Copy file text</button>`:''}${undoIO?`<div><button data-do="ioundo">${pic('undo')}${sure==='ioundo'?'Tap again: this goes back to before the import':'Undo the last import'}</button></div>`:''}${pasteOn?'<label>Paste the file text here<input id="pasted" autocomplete="off"></label>':'<div><button class="link" data-do="pastebox">Import from copied text</button></div>'}
@@ -923,6 +923,17 @@ Object.assign(CH,{skin(v,d){const k=edSkin();if(d.k==='shape')k.layout=null;k[d.
 // ---------- Localization: every phrase is looked up by its English text, with {1}, {2} for the parts that change. ----------
 // A language is {id, name, creator, rtl, words: {English: translation}}. Anything missing stays in English.
 const WORDS=`Meal
+Shortcut
+Add to home screen
+Add to desktop
+Shortcut added
+Open this page in Safari, tap the Share button, then Add to Home Screen.
+Open the browser menu (three dots), then tap Add to Home screen or Install app.
+In Safari, open the File menu, then choose Add to Dock.
+Make the Firefox window smaller, then drag the icon left of the web address onto your desktop.
+Open the browser menu (three dots). In Chrome choose Cast, save and share, then Install page as app. In Edge choose Apps, then Install this site as an app.
+The shortcut starts with an empty save. Back up everything first, then import that file in the shortcut.
+If that is missing, v-tama may already be installed on this device.
 Treat
 Play
 Clean
@@ -1712,6 +1723,17 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,v=t.value;if
  let again=false;if(d.ch)again=CH[d.ch](v,d,t);else if(d.set){S[d.set]=+v;if(d.set==='speed'&&S.speed===1)S.clock=Date.now()}else return;$('eggs').dataset.on='';save();drawPet();if(again)setTimeout(view==='set'?drawSet:view==='farm'?drawFarm:drawBuild)});
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.ch==='skin'&&e.target.type==='color'&&edSkin()){edSkin()[d.k]=e.target.value;wear($('edshell'),edSkin());return}if(e.target.id==='f-find'){find=e.target.value;drawList()}});
 function catchUp(){const at=S.log.length?S.log.at(-1):null,n=advance(S,Date.now());if(n){const i=at?S.log.lastIndexOf(at):-1,l=S.log.slice(i+1).map(x=>x.m);awayNote=(n>=DAY?'You were gone a while, so time stopped after 24 hours.\n':'')+(l.length?l.join('\n'):'All quiet.');save()}return n}
+// ---------- Shortcut: Chrome and Edge let the page open the install window; elsewhere the button shows the steps. ----------
+let installAsk=null,installMsg='',installHelp=false;
+const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const INSTALLED=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const redrawSet=()=>{if(view==='set'&&!sub&&!io)drawSet()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installAsk=e;redrawSet()});
+addEventListener('appinstalled',()=>{installAsk=null;installHelp=false;installMsg='Shortcut added';redrawSet()});
+const STEPS={"ios": "Open this page in Safari, tap the Share button, then Add to Home Screen.", "android": "Open the browser menu (three dots), then tap Add to Home screen or Install app.", "safari": "In Safari, open the File menu, then choose Add to Dock.", "firefox": "Make the Firefox window smaller, then drag the icon left of the web address onto your desktop.", "desktop": "Open the browser menu (three dots). In Chrome choose Cast, save and share, then Install page as app. In Edge choose Apps, then Install this site as an app."};
+function installWay(){const u=navigator.userAgent;return PHONE?/Android/i.test(u)?'android':'ios':/Firefox/.test(u)?'firefox':/Safari/.test(u)&&!/Chrome|Chromium|Edg/.test(u)?'safari':'desktop'}
+function installCard(){if(!HOSTED||INSTALLED())return'';const w=installWay();return`<div class="card"><h3>Shortcut</h3><div class="tools"><button data-do="install">${pic('down')}${PHONE?'Add to home screen':'Add to desktop'}</button></div>${installMsg?`<p class="small" role="status">${esc(installMsg)}</p>`:''}${installHelp?`<p class="small" role="status">${STEPS[w]}</p>${w==='ios'||w==='safari'?`<p class="small">The shortcut starts with an empty save. Back up everything first, then import that file in the shortcut.</p>`:w==='firefox'?'':`<p class="small">If that is missing, v-tama may already be installed on this device.</p>`}`:''}</div>`}
+DO.install=()=>{installMsg='';const a=installAsk;if(!a){installHelp=true;return}installAsk=null;installHelp=false;a.prompt().catch(()=>{installHelp=true;redrawSet()})};
 // ---------- Alerts: the game works out ahead of time when the creature will need you. ----------
 // Permission belongs to one browser, so this setting is kept beside the save, not inside it.
 const HOSTED=!!document.querySelector('link[rel=manifest]');

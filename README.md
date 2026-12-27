@@ -6,7 +6,9 @@ A virtual pet game that runs in your browser. Hatch an egg, then feed, play with
 
 **Play:** https://stavsaad.github.io/v-tama/
 
-## Install it on a phone
+## Install it on a phone or computer
+
+Use **Settings > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps. By hand:
 
 - **Android (Chrome):** open the link, then menu > Add to Home screen > Install.
 - **iPhone (Safari):** open the link, then Share > Add to Home Screen.
