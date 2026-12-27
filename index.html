@@ -69,6 +69,7 @@ button.act{height:auto}
 .phrase{padding:10px 0;border-top:1.5px solid color-mix(in srgb,var(--line) 45%,transparent)}.phrase:first-child{border:0;padding-top:0}.phrase span{font-weight:400;overflow-wrap:anywhere}[dir=rtl] header.bar>.ib:first-child .px{transform:scaleX(-1)}
 #mwarn{width:min(340px,calc(100% - 32px));margin:auto;padding:20px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}#mwarn[open]{display:grid;gap:12px}#mwarn::backdrop{background:#0008}#mw-more{white-space:pre-line;overflow-wrap:anywhere;user-select:text;margin:0}#mw-more:empty{display:none}
 #mbusy{width:min(320px,calc(100% - 32px));margin:auto;padding:20px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:center}#mbusy[open]{display:grid;gap:10px;justify-items:center}#mbusy::backdrop{background:#0008}#mbusy progress{width:100%;height:12px;accent-color:var(--hot)}#mb-pct{min-height:1.4em}.spin{width:36px;height:36px;border:5px solid color-mix(in srgb,var(--line) 35%,transparent);border-top-color:var(--hot);border-radius:50%;animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+#mtut{width:min(400px,calc(100% - 24px));max-height:calc(100dvh - 24px - var(--st) - var(--sb));margin:auto;padding:12px 16px 16px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}#mtut[open]{display:flex;flex-direction:column;gap:10px}#mtut button{-webkit-tap-highlight-color:transparent}#mtut::backdrop{background:#0008}#mt-body{display:grid;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}.tstep{grid-area:1/1;visibility:hidden;display:grid;gap:14px;align-content:start}.tstep.on{visibility:visible}.tstep h2{outline:0;font-size:26px}.trow{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}.trow p>*{display:block}.trow span{font-size:15px;line-height:1.4}.ti{width:44px;height:44px;display:grid;place-items:center;color:var(--shell)}.ti .px{width:27px;height:27px}.ti img:not(.px){width:44px;height:44px;object-fit:contain}.ti.dev{border-radius:50%;background:var(--btn);color:var(--bicon);border:4px solid var(--shell-c)}.ring .ti.dev{background:var(--shell-c);box-shadow:inset 0 0 0 2px var(--btn)}.ti.dev .px{width:20px;height:20px}.tfoot{display:flex;gap:8px}.tfoot button{flex:1}
 #mfind{position:fixed;inset:calc(8px + var(--st)) 0 auto;width:min(544px,calc(100% - 16px));max-width:none;height:min(640px,calc(var(--vvh,100dvh) - 16px - var(--st) - var(--sb)));max-height:none;margin:0 auto;padding:10px 12px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}#mfind[open]{display:flex;flex-direction:column;gap:8px}#mfind::backdrop{background:#0008}#mfind .seek{flex:1}#mf-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:2px}
 .hit{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;text-align:start;border-color:transparent;background:none;color:inherit;padding:4px 8px;min-height:54px}.hit img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}.hit span{overflow-wrap:anywhere}.hit .small{font-weight:400;max-width:120px;text-align:end}.hit[aria-current]{border-color:var(--hot)}
 button.mpick{display:flex;justify-content:space-between;width:100%;text-align:start;background:var(--card)}.mpick>span:not(.vh){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpick .px{opacity:.7}.next .mpick{flex:1}
@@ -115,7 +116,7 @@ img.px{object-fit:contain}.act.pic i{background:var(--im) center/100% 100% no-re
 <div class="card" id="info"></div><div class="card" id="eggs"></div></section>
 <section id="v-mon" hidden></section><section id="v-farm" hidden></section><section id="v-col" hidden></section><section id="v-life" hidden></section><section id="v-arena" hidden></section><section id="v-set" hidden></section>
 </main>
-<nav id="nav"></nav><dialog id="mwarn" role="alertdialog" aria-labelledby="mw-text"><b id="mw-text"></b><p id="mw-more" class="small" data-raw></p><button class="main">OK</button></dialog><dialog id="mbusy" aria-labelledby="mb-text"><i class="spin" aria-hidden="true"></i><b id="mb-text" role="status"></b><progress id="mb-bar" max="1" aria-labelledby="mb-text"></progress><span id="mb-pct" class="small"></span><span class="small">Keep this page open.</span></dialog><dialog id="mfind" aria-label="Find a monster"></dialog>
+<nav id="nav"></nav><dialog id="mwarn" role="alertdialog" aria-labelledby="mw-text"><b id="mw-text"></b><p id="mw-more" class="small" data-raw></p><button class="main">OK</button></dialog><dialog id="mbusy" aria-labelledby="mb-text"><i class="spin" aria-hidden="true"></i><b id="mb-text" role="status"></b><progress id="mb-bar" max="1" aria-labelledby="mb-text"></progress><span id="mb-pct" class="small"></span><span class="small">Keep this page open.</span></dialog><dialog id="mtut" aria-label="Tutorial"></dialog><dialog id="mfind" aria-label="Find a monster"></dialog>
 <script>
 // ---------- Roster: the starter family. Everything here can be edited in the game. ----------
 const STARTER={formatVersion:1,name:"Kiln family",stages:[
@@ -347,7 +348,7 @@ const stat=(k,label,v)=>`<span class="stat" title="${label}">${pic(k)}<span clas
 const stats=p=>`<div class="stats">${stat('power','Power',+p.power)}${stat('guard','Guard',+p.guard)}${stat('speed','Speed',+p.speed)}${stat('bond','Bond',+p.bond)}${p.mistakes===undefined?'':stat('miss','Care mistakes',+p.mistakes)+stat('train','Trainings',+p.trainings)+(p.wins===undefined?'':stat('battle','Wins',+p.wins))}</div>`;
 let view='pet',sel=null,note='',noteT=0,awayNote='',tickN=0,sure='',backupText='';
 const flash=t=>{note=t;noteT=Date.now()+2500};
-function go(v){if(v!=='arena'){if(B&&!B.done)settle(B,false);B=T=null}if(v!=='pet'){fuseOpen=false;fuseUid=''}view=v;drawNav();for(const k of['pet','mon','farm','col','set','life','arena'])$('v-'+k).hidden=k!==v;drawAll()}
+function go(v){if(v!=='arena'){if(B&&!B.done)settle(B,false);B=T=null}if(v!=='pet'){fuseOpen=false;fuseUid=''}view=v;drawNav();for(const k of['pet','mon','farm','col','set','life','arena'])$('v-'+k).hidden=k!==v;if(v!=='set')tourMsg='';drawAll();askTour(v)}
 // The Build page is there only while developer options are on.
 let navDev=null;
 function drawNav(){const v=view;navDev=!!S.dev;$('nav').innerHTML=(uiOn()&&uiSkin().ui?.order||Object.keys(NAVS)).map(k=>[k,...NAVS[k]]).filter(([k])=>k!=='mon'||S.dev).map(([k,l,p])=>`<button id="n-${k}" data-go="${k}"${k===(v==='arena'?'pet':v==='life'?lifeOf==='pet'?'pet':'farm':v)?' aria-current="page"':''}>${pic(p)}${l}</button>`).join('')}
@@ -435,7 +436,7 @@ async function clearNow(w){const all=w.has('all'),has=k=>all||w.has(k),keep=k=>/
  if(has('farm')){S.retired=[];S.past=[];if(S.pet)delete S.pet.fused;S.history=[];S.farms=n.farms;S.home=n.home;S.log=[];S.collected=S.pet?[...S.pet.path]:[];farm=who=pick=null}
  if(has('mons')){S.lib=n.lib;for(const k of Object.keys(sprites))if(!keep(k))delete sprites[k];S.collected=S.collected.filter(i=>mon(S,i));S.treeSkins={}}
  if(has('look')){Object.assign(S,{skins:n.skins,skin:n.skin,treeSkins:{},langs:[],lang:'',bgs:[],bg:'yard'});for(const k of Object.keys(sprites))if(keep(k))delete sprites[k];for(const f of S.farms)if(!LAND[f.bg])f.bg='yard'}
- if(all){S=n;S.wipe=1;sprites={};await kv('readwrite',s=>{for(const k of['save-before-update2','sprites-before-update2','save-before-update10','save-before-update11','save-before-update13','save-before-update15','save-before-update14','save-unreadable'])s.delete(k);return s.get('save')}).catch(()=>{})}
+ if(all){tours={};keepTours();S=n;S.wipe=1;sprites={};await kv('readwrite',s=>{for(const k of['save-before-update2','sprites-before-update2','save-before-update10','save-before-update11','save-before-update13','save-before-update15','save-before-update14','save-unreadable'])s.delete(k);return s.get('save')}).catch(()=>{})}
  undoIO=null;backupText=awayNote='';wipe=new Set;wipeStep=0;thumbs.clear();sel=tsel=nsel=lsel=trsel=ped=sheet=lifeOf=null;await saveSprites().catch(()=>{});save();if(all)wipeOld();setLang()}
 // The safety copy that update 2 made in the account goes too, now or the next time the account can be reached.
 let cloud=null;async function wipeOld(){if(!S.wipe||!cloud)return;try{await cloud.doc('save/before-update2').delete();delete S.wipe;save()}catch{}}
@@ -691,6 +692,7 @@ function drawSet(){if(io)return drawIO();if(sub==='skin'&&!edSkin())sub='skins';
  <label>Sprite animation speed<select id="s-fps" data-set="fps">${FPS.map(v=>`<option value="${v}"${v===fps()?' selected':''}>${v} frames a second</option>`).join('')}</select></label><label>Sprites face<select id="s-face" data-ch="allface">${opts([['right','Right'],['left','Left']],S.face==='left'?'left':'right')}</select></label><label>Sprite size<select id="s-size" data-ch="sprsize">${opts([['1','Original'],['2','Double'],['fit','Fill the screen']],['2','fit'].includes(S.size)?S.size:'1')}</select></label></div>
  ${soundCard()}<div class="card"><h3>Album</h3><label class="tick"><input type="checkbox" id="s-hints" data-ch="hints"${S.hints!==false?' checked':''}>Show hints in the album</label><p class="small">A hint tells how to reach a monster you have not found. It is written from the evolution conditions.</p></div>
  ${installCard()}${alertCard()}
+ ${tourCard()}
  <div class="card"><h3>Creator</h3>${field("s-creator","Your creator name",S.creator,"creator","maxlength=24")}<p class="small">It starts the ID of every new monster and tree you make, such as ${esc(slug(S.creator))}/dragon/7k2f9a. IDs you already have stay the same.</p></div>
  <div class="card"><h3>Files</h3><p class="small">${esc(where)}. Your sprites stay on this device, so back up before changing phones.</p><div class="tools"><button class="main" data-do="export">${pic('down')}Back up everything</button><button data-do="ioopenout">${pic('list')}Export some</button><label class="file">${pic('upl')}Import<input id="imp" type="file"></label></div>${fileMsg?`<p role="alert"><b>${esc(fileMsg)}</b></p>`:''}
  ${backupText?`<label>File text<input id="bt" readonly value="${esc(backupText)}"></label><button data-do="copytext">Copy file text</button>`:''}${undoIO?`<div><button data-do="ioundo">${pic('undo')}${sure==='ioundo'?'Tap again: this goes back to before the import':'Undo the last import'}</button></div>`:''}${pasteOn?'<label>Paste the file text here<input id="pasted" autocomplete="off"></label>':'<div><button class="link" data-do="pastebox">Import from copied text</button></div>'}
@@ -2108,6 +2110,75 @@ Alerts are on
 {1} is hungry
 {1} is unhappy
 {1} is sick
+Raise your pet
+Tap one under the device. It hatches by itself.
+Look in three times a day
+Feed it, play with it and clean up. A short visit is enough.
+Time never waits
+It goes on while the game is closed, for up to 24 hours.
+Watch the three bars
+Falls slowly. A full bar lasts about 12 hours.
+Falls just as fast. Playing and treats fill it.
+Comes back by itself. Training and battles use it.
+An hour with no food, no mood or a sickness counts as one.
+Care for it
+Fills food and makes your bond stronger.
+Lifts mood and makes your bond stronger.
+Lifts mood twice as much, but too many weaken your bond.
+Clears the mess. Too much mess makes your pet sick.
+Cures a sick pet.
+Make it stronger
+Raises Power, Guard or Speed. Uses energy.
+Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.
+Shows up when your pet can fuse with one from your farm. That one is used up.
+Other buttons
+Stops time until you tap it again.
+Goes to the next place. The one it stays in most leaves a memory for later eggs.
+Turns the sound off or on.
+The story of its life so far.
+Growing up
+It evolves by itself
+Care mistakes, training, wins and bond can all change what it becomes.
+It sleeps at night
+The lights go out by themselves, and food and mood stop falling. The youngest pets stay awake.
+It never dies
+At the end it retires to your farm. Good care gives it a longer life.
+Your farm
+A home for retired pets
+A pet moves here at the end of its life. Each farm holds 20.
+Tap a pet
+See its forms, give it a nickname or move it to another farm.
+A pet with a star cannot be used up in a fusion.
+Read everything that happened in its life.
+Look after your farms
+Add as many as you like.
+Change the name and the place, or choose which farm new arrivals go to.
+Move pets
+With two farms or more, select pets and move them together.
+Friends matter
+Some pets evolve only if certain friends live on a farm, or by fusing with one.
+Your album
+Every pet you find
+A monster is added when your pet becomes it.
+Tap one you found
+See its picture, stats and notes.
+Not found yet
+These are dark shapes until you raise them. A question mark is a secret.
+Find them all
+Read the hints
+A hint tells what a monster needs, such as good care, training or a friend on a farm.
+Try another way
+Raise the same egg differently, or pick another egg.
+Too easy?
+Turn the hints off in Settings.
+Tutorial
+Tutorials
+Reset tutorials
+Skip
+Back
+Next
+Done. Each one shows again when you open its page.
+The Pet, Farm and Album pages each explain themselves the first time you open them.
 {1} needs cleaning up
 {1} has waited too long for care
 {1} hatched
@@ -2200,10 +2271,38 @@ async function alertsOn(){alertMsg='';if(!('Notification'in window)){alertMsg=AL
  alerts.on=true;if(!await notify({k:'test',m:tr('Alerts are on')})){alerts.on=false;alertMsg=ALERT_NO;return}await keepAlerts();if(swReg)wakeUps()}
 function alertCard(){const l=alerts.on?needsAhead(S).slice(0,4):[];return`<div class="card"><h3>Alerts</h3><label class="tick"><input type="checkbox" id="s-alerts" data-ch="alerts"${alerts.on&&canAlert()?' checked':''}>Tell me when my creature needs care</label>${alertMsg?`<p class="warn" role="status">${esc(alertMsg)}</p>`:''}${alerts.on&&canAlert()?`<div class="small">${l.length?`<b>Next, if you do nothing</b><ul class="diary">${l.map(a=>`<li>${esc(new Date(a.t).toLocaleString([],{weekday:'short',hour:'2-digit',minute:'2-digit'}))}: <span>${esc(a.m)}</span></li>`).join('')}</ul>`:'Nothing to tell you in the next day.'}</div>`:''}<p class="small">Alerts come while v-tama is open in the background. If it is closed, or Android puts Chrome to sleep, they can be late or not come.</p></div>`}
 CH.alerts=async(v,d,t)=>{if(t.checked)await alertsOn();else{alerts.on=false;alerts.list=[];alertMsg='';await keepAlerts();try{await swReg?.periodicSync?.unregister('v-tama-care')}catch{}}drawSet()};
+// ---------- Tutorials: shown the first time the Pet, Farm and Album pages open. ----------
+// What was seen is kept beside the save, not inside it, so closing a tutorial never makes an empty save look newer than the account copy.
+// Each step: title, then rows of [icon, name, text]. An icon that is a device button is drawn the way the current skin shows it.
+const TOURS={
+pet:[['Raise your pet',[['paw','Choose an egg','Tap one under the device. It hatches by itself.'],['meal','Look in three times a day','Feed it, play with it and clean up. A short visit is enough.'],['go','Time never waits','It goes on while the game is closed, for up to 24 hours.']]],
+['Watch the three bars',[['meal','Food','Falls slowly. A full bar lasts about 12 hours.'],['mood','Mood','Falls just as fast. Playing and treats fill it.'],['energy','Energy','Comes back by itself. Training and battles use it.'],['miss','Care mistakes','An hour with no food, no mood or a sickness counts as one.']]],
+['Care for it',[['feed','','Fills food and makes your bond stronger.'],['play','','Lifts mood and makes your bond stronger.'],['treat','','Lifts mood twice as much, but too many weaken your bond.'],['clean','','Clears the mess. Too much mess makes your pet sick.'],['heal','','Cures a sick pet.']]],
+['Make it stronger',[['train','','Raises Power, Guard or Speed. Uses energy.'],['battle','','Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.'],['fuse','','Shows up when your pet can fuse with one from your farm. That one is used up.']]],
+['Other buttons',[['pause','','Stops time until you tap it again.'],['place','','Goes to the next place. The one it stays in most leaves a memory for later eggs.'],['mute','','Turns the sound off or on.'],['journal','','The story of its life so far.']]],
+['Growing up',[['star','It evolves by itself','Care mistakes, training, wins and bond can all change what it becomes.'],['eyeoff','It sleeps at night','The lights go out by themselves, and food and mood stop falling. The youngest pets stay awake.'],['house','It never dies','At the end it retires to your farm. Good care gives it a longer life.']]]],
+farm:[['Your farm',[['house','A home for retired pets','A pet moves here at the end of its life. Each farm holds 20.'],['paw','Tap a pet','See its forms, give it a nickname or move it to another farm.'],['star','Favourite','A pet with a star cannot be used up in a fusion.'],['book','Life journal','Read everything that happened in its life.']]],
+['Look after your farms',[['plus','New farm','Add as many as you like.'],['gear','Farm settings','Change the name and the place, or choose which farm new arrivals go to.'],['move','Move pets','With two farms or more, select pets and move them together.'],['fuse','Friends matter','Some pets evolve only if certain friends live on a farm, or by fusing with one.']]]],
+col:[['Your album',[['album','Every pet you find','A monster is added when your pet becomes it.'],['search','Tap one you found','See its picture, stats and notes.'],['paw','Not found yet','These are dark shapes until you raise them. A question mark is a secret.']]],
+['Find them all',[['list','Read the hints','A hint tells what a monster needs, such as good care, training or a friend on a farm.'],['tree','Try another way','Raise the same egg differently, or pick another egg.'],['gear','Too easy?','Turn the hints off in Settings.']]]]};
+let tours={},tour='',tourAt=0,tourMsg='';
+const loadTours=async()=>{try{tours={...await kv('readonly',s=>s.get('tutorials'))}}catch{}},keepTours=()=>kv('readwrite',s=>s.put({...tours},'tutorials')).catch(()=>{});
+function tourIcon(k){if(!ALLB.includes(k))return`<i class="ti">${pic(k)}</i>`;const u=skinPics(curSkin())['act-'+k];return u?`<i class="ti"><img src="${u}" alt=""></i>`:`<i class="ti dev">${pic(btnPic(k))}</i>`}
+// Waits a moment, so that a page opened only in passing shows nothing. Another window that is open comes first.
+function askTour(v){if(tour&&tour!==v){tour='';$('mtut').close()}if(!TOURS[v]||tours[v]||tour)return;setTimeout(()=>{if(view===v&&!tour&&!tours[v]&&!document.querySelector('dialog[open]'))openTour(v)})}
+function openTour(v){tour=v;tourAt=0;const d=$('mtut'),c=getComputedStyle($('shell'));for(const k of['--btn','--bicon','--shell-c'])d.style.setProperty(k,c.getPropertyValue(k));d.classList.toggle('ring',$('shell').classList.contains('s-ring'));
+ $('mt-body').innerHTML=TOURS[v].map(([t,rows])=>`<div class="tstep"><h2 tabindex="-1">${t}</h2>${rows.map(([k,n,x])=>`<div class="trow">${tourIcon(k)}<p><b>${n||btnName(k)}</b><span>${x}</span></p></div>`).join('')}</div>`).join('');drawTour();d.showModal();drawTour()}
+function drawTour(){const l=TOURS[tour],n=l.length;[...$('mt-body').children].forEach((e,i)=>e.classList.toggle('on',i===tourAt));$('mt-body').scrollTop=0;$('mt-n').textContent=`Step ${tourAt+1} of ${n}`;$('mt-back').hidden=!tourAt;$('mt-skip').hidden=tourAt===n-1;$('mt-next').textContent=tourAt===n-1?'Done':'Next';$('mt-body').children[tourAt].firstElementChild.focus({preventScroll:true})}
+$('mtut').innerHTML='<div class="bar"><span id="mt-n" class="small"></span><button id="mt-skip" class="link">Skip</button></div><div id="mt-body"></div><div class="tfoot"><button id="mt-back">Back</button><button id="mt-next" class="main">Next</button></div>';
+$('mtut').addEventListener('click',e=>{const b=e.target.closest('button')?.id;if(b==='mt-skip'||b==='mt-next'&&tourAt===TOURS[tour].length-1)$('mtut').close();else if(b){tourAt+=b==='mt-next'?1:-1;drawTour()}});
+// Skip, Done and the phone's back button all end here.
+$('mtut').addEventListener('close',()=>{if(!tour)return;tours[tour]=1;tour='';keepTours()});
+DO.tourreset=()=>{tours={};tourMsg='Done. Each one shows again when you open its page.';return keepTours()};
+const tourCard=()=>`<div class="card"><h3>Tutorials</h3><p class="small">The Pet, Farm and Album pages each explain themselves the first time you open them.</p><div class="tools"><button data-do="tourreset">${pic('undo')}Reset tutorials</button></div>${tourMsg?`<p class="small" role="status">${tourMsg}</p>`:''}</div>`;
 async function boot(){idb=await openIdb();S=newSave(Date.now());try{const o=await kv('readonly',s=>s.get('save'));sprites=await loadSprites();if(oldArt)await saveSprites().catch(()=>{});if(o){if(!(o.upd>=16)){await kv('readwrite',s=>s.put(structuredClone(o),'save-before-update14'));o.upd=16}if(!o.lib)await kv('readwrite',s=>{s.put(structuredClone(sprites),'sprites-before-update2');return s.put(structuredClone(o),'save-before-update2')});
   try{S=migrate(structuredClone(o));await fixSprites()}catch(e){await kv('readwrite',s=>s.put(o,'save-unreadable'));S=newSave(Date.now());awayNote='Your save could not be opened, so a copy was set aside on this device. Details:\n'+e.message}}}catch{where='Not saved: this browser blocks storage'}
  try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
- catchUp();setLang();connect();frameLoop();setInterval(()=>{tickN++;if(document.hidden)return ringAlerts();catchUp();listen();if(view==='pet')drawPet();if(view==='farm'&&!who)fieldTick();if(tickN%10===0&&S.pet)save(tickN%300===0)},1000);
+ await loadTours();catchUp();setLang();connect();frameLoop();setInterval(()=>{tickN++;if(document.hidden)return ringAlerts();catchUp();listen();if(view==='pet')drawPet();if(view==='farm'&&!who)fieldTick();if(tickN%10===0&&S.pet)save(tickN%300===0)},1000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepT)keepSprites(true);if(S.savedAt)save();planAlerts()}else{clearAlerts();catchUp();if(!backFromPick())drawAll()}});bootAlerts();stopped()}
 boot();
 </script></body></html>
