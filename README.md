@@ -24,7 +24,7 @@ After the first visit it also works offline.
 - Training, battles, farms, places and a life journal
 - Skins for the whole game: colours, fonts and your own pictures for the device, pages, panels, buttons and icons, with buttons you can move, resize or hide
 - Places (the scene behind your creature) can be added or changed on the Build page: day and night pictures, moving pictures, the ground line and the memory each leaves; they travel in .vtam files
-- Import and export of `.vtam` files, for backups and for sharing creatures
+- Import and export of `.vtam` files, for backups and for sharing creatures (no other file type can be imported; if an older backup ends in `.vtam.zip`, remove `.zip` from its name)
 
 ## Where your data is saved
 
