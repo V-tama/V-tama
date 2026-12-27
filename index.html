@@ -186,6 +186,8 @@ function adoptStarter(s){const l=s.lib,t=l.trees.find(t=>/^[^/]+\/kiln-family\/t
 const newSave=now=>({v:2,upd:16,past:[],savedAt:0,last:now,clock:now,rem:0,speed:1,dev:false,paused:false,sleepFrom:22,sleepTo:7,creator:'me',idmap:{},lib:starterLib(),pet:null,collected:[],retired:[],history:[],farms:[{id:'f1',name:'Home farm',bg:'yard'}],home:'f1',log:[],bgs:[],bg:'yard',memories:[],skins:STARTER_SKINS(),skin:SKIN0.id,treeSkins:{},langs:[],lang:''});
 const mon=(s,id)=>s.lib.monsters.find(m=>m.id===id),treeOf=(s,id)=>s.lib.trees.find(t=>t.id===id),nodeOf=(t,id)=>t?.nodes.find(n=>n.m===id),setOf=(s,t)=>s.lib.sets.find(x=>x.id===t?.set);
 const levelAt=(s,t,id)=>setOf(s,t)?.levels.findIndex(l=>l.id===nodeOf(t,id)?.level)??-1;
+// The forms of one level that lead to this one through that level alone, itself included. An evolution from it into any of them would make a loop.
+function leadsTo(t,id){const lv=nodeOf(t,id)?.level,l=t.nodes.filter(n=>n.level===lv),out=new Set([id]);for(const i of out)for(const n of l)if(n.next.some(e=>e.to===i))out.add(n.m);return out}
 // The pet's place in its tree: tree, node, level index and level.
 function spot(s){const t=treeOf(s,s.pet.tree),n=nodeOf(t,s.pet.id),i=levelAt(s,t,s.pet.id);return{t,n,i,L:setOf(s,t)?.levels[i]}}
 const hoursOf=q=>q.n.hours||q.L.hours;
@@ -196,8 +198,10 @@ const petName=s=>s.pet.nick||mon(s,s.pet.id)?.name||'Creature';
 // Win rate: {min: percent, games: battles needed}, over the battles of the current form. Time of day: the hour a form changes, by the game clock.
 const okRate=r=>({min:Math.max(1,Math.min(100,Math.round(+r?.min)||60)),games:Math.max(1,Math.round(+r?.games)||5)}),fought=p=>(p.wins||0)+(p.losses||0),rateOf=p=>fought(p)?Math.floor(100*(p.wins||0)/fought(p)):0;
 const TIMES={morning:['Morning',5,12],afternoon:['Afternoon',12,17],evening:['Evening',17,21],night:['Night',21,5]},partOf=t=>{const h=new Date(t).getHours();return Object.keys(TIMES).find(k=>{const[,a,b]=TIMES[k];return a<b?h>=a&&h<b:h>=a||h<b})};
+// A pet never turns back into a form it has already been, so a loop in an imported tree ends too.
+const been=(s,e)=>s.pet.path.includes(e.to);
 // The first route whose conditions are met wins. A route that lacks only its time of day holds back the routes below it that have no time, for up to a day: 'wait'.
-function route(s,q,due){const l=q.n.next.filter(e=>mon(s,e.to)&&nodeOf(q.t,e.to)),i=l.findIndex(e=>meets(s,e.when)),w=s.pet.age<due+DAY?l.findIndex(e=>{const{time,...rest}=e.when||{};return time&&time!==partOf(s.clock)&&meets(s,rest)}):-1;return w>=0&&(i<0||w<i&&!l[i].when?.time)?'wait':l[i]}
+function route(s,q,due){const l=q.n.next.filter(e=>!been(s,e)&&mon(s,e.to)&&nodeOf(q.t,e.to)),i=l.findIndex(e=>meets(s,e.when)),w=s.pet.age<due+DAY?l.findIndex(e=>{const{time,...rest}=e.when||{};return time&&time!==partOf(s.clock)&&meets(s,rest)}):-1;return w>=0&&(i<0||w<i&&!l[i].when?.time)?'wait':l[i]}
 function meets(s,w={}){const p=s.pet;return Object.entries(w).every(([k,v])=>({mistakesMin:()=>p.mistakes>=v,mistakesMax:()=>p.mistakes<=v,trainingsMin:()=>p.trainings>=v,bondMin:()=>p.bond>=v,winsMin:()=>p.wins>=v,rate:()=>{const r=okRate(v);return fought(p)>=r.games&&(p.wins||0)*100>=r.min*fought(p)},time:()=>partOf(s.clock)===v,fuse:()=>false,memory:()=>remembers(p.mem,okMem(v)),collected:()=>v.every(i=>s.collected.includes(i)),farm:()=>v.every(c=>onFarm(s,c)>=(c.count||1)),recent:()=>v.every(c=>raised(s,c))}[k]||(()=>false))())}
 // Farm condition: {by:'monster'|'trait'|'level',id,count,farm?}; an unknown or empty farm means any farm. Recent: {by:'monster'|'trait',id,lives}.
 const isKind=(s,c,id,level)=>c.by==='trait'?!!mon(s,id)?.traits.includes(c.id):c.by==='level'?level===c.id:id===c.id;
@@ -244,7 +248,7 @@ const CARE_GOOD=.2,CARE_MISS=360,CARE_CAP=2880,careTime=(p,due)=>Math.round(Math
 // Moves the pet to its next form. mate: the retired partner that a fusion used up.
 function evolve(s,q,next,mate){const p=s.pet,m=mon(s,p.id),n=mon(s,next.to),why=reasons(s,q.n,next,mate);endForm(s);say(s,mate?`${p.nick||m.name} fused with ${called(mate)} into ${n.name}`:(p.nick?p.nick+' the ':'')+m.name+(q.i?' evolved into ':' hatched into ')+n.name,'evo');Object.assign(p,{id:n.id,age:0,mistakes:0,trainings:0,wins:0,losses:0,treats:0,wait:{}});p.path.push(n.id);collect(s,n.id);if(!q.i)p.food=p.mood=2;for(const k of['power','guard','speed'])p[k]=Math.max(p[k],(n.stats?.[k]||0)+3*(p.gifts?.[k]||0));newForm(s,why)}
 // Fusion condition: {by:'monster'|'trait'|'level',id}. It never happens by itself: fusions lists who fits now and through which route, fuse does it.
-function fusions(s){const p=s.pet;if(!p||s.paused)return[];const q=spot(s);if(!q.i)return[];const l=q.n.next.filter(e=>{const{fuse,...rest}=e.when||{};return fuse&&mon(s,e.to)&&nodeOf(q.t,e.to)&&meets(s,rest)});return l.length?s.retired.map(x=>({x,e:l.find(e=>isKind(s,e.when.fuse,x.id,x.level))})).filter(f=>f.e):[]}
+function fusions(s){const p=s.pet;if(!p||s.paused)return[];const q=spot(s);if(!q.i)return[];const l=q.n.next.filter(e=>{const{fuse,...rest}=e.when||{};return fuse&&!been(s,e)&&mon(s,e.to)&&nodeOf(q.t,e.to)&&meets(s,rest)});return l.length?s.retired.map(x=>({x,e:l.find(e=>isKind(s,e.when.fuse,x.id,x.level))})).filter(f=>f.e):[]}
 function fuse(s,uid){const f=fusions(s).find(f=>f.x.uid===uid);if(!f||f.x.fav)return false;s.retired=s.retired.filter(x=>x!==f.x);s.past.push(f.x);(s.pet.fused||=[]).push(uid);evolve(s,spot(s),f.e,f.x);return true}
 // Partners are kept only as long as the pet they became part of.
 function dropPast(s,o){for(const u of o?.fused||[]){const x=s.past.find(q=>q.uid===u);s.past=s.past.filter(q=>q.uid!==u);dropPast(s,x)}}
@@ -254,7 +258,7 @@ function minute(s,ctx){const p=s.pet,q=spot(s),m=mon(s,p.id),si=q.i;p.age++;p.li
   if(++p.messT>=360){p.messT=0;p.mess=Math.min(4,p.mess+1);if(p.mess>=3&&!p.sick){p.sick=true;say(s,petName(s)+' fell sick','sick')}}
   const c=calls(p);for(const k in c){if(!c[k]){p.wait[k]=0;continue}p.wait[k]=(p.wait[k]||0)+1;if((p.wait[k]-60)%240===0&&ctx.mistakes<ctx.cap){ctx.mistakes++;p.mistakes++;p.bond=Math.max(0,p.bond-3);p.care=Math.max(-CARE_CAP,(p.care||0)-CARE_MISS);say(s,'Care mistake: '+{food:'hungry',mood:'unhappy',sick:'sick'}[k]+' for too long','miss')}}
   if(p.food>1&&p.mood>1&&!p.sick&&p.mess<2)p.care=Math.min(CARE_CAP,(p.care||0)+CARE_GOOD)}}
- const due=Math.max(1,Math.round(hoursOf(q)*60)),last=!q.n.next.length,extra=careTime(p,due),end=(last?due:due*2)+extra;if(p.age<(last?end:due))return;
+ const due=Math.max(1,Math.round(hoursOf(q)*60)),last=q.n.next.every(e=>been(s,e)),extra=careTime(p,due),end=(last?due:due*2)+extra;if(p.age<(last?end:due))return;
  const next=route(s,q,due);if(next==='wait')return;
  if(next){evolve(s,q,next);return}
  // No next form: the top of a line retires now; an unmatched form gets one more stage length to qualify.
@@ -273,8 +277,8 @@ function act(s,a){const p=s.pet;if(!p)return'Choose an egg first';if(a==='pause'
  if(a==='play'){if(p.mood>3.5)return'Already happy';quick('mood');p.mood=Math.min(4,p.mood+1);return'That was fun'}
  if(a==='train'){if(p.sick)return'Too sick to train';if(p.energy<1)return'Too tired to train';p.energy--;const k=['power','guard','speed'][(p.trainings+1)%3];trained(s,k,1);return k[0].toUpperCase()+k.slice(1)+' went up'}}
 function problems(s,t){const out=[],to=new Set(),nm=id=>mon(s,id)?.name||'a missing monster',at=id=>levelAt(s,t,id);
- for(const n of t.nodes)for(const e of n.next){to.add(e.to);if(!nodeOf(t,e.to))out.push(nm(n.m)+' evolves into '+nm(e.to)+', which is not in this tree');else if(at(e.to)<=at(n.m))out.push(nm(n.m)+' evolves into '+nm(e.to)+', which is not a higher level');
-  for(const c of[...e.when.farm||[],...e.when.recent||[],...(e.when.fuse?[e.when.fuse]:[])])if(!nameOf(s,c))out.push(nm(n.m)+' has a condition for a missing '+c.by);if(e.when.memory&&!bgOf(okMem(e.when.memory).id,s))out.push(nm(n.m)+' has a condition for a missing place')}
+ for(const n of t.nodes){let loop;for(const e of n.next){to.add(e.to);if(!nodeOf(t,e.to))out.push(nm(n.m)+' evolves into '+nm(e.to)+', which is not in this tree');else if(at(e.to)<at(n.m))out.push(nm(n.m)+' evolves into '+nm(e.to)+', which is a lower level');else if(at(e.to)===at(n.m)){if(!at(n.m))out.push(nm(n.m)+' evolves into '+nm(e.to)+', but an egg must hatch into a higher level');else if((loop||=leadsTo(t,n.m)).has(e.to))out.push(nm(n.m)+' evolves into '+nm(e.to)+', which makes a loop')}
+  for(const c of[...e.when.farm||[],...e.when.recent||[],...(e.when.fuse?[e.when.fuse]:[])])if(!nameOf(s,c))out.push(nm(n.m)+' has a condition for a missing '+c.by);if(e.when.memory&&!bgOf(okMem(e.when.memory).id,s))out.push(nm(n.m)+' has a condition for a missing place')}}
  for(const n of t.nodes){if(!mon(s,n.m))out.push('A monster in this tree is missing');if(at(n.m)>0&&!to.has(n.m))out.push('Nothing evolves into '+nm(n.m));if(!at(n.m)&&!n.next.length)out.push(nm(n.m)+' never hatches')}return[...new Set(out)]}
 const nameOf=(s,c)=>c.by==='trait'?s.lib.traits.find(t=>t.id===c.id)?.name:c.by==='level'?s.lib.sets.flatMap(x=>x.levels).find(l=>l.id===c.id)?.label:mon(s,c.id)?.name;
 
@@ -712,7 +716,7 @@ tnew(){const t={id:newId(S,'new tree'),name:'New tree',creator:slug(S.creator),s
 tdel(){const t=curTree();if(inTree(t))return busy();if(S.lib.trees.length<2)return flash('Keep at least one tree');if(sure!=='tdel'){sure='tdel';return}S.lib.trees=S.lib.trees.filter(x=>x!==t);tsel=null;sure=''},
 nopen(i,id){nsel=id},nback(){nsel=null},ndesign(){tab='mons';sel=nsel;tsel=nsel=null},nadd(){if(addM)curTree().nodes.push({m:addM,level:addL,hours:null,next:[]});addM=''},wdel(i,k){delete W_(i)[k]},fset(){farmSet=!farmSet},ndel(){const t=curTree();if(inTree(t)&&S.pet.id===nsel)return busy();if(sure!=='ndel'){sure='ndel';return}sure='';t.nodes=t.nodes.filter(n=>n.m!==nsel);for(const n of t.nodes)n.next=n.next.filter(e=>e.to!==nsel);nsel=null},
 family(){const t=curTree(),l=setOf(S,t).levels.map(v=>({v,m:blank('New '+v.label.toLowerCase(),v.id)}));S.lib.monsters.push(...l.map(x=>x.m));t.nodes.push(...l.map((x,i)=>({m:x.m.id,level:x.v.id,hours:null,next:l[i+1]?[{to:l[i+1].m.id,when:{}}]:[]})));flash('Added '+l.length+' blank monsters')},
-eadd(){if(!findList('next').length)flash('Add a monster at a higher level first')},edel(i){curNode().next.splice(i,1)},eup(i){const e=curNode().next;[e[i-1],e[i]]=[e[i],e[i-1]]},wx(i){delete W_(i).collected},
+eadd(){if(!findList('next').length)flash(levelAt(S,curTree(),nsel)?'Add another monster at this level or higher first':'Add a monster at a higher level first')},edel(i){curNode().next.splice(i,1)},eup(i){const e=curNode().next;[e[i-1],e[i]]=[e[i],e[i-1]]},wx(i){delete W_(i).collected},
 cfarm(i){(W_(i).farm||=[]).push({by:'monster',id:S.lib.monsters[0].id,count:1,farm:''})},crecent(i){(W_(i).recent||=[]).push({by:'monster',id:S.lib.monsters[0].id,lives:3})},cdel(i,k,j){const w=W_(i);w[k].splice(j,1);if(!w[k].length)delete w[k]},
 lnew(){const x={id:newId(S,'levels'),name:'New levels',levels:['Egg','Baby','Child','Adult'].map((label,i)=>({id:newId(S,label),label,hours:[1/60,1,24,72][i],...levelLook(i)}))};S.lib.sets.push(x);lsel=x.id},lopen(i,id){lsel=id;iconKey='';sure=''},lback(){lsel=null;iconKey=''},lcopy(){const x=structuredClone(curSet());x.name+=' copy';x.id=newId(S,x.name);S.lib.sets.push(x);lsel=x.id;iconKey=''},
 ladd(){const l=curSet().levels;l.push({id:newId(S,'level'),label:'Level '+(l.length+1),hours:72,...levelLook(l.length)})},lup(i){const x=curSet(),l=x.levels;if(S.pet&&setOf(S,treeOf(S,S.pet.tree))===x)return busy();[l[i-1],l[i]]=[l[i],l[i-1]];iconKey=''},ldel(i){const x=curSet();if(x.levels.length<3)return flash('A set needs at least two levels');if(S.lib.trees.some(t=>t.set===x.id&&t.nodes.some(n=>n.level===x.levels[i].id)))return flash('Move its monsters to another level first');x.levels.splice(i,1);iconKey=''},
@@ -1141,16 +1145,16 @@ const usable=b=>b==='battle'||b==='journal'?!!S.pet:b==='fuse'?!!S.pet&&fusions(
 let moreOpen=false;
 const moreBtn=()=>curSkin().hide?.length?ib('list','More buttons','morebtn',`aria-pressed="${moreOpen}"`):'',moreInfo=()=>moreOpen&&curSkin().hide?.length?`<div class="tools">${curSkin().hide.filter(usable).map(b=>`<button data-${EXTRAS[b]?`do="${EXTRAS[b][2]}"${b==='journal'?' data-id="pet"':''}`:`act="${b}"`}>${pic(b==='pause'&&S.paused?'go':btnPic(b))}${b==='pause'&&S.paused?'Resume':b==='mute'&&S.mute?'Turn sound on':btnName(b)}</button>`).join('')}</div>`:'';
 // ---------- Monster search: one window for every place on the Build page that asks for a monster. ----------
-// findBtn draws the button that opens it. kind: 'any' monster, 'free' (not in this tree yet) or 'next' (a higher level of this tree). The choice goes to CH[data-ch], as a dropdown's would.
+// findBtn draws the button that opens it. kind: 'any' monster, 'free' (not in this tree yet) or 'next' (a higher level of this tree, or the same level where that makes no loop; eggs only hatch into higher levels). The choice goes to CH[data-ch], as a dropdown's would.
 const findBtn=(id,kind,v,at,label='')=>`<button id="${id}" class="mpick" data-find="${kind}" data-v="${esc(v)}" aria-haspopup="dialog" ${at}>${label?`<span class="vh">${label}: </span>`:''}<span>${esc((mon(S,v)?.name||'Missing')+(kind==='next'&&!nodeOf(curTree(),v)?' (not in this tree)':''))}</span>${pic('search')}</button>`;
 const usualName=m=>S.lib.sets.flatMap(x=>x.levels).find(l=>l.id===m.usual)?.label||'';
 function findList(kind){const t=curTree();if(kind!=='next')return S.lib.monsters.filter(m=>kind==='any'||!nodeOf(t,m.id)).map(m=>[m,usualName(m)]);
- const li=levelAt(S,t,nsel),set=setOf(S,t);return t.nodes.map(n=>[mon(S,n.m),levelAt(S,t,n.m)]).filter(([m,l])=>m&&l>li).sort((a,b)=>a[1]-b[1]).map(([m,l])=>[m,set.levels[l].label])}
+ const li=levelAt(S,t,nsel),set=setOf(S,t),no=leadsTo(t,nsel);return t.nodes.map(n=>[mon(S,n.m),levelAt(S,t,n.m)]).filter(([m,l])=>m&&(l>li||li>0&&l===li&&!no.has(m.id))).sort((a,b)=>(a[1]===li)-(b[1]===li)||a[1]-b[1]).map(([m,l])=>[m,set.levels[l].label])}
 const plain=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 // Names that start with the text come first, then other names, then matching levels and traits.
 function findHits(all,q){q=plain(q.trim());if(!q)return all;const rank=r=>{const n=plain(r[0].name);return n.startsWith(q)?0:n.includes(q)?1:plain([r[1],...r[0].traits.map(i=>S.lib.traits.find(t=>t.id===i)?.name||'')].join('\n')).includes(q)?2:3};return all.map(r=>[rank(r),r]).filter(x=>x[0]<3).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
-let finder=null;
-function openFind(id){const b=$(id),all=b&&findList(b.dataset.find);if(!all?.length)return;finder={id,v:b.dataset.v,all,hits:[],n:0};$('mf-hint').hidden=b.dataset.find!=='next';$('mf-q').value='';$('mfind').showModal();$('mf-q').focus();drawHits()}
+let finder=null;const HINT_NEXT='Higher levels come first, then this level. Forms that would make a loop are left out.';
+function openFind(id){const b=$(id),all=b&&findList(b.dataset.find);if(!all?.length)return;finder={id,v:b.dataset.v,all,hits:[],n:0};$('mf-hint').hidden=b.dataset.find!=='next';$('mf-hint').textContent=levelAt(S,curTree(),nsel)?HINT_NEXT:'Only higher levels of this tree are listed.';$('mf-q').value='';$('mfind').showModal();$('mf-q').focus();drawHits()}
 function drawHits(){finder.hits=findHits(finder.all,$('mf-q').value);finder.n=0;$('mf-list').innerHTML=finder.hits.length?'':'<p>No matches.</p>';$('mf-list').scrollTop=0;moreHits()}
 // Rows are added as the list scrolls, so a large library opens at once.
 function moreHits(){const l=finder.hits.slice(finder.n,finder.n+30);finder.n+=l.length;$('mf-list').insertAdjacentHTML('beforeend',l.map(([m,v])=>`<button class="hit" data-hit="${esc(m.id)}"${m.id===finder.v?' aria-current="true"':''}><img ${face(m.id)} alt=""><span>${esc(m.name)}</span><span class="small">${esc(v)}</span></button>`).join(''))}
@@ -1548,7 +1552,9 @@ Delete this tree
 The monsters stay in your list.
 To fix
 {1} evolves into {2}, which is not in this tree
-{1} evolves into {2}, which is not a higher level
+{1} evolves into {2}, which is a lower level
+{1} evolves into {2}, but an egg must hatch into a higher level
+{1} evolves into {2}, which makes a loop
 {1} has a condition for a missing {2}
 monster
 trait
@@ -1571,6 +1577,7 @@ Level set
 Finish raising your creature first
 Keep at least one tree
 Add a monster at a higher level first
+Add another monster at this level or higher first
 Missing monster
 Edit design
 Remove from this tree
@@ -1585,6 +1592,7 @@ Next form
 {1} (not in this tree)
 Find a monster
 Only higher levels of this tree are listed.
+Higher levels come first, then this level. Forms that would make a loop are left out.
 Next form:
 Move up
 Remove this next form
