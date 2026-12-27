@@ -203,7 +203,7 @@ Your game is saved on your own device, in the browser's database for this site (
 
 ## Run it yourself
 
-There is nothing to install. Serve the folder with any web server and open the address it prints:
+There is nothing to install or build. Serve the folder with any web server and open the address it prints:
 
 ```sh
 git clone https://github.com/StavSaad/v-tama.git
@@ -217,6 +217,22 @@ python3 -m http.server
 | `sw.js` | Offline play and alerts |
 | `manifest.webmanifest` | Name, colours and icons for the installed app |
 | `docs/` | Pictures for this readme |
+| `tools/build.mjs` | Makes the smaller copy that is published |
+| `tests/smoke.mjs` | Tests that copy in a browser before it is published |
+| `.github/workflows/deploy.yml` | Runs both, then publishes the site |
+
+### How it is published
+
+Every push to `main` runs [the Deploy workflow](.github/workflows/deploy.yml). It makes a smaller copy in `dist/` (spaces and comments removed, names of variables and functions shortened), tests that copy in a browser against the source, and publishes it only if every test passes. To do the same on your computer (Node 22 or newer):
+
+```sh
+npm ci
+npx playwright install chromium
+npm run build
+npm test
+```
+
+Edit `index.html` and `sw.js`, never `dist/`. A new file that the page needs must be added to the `COPY` list in `tools/build.mjs`.
 
 ## Licence
 
