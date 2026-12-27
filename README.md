@@ -1,6 +1,6 @@
 # v-tama
 
-A virtual pet game that runs in your browser. Hatch an egg, then feed, play with, clean and train your creature. How you care for it decides what it evolves into.
+A virtual pet game that runs in your browser. Hatch an egg, then feed, play with, clean and train your creature. How you care for it decides what it evolves into and how long it lives.
 
 **Play:** https://stavsaad.github.io/v-tama/
 

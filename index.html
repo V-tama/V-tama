@@ -206,17 +206,21 @@ function migrate(s){s.bgs=okBgs(s.bgs);if(!bgOf(s.bg,s))s.bg='yard';s.memories=(
 
 const calls=p=>({food:p.food<=0,mood:p.mood<=0,sick:p.sick});
 function say(s,t,k){s.log.push({t:s.clock,m:t});s.log=s.log.slice(-40);if(k)jot(s,k,t)}
+// Care over the whole life moves the day it retires: a well kept waking hour adds 12 minutes, a care mistake takes 6 hours.
+// The change is never more than half the length of its last form. Evolving keeps its normal timing.
+const CARE_GOOD=.2,CARE_MISS=360,CARE_CAP=2880,careTime=(p,due)=>Math.round(Math.max(-due/2,Math.min(due/2,+p.care||0)));
 function minute(s,ctx){const p=s.pet,q=spot(s),m=mon(s,p.id),si=q.i;p.age++;p.life++;(p.places||={})[s.bg]=(p.places[s.bg]||0)+1;
  if(si>0){if(asleep(s)){p.slept=true;if(p.light)p.lit=true}else{
   if(p.slept){if(p.lit)p.mood=Math.max(0,p.mood-1);p.slept=p.lit=false;p.light=true}
   p.food=Math.max(0,p.food-slower(p,'food')/180);p.mood=Math.max(0,p.mood-slower(p,'mood')/180);p.energy=Math.min(4,p.energy+1/120/slower(p,'energy'));
   if(++p.messT>=360){p.messT=0;p.mess=Math.min(4,p.mess+1);if(p.mess>=3&&!p.sick){p.sick=true;say(s,petName(s)+' fell sick','sick')}}
-  const c=calls(p);for(const k in c){if(!c[k]){p.wait[k]=0;continue}p.wait[k]=(p.wait[k]||0)+1;if((p.wait[k]-60)%240===0&&ctx.mistakes<ctx.cap){ctx.mistakes++;p.mistakes++;p.bond=Math.max(0,p.bond-3);say(s,'Care mistake: '+{food:'hungry',mood:'unhappy',sick:'sick'}[k]+' for too long','miss')}}}}
- const due=Math.max(1,Math.round(hoursOf(q)*60));if(p.age<due)return;
+  const c=calls(p);for(const k in c){if(!c[k]){p.wait[k]=0;continue}p.wait[k]=(p.wait[k]||0)+1;if((p.wait[k]-60)%240===0&&ctx.mistakes<ctx.cap){ctx.mistakes++;p.mistakes++;p.bond=Math.max(0,p.bond-3);p.care=Math.max(-CARE_CAP,(p.care||0)-CARE_MISS);say(s,'Care mistake: '+{food:'hungry',mood:'unhappy',sick:'sick'}[k]+' for too long','miss')}}
+  if(p.food>1&&p.mood>1&&!p.sick&&p.mess<2)p.care=Math.min(CARE_CAP,(p.care||0)+CARE_GOOD)}}
+ const due=Math.max(1,Math.round(hoursOf(q)*60)),last=!q.n.next.length,extra=careTime(p,due),end=(last?due:due*2)+extra;if(p.age<(last?end:due))return;
  const next=q.n.next.find(e=>mon(s,e.to)&&nodeOf(q.t,e.to)&&meets(s,e.when));
  if(next){const n=mon(s,next.to),why=reasons(s,q.n,next);endForm(s);say(s,(p.nick?p.nick+' the ':'')+m.name+(si?' evolved into ':' hatched into ')+n.name,'evo');Object.assign(p,{id:n.id,age:0,mistakes:0,trainings:0,wins:0,treats:0,wait:{}});p.path.push(n.id);collect(s,n.id);if(!si)p.food=p.mood=2;for(const k of['power','guard','speed'])p[k]=Math.max(p[k],(n.stats?.[k]||0)+3*(p.gifts?.[k]||0));newForm(s,why);return}
  // No next form: the top of a line retires now; an unmatched form gets one more stage length to qualify.
- if(!q.n.next.length||p.age>=due*2)retire(s)}
+ if(p.age>=end){if(Math.abs(extra)>=30)jot(s,'home',extra>0?'Good care made its life longer by '+span(extra):'Missed care made its life shorter by '+span(-extra));retire(s)}}
 function advance(s,now){const dt=now-s.last;s.last=now;if(dt<0||s.paused||!s.pet){s.clock=now;s.rem=0;return 0}
  const away=dt>10*MIN,sp=away?1:s.speed,ms=dt*sp+s.rem;let n=Math.floor(ms/MIN);s.rem=ms%MIN;if(away&&n>DAY){n=DAY;s.rem=0}
  const ctx={mistakes:0,cap:away?3:Infinity};for(let i=0;i<n&&s.pet;i++){s.clock+=MIN;minute(s,ctx)}
@@ -365,9 +369,9 @@ function drawPet(){const p=S.pet,m=p&&mon(S,p.id);scene();$('spr').hidden=!m;con
  const nh=!m?'v-tama':spot(S).i?`<button data-do="nick">${esc(petName(S))}</button>${p.nick?`<span>${esc(m.name)}</span>`:''}`:esc(m.name);if($('petname').dataset.h!==nh){$('petname').dataset.h=nh;$('petname').innerHTML=nh}if(m){$('spr').alt=m.name;petTick(performance.now())}
  const c=p&&calls(p),t=noteT>Date.now()?note:!p?'Choose an egg below':S.paused?'Paused':zz?(p.light?'Asleep, light on':'Asleep'):c.sick?'Sick: needs medicine':c.food?'Hungry!':c.mood?'Unhappy!':p.mess>1?'Needs cleaning':'';$('msg').innerHTML=t?`<span>${esc(t)}</span>`:'';
  $('bars').innerHTML=barsHtml(k=>p?Math.min(100,p[k]*25):0);const sk=curSkin(),wk=JSON.stringify(sk);if(skinWas!==wk){skinWas=wk;wear($('shell'),sk)}
- const q=m&&spot(S),st=q?.L,left=st&&Math.max(0,Math.round(hoursOf(q)*60)-p.age);
+ const q=m&&spot(S),st=q?.L;
  const pz=S.paused?'go':'pause';if($('a-pause').dataset.k!==pz){$('a-pause').dataset.k=pz;$('a-pause').innerHTML=actHtml('pause',pz,S.paused?'Resume':'Pause')}
- const inf=(awayNote?`<div><h3>While you were away</h3>${awayNote.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+(m?`<div class="bar"><div class="badges">${badge(st,st.label)}<span class="small">${esc(q.t.name)}</span></div>${ib('battle','Battle','arena')}${ib('pic','Change background','bgopen',`aria-pressed="${bgOpen}"`)}${ib('book','Life journal','life','data-id="pet"')}</div><p>${left?'Next change in '+(left>1440?Math.round(left/144)/10+' days':left>60?Math.round(left/60)+' hours':left+' min'):'Ready to change if its care qualifies'}.</p>${stats(p)}${traitRow(m)}`:`<div class="bar"><p>No creature right now.</p>${ib('pic','Change background','bgopen',`aria-pressed="${bgOpen}"`)}</div>${S.memories.length?`<div><p class="small"><b>The next egg remembers</b></p>${memList(S.memories)}</div>`:''}`)+placeInfo(p)+(S.speed>1?`<p class="small"><b>Test speed ${S.speed}x is on.</b></p>`:'');if(infoWas!==inf){infoWas=inf;$('info').innerHTML=inf}
+ const inf=(awayNote?`<div><h3>While you were away</h3>${awayNote.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+(m?`<div class="bar"><div class="badges">${badge(st,st.label)}<span class="small">${esc(q.t.name)}</span></div>${ib('battle','Battle','arena')}${ib('pic','Change background','bgopen',`aria-pressed="${bgOpen}"`)}${ib('book','Life journal','life','data-id="pet"')}</div>${stats(p)}${traitRow(m)}`:`<div class="bar"><p>No creature right now.</p>${ib('pic','Change background','bgopen',`aria-pressed="${bgOpen}"`)}</div>${S.memories.length?`<div><p class="small"><b>The next egg remembers</b></p>${memList(S.memories)}</div>`:''}`)+placeInfo(p)+(S.speed>1?`<p class="small"><b>Test speed ${S.speed}x is on.</b></p>`:'');if(infoWas!==inf){infoWas=inf;$('info').innerHTML=inf}
  $('eggs').hidden=!!p;if(!p&&!$('eggs').dataset.on){$('eggs').dataset.on='1';{const all=eggsOf(S);$('eggs').innerHTML='<h2>Choose an egg</h2><div class="grid">'+all.map(e=>{const m=mon(S,e.n.m),shared=all.some(x=>x!==e&&x.n.m===e.n.m)?`<span class="small">${esc(e.t.name)}</span>`:'';return e.ok?tile(m,`data-egg="${esc(m.id)}" data-tree="${esc(e.t.id)}"`).replace('</button>',()=>shared+'</button>'):`<button class="mon off" disabled><img ${face(m.id)} alt=""><span class="small">Needs ${esc(memText(e.n.need))}</span>${shared}</button>`}).join('')+'</div>'}}}
 const iconSvg=i=>i.img?`<img src="${esc(i.img)}" alt="">`:`<svg viewBox="0 0 16 16" aria-hidden="true">${[...Array(256)].map((_,k)=>parseInt(i.bits[k>>2],16)>>(3-k%4)&1?`<rect x="${k%16}" y="${k>>4}" width="1.02" height="1.02"/>`:'').join('')}</svg>`;
 const badge=(x,name)=>`<span class="badge" style="background:${okColor(x.color)}">${iconSvg(x.icon)}${esc(name)}</span>`;
@@ -972,8 +976,8 @@ Take good care of it
 While you were away
 You were gone a while, so time stopped after 24 hours.
 All quiet.
-Next change in {1}.
-Ready to change if its care qualifies.
+Good care made its life longer by {1}
+Missed care made its life shorter by {1}
 {1} days
 {1} day
 {1} hours
