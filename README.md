@@ -21,7 +21,8 @@ After the first visit it also works offline.
 - An editor for your own monsters, sprites, animations, stages and evolution trees (turn on **Settings > Developer options** to see it)
 - Sounds and vibration, with a mute button and a volume control
 - An album with hints written from each creature's evolution conditions
-- Training, battles, farms, places, device skins and a life journal
+- Training, battles, farms, places and a life journal
+- Skins for the whole game: colours, fonts and your own pictures for the device, pages, panels, buttons and icons, with buttons you can move, resize or hide
 - Places (the scene behind your creature) can be added or changed on the Build page: day and night pictures, moving pictures, the ground line and the memory each leaves; they travel in .vtam files
 - Import and export of `.vtam` files, for backups and for sharing creatures
 
