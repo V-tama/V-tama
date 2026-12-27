@@ -19,6 +19,8 @@ After the first visit it also works offline.
 
 - A starter family of clay creatures with branching evolutions
 - An editor for your own monsters, sprites, animations, stages and evolution trees (turn on **Settings > Developer options** to see it)
+- Sounds and vibration, with a mute button and a volume control
+- An album with hints written from each creature's evolution conditions
 - Training, battles, farms, backgrounds, device skins and a life journal
 - Import and export of `.vtam` files, for backups and for sharing creatures
 
