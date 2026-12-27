@@ -1,42 +1,222 @@
+<div align="center">
+
+<img src="icon-egg-192.png" width="112" alt="v-tama egg icon">
+
 # v-tama
+
+**A virtual pet that lives in your browser. Hatch it, raise it, and see what it becomes.**
 
 Inspired by the Digimon virtual pet and Tamagotchi.
 
-A virtual pet game that runs in your browser. Hatch an egg, then feed, play with, clean and train your creature. How you care for it decides what it evolves into and how long it lives.
+[![Play now](https://img.shields.io/badge/play-now-c94f2c?style=for-the-badge)](https://stavsaad.github.io/v-tama/)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-2f6fb5?style=for-the-badge)](LICENSE)
+![Works offline](https://img.shields.io/badge/works-offline-3f8a3a?style=for-the-badge)
+![No account needed](https://img.shields.io/badge/account-not_needed-7a4fb0?style=for-the-badge)
 
-**Play:** https://stavsaad.github.io/v-tama/
+<img src="docs/family.png" width="700" alt="The fourteen creatures of the starter clay family, from egg to final forms">
 
-## Install it on a phone or computer
+[Features](#features) · [How to play](#how-to-play) · [Evolutions](#evolutions) · [Install](#install-it) · [Make your own](#make-your-own-creatures) · [Your data](#where-your-data-is-saved) · [Run it yourself](#run-it-yourself)
 
-Use **Settings > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps. By hand:
+</div>
 
-- **Android (Chrome):** open the link, then menu > Add to Home screen > Install.
-- **iPhone (Safari):** open the link, then Share > Add to Home Screen.
+---
+
+Look in about three times a day to feed, play with, clean and train your creature. How you care for it decides what it evolves into and how long it lives. It never dies: at the end of its life it retires to your farm, and leaves a memory for the next egg.
+
+| Raise | Battle | Collect |
+| :---: | :---: | :---: |
+| <img src="docs/pet.png" width="240" alt="The pet page: a creature called Glazewing in a meadow, on a red clay device"> | <img src="docs/battle.png" width="240" alt="A battle, with the moves Strike, Block and Feint"> | <img src="docs/farm.png" width="240" alt="A farm with four retired creatures"> |
+| **Discover** | **Build** | **Restyle** |
+| <img src="docs/album.png" width="240" alt="The album, with creatures grouped by level"> | <img src="docs/build.png" width="240" alt="The editor, showing what a creature evolves into"> | <img src="docs/skin.png" width="240" alt="The same creature on a blue egg-shaped device"> |
+
+## Features
+
+- 🥚 **A starter family** of 14 clay creatures, with branching evolutions and four final forms
+- ⚔️ **Battles and training:** a timing game to train, and a ladder of 20 opponents to climb
+- 🏡 **Farms** for retired creatures, 20 in each, with as many farms as you like
+- 🧬 **Fusion** with a retired creature, for families that use it
+- 📖 **An album and life journals:** hints for creatures you have not found, and the story of each life
+- 🌄 **Seven places** with day and night, each leaving its own memory
+- 🎨 **Five device skins**, or your own colours, fonts, pictures and button layout
+- 🛠️ **A full editor** for creatures, sprites, animations, levels and evolution trees
+- 🔔 **Sounds, vibration and care alerts**, all optional
+- 🌍 **Your own translation:** add a language and translate the game's text
+
+## How to play
+
+1. **Choose an egg.** It hatches by itself after about a minute.
+2. **Look in three times a day.** A short visit is enough.
+3. **Train and battle** when it has energy.
+4. **Watch it evolve.** Its care, training, wins and bond decide the next form.
+5. **Start again.** After about nine days a clay creature retires, and you pick a new egg.
+
+### Care
+
+| Button | What it does |
+| --- | --- |
+| **Meal** | Fills food and makes your bond stronger |
+| **Treat** | Lifts mood twice as much as playing, but too many weaken your bond |
+| **Play** | Lifts mood and makes your bond stronger |
+| **Clean** | Clears the mess, which makes your creature sick if it piles up |
+| **Medicine** | Cures a sick creature |
+| **Battle** | Climbs the ladder. Costs energy, and losing lowers mood |
+| **Train** | Raises Power, Guard or Speed. Costs energy |
+| **Pause** | Stops time until you tap it again |
+
+### The numbers behind it
+
+| Rule | Value |
+| --- | --- |
+| Full food or mood bar | Lasts about 12 waking hours |
+| Empty energy bar | Refills in about 8 waking hours |
+| Mess | One more about every 6 waking hours. Three make it sick |
+| Care mistake | An hour hungry, unhappy or sick, then one more every 4 hours |
+| Sleep | 22:00 to 7:00, which you can change. Food and mood stop falling |
+| Time away | Counts for up to 24 hours, with at most 3 care mistakes |
+| Good care | Each waking hour with every need met adds 12 minutes of life |
+| Poor care | Each care mistake takes away 6 hours |
+
+> [!NOTE]
+> Good or poor care changes the length of the last form only, by up to half. Evolving keeps its normal timing.
+
+### Battles
+
+A battle lasts up to five rounds. Each round, you and your opponent pick a move:
+
+| Move | Uses | Beats |
+| --- | --- | --- |
+| **Strike** | Power | Feint |
+| **Block** | Guard | Strike |
+| **Feint** | Speed | Block |
+
+If both pick the same move, the faster creature hits for half. Before each round your opponent gives a hint about its next move, but the higher you climb, the less you can trust it. After five rounds, the one with more health wins.
+
+### Places and memories
+
+The place your creature spends the most time in becomes a memory. Your next creatures carry the memories of your last three lives, and each one brings a gift. A life shorter than a day leaves none.
+
+| Place | Gift |
+| --- | --- |
+| Clay yard | No bonus |
+| Sunlit meadow | Bond starts 10 higher |
+| Coral shallows | Mood falls more slowly |
+| Ember canyon | Starts with extra Power |
+| Snowy pines | Starts with extra Guard |
+| Cloud ruins | Starts with extra Speed |
+| Starlit lake | Energy returns faster |
+
+## Evolutions
+
+<details>
+<summary><b>Show the clay family tree</b> (spoilers)</summary>
+
+<br>
+
+```mermaid
+flowchart TD
+    egg([Kiln Egg]) --> cindle[Cindle] --> claykin[Claykin] --> potterling[Potterling]
+    potterling -->|5 or more mistakes| shardling[Shardling]
+    potterling -->|12 or more trainings| kilnback[Kilnback]
+    potterling -->|bond 70 or more| glazewing[Glazewing]
+    potterling -->|anything else| urnox[Urnox]
+    shardling & kilnback & glazewing & urnox --> check{10 or more wins and<br>3 mistakes or fewer?}
+    check -->|yes| hearthwarden[Hearthwarden]
+    check -->|no| ashwanderer[Ashwanderer]
+    hearthwarden -->|25 wins and a memory<br>of Ember canyon| sunforge[[Sunforge]]
+    hearthwarden -->|25 wins and no mistakes| porcelord[[Porcelord]]
+    ashwanderer -->|25 wins and bond 80| smokeherald[[Smokeherald]]
+    ashwanderer -->|15 wins, with Shardling<br>and Urnox in the album| mosaic[[Mosaic King]]
+```
+
+Mistakes, trainings and wins start again from zero with each new form. If more than one route fits, the first one in the tree wins.
+
+| Level | Lasts |
+| --- | --- |
+| Egg | 1 minute |
+| Newborn | 1 minute |
+| Hatchling | 1 hour |
+| Toddler | 1 day |
+| Youngster | 2 days |
+| Adult | 3 days |
+| Elder | 3 days |
+
+</details>
+
+## Install it
+
+Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
+
+| Device | By hand |
+| --- | --- |
+| **Android** (Chrome) | Menu > Add to Home screen > Install |
+| **iPhone** (Safari) | Share > Add to Home Screen |
 
 After the first visit it also works offline.
 
-## What's in it
+> [!TIP]
+> Care alerts come while v-tama is open in the background. If it is closed, they can be late or not come at all.
 
-- A starter family of clay creatures with branching evolutions
-- An editor for your own monsters, sprites, animations, stages and evolution trees (turn on **Settings > Developer options** to see it)
-- Sounds and vibration, with a mute button and a volume control
-- An album with hints written from each creature's evolution conditions
-- Training, battles, farms, places and a life journal
-- Skins for the whole game: colours, fonts and your own pictures for the device, pages, panels, buttons and icons, with buttons you can move, resize or hide
-- Places (the scene behind your creature) can be added or changed on the Build page: day and night pictures, moving pictures, the ground line and the memory each leaves; they travel in .vtam files
-- Import and export of `.vtam` files, for backups and for sharing creatures (no other file type can be imported; if an older backup ends in `.vtam.zip`, remove `.zip` from its name)
+## Make your own creatures
+
+Turn on **Settings > Developer options** to see the **Build** page.
+
+| Tab | What you can make |
+| --- | --- |
+| **Monsters** | Names, stats, traits, notes and sprites, with animations for idle, walking, attacking, defeat and more |
+| **Trees** | Which creature evolves into which, and under what conditions |
+| **Levels** | The steps from egg to final form, and how long each one lasts |
+| **Traits** | Types such as Fire or Water, with their own colour and icon |
+| **Places** | Day and night pictures, moving pictures, the ground line and the memory each one leaves |
+
+Sprites can be single pictures, GIFs or sprite sheets.
+
+<details>
+<summary><b>Conditions an evolution can ask for</b></summary>
+
+<br>
+
+- [x] Care mistakes, at least or at most
+- [x] Number of trainings
+- [x] Bond
+- [x] Wins, or a win rate
+- [x] Time of day
+- [x] Certain creatures, traits or levels living on a farm
+- [x] Creatures or traits raised in your recent lives
+- [x] The memory of a place
+- [x] Fusion with a retired creature
+
+</details>
+
+### Sharing with `.vtam` files
+
+Export one creature or everything you have as a `.vtam` file. Whoever imports it chooses what to take before anything changes, and can undo the import. No other file type can be imported. If an older backup ends in `.vtam.zip`, remove `.zip` from its name.
 
 ## Where your data is saved
 
-Your game is saved on your own device, in the browser's database for this site (IndexedDB). Nothing is uploaded.
+Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded.
 
 - **Imported files:** importing a `.vtam` file copies what you choose from it, sprites included, into that database. You can move or delete the file afterwards.
 - **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Back up everything**, then import that file in the new place.
-- **It can be lost:** clearing the browser's data for this site deletes your save. Back up now and then, and keep the file somewhere safe.
+
+> [!WARNING]
+> Clearing the browser's data for this site deletes your save. Back up now and then, and keep the file somewhere safe.
 
 ## Run it yourself
 
-There is no build step. Serve the folder with any web server, for example `python3 -m http.server`, and open the address it prints. The game is all in `index.html`; `sw.js` handles offline play and alerts.
+There is nothing to install. Serve the folder with any web server and open the address it prints:
+
+```sh
+git clone https://github.com/StavSaad/v-tama.git
+cd v-tama
+python3 -m http.server
+```
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole game: page, styles, code and starter creatures |
+| `sw.js` | Offline play and alerts |
+| `manifest.webmanifest` | Name, colours and icons for the installed app |
+| `docs/` | Pictures for this readme |
 
 ## Licence
 
