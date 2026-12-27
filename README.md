@@ -1,5 +1,7 @@
 # v-tama
 
+Inspired by the Digimon virtual pet and Tamagotchi.
+
 A virtual pet game that runs in your browser. Hatch an egg, then feed, play with, clean and train your creature. How you care for it decides what it evolves into and how long it lives.
 
 **Play:** https://stavsaad.github.io/v-tama/
@@ -18,9 +20,13 @@ After the first visit it also works offline.
 - Training, battles, farms, backgrounds, device skins and a life journal
 - Import and export of `.vtam` files, for backups and for sharing creatures
 
-## Your save
+## Where your data is saved
 
-Everything is stored in your browser on your device, and nothing is uploaded. Clearing the browser's site data deletes it, so use **Settings > Back up everything** now and then.
+Your game is saved on your own device, in the browser's database for this site (IndexedDB). Nothing is uploaded.
+
+- **Imported files:** importing a `.vtam` file copies what you choose from it, sprites included, into that database. You can move or delete the file afterwards.
+- **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Back up everything**, then import that file in the new place.
+- **It can be lost:** clearing the browser's data for this site deletes your save. Back up now and then, and keep the file somewhere safe.
 
 ## Run it yourself
 
