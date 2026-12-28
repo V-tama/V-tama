@@ -191,6 +191,10 @@ Sprites can be single pictures, GIFs or sprite sheets.
 
 Export one creature or everything you have as a `.vtam` file. Whoever imports it chooses what to take before anything changes, and can undo the import. No other file type can be imported. If an older backup ends in `.vtam.zip`, remove `.zip` from its name.
 
+### Going back
+
+The back button on Android, the back swipe on iPhone and the browser's back arrow all go to the page you were on before. If a window is open, they close it first. From the first page, back leaves the game.
+
 ## Where your data is saved
 
 Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded.

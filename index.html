@@ -356,7 +356,7 @@ function go(v){if(v!=='arena'){if(B&&!B.done)settle(B,false);B=T=null}if(v!=='pe
 // The Build page is there only while developer options are on.
 let navDev=null;
 function drawNav(){const v=view;navDev=!!S.dev;$('nav').innerHTML=(uiOn()&&uiSkin().ui?.order||Object.keys(NAVS)).map(k=>[k,...NAVS[k]]).filter(([k])=>k!=='mon'||S.dev).map(([k,l,p])=>`<button id="n-${k}" data-go="${k}"${k===(v==='arena'?'pet':v==='life'?lifeOf==='pet'?'pet':'farm':v)?' aria-current="page"':''}>${pic(p)}${l}</button>`).join('')}
-function drawAll(){if(navDev!==!!S.dev){if(view==='mon'&&!S.dev)return go('pet');drawNav()}$('eggs').dataset.on='';drawPet();if(view==='mon')drawBuild();if(view==='farm')drawFarm();if(view==='col')drawCol();if(view==='set')drawSet();if(view==='life')drawLife();if(view==='arena')drawArena()}
+function drawAll(){if(navDev!==!!S.dev){if(view==='mon'&&!S.dev)return go('pet');drawNav()}$('eggs').dataset.on='';drawPet();if(view==='mon')drawBuild();if(view==='farm')drawFarm();if(view==='col')drawCol();if(view==='set')drawSet();if(view==='life')drawLife();if(view==='arena')drawArena();follow()}
 // ---------- Backgrounds and the memories they leave ----------
 // Built-in scenes are drawn here. Your own, and your changes to these, are in S.bgs, with pictures in sprites['bg:'+id].
 // Each scene: name, ground, hills, night ground, night hills, and the gift its memory brings.
@@ -2307,10 +2307,41 @@ $('mtut').addEventListener('click',e=>{const b=e.target.closest('button')?.id;if
 $('mtut').addEventListener('close',()=>{if(!tour)return;tours[tour]=1;tour='';keepTours()});
 DO.tourreset=()=>{tours={};tourMsg='Done. Each one shows again when you open its page.';return keepTours()};
 const tourCard=()=>`<div class="card"><h3>Tutorials</h3><p class="small">The Pet, Farm and Album pages each explain themselves the first time you open them.</p><div class="tools"><button data-do="tourreset">${pic('undo')}Reset tutorials</button></div>${tourMsg?`<p class="small" role="status">${tourMsg}</p>`:''}</div>`;
+// ---------- The browser's back: Android's back button, the iPhone's swipe, and the arrows in a browser ----------
+// Every page, tab and opened item is one step in the browser's history. trail holds the steps as text, trailAt is the one on screen.
+// The game's own back buttons walk the same steps, so leaving a page either way does not leave it behind as an extra step.
+// Android closes an open window by itself; for the others, the first back closes the window and the page under it stays.
+let trail=null,trailAt=0,hop=0,tapKind='',tapY=0;
+function stepNow(){const p={v:view},or=x=>x||null;
+ if(view==='pet')p.fuse=fuseOpen;if(view==='arena')p.at=B?'fight':T?'train':'';if(view==='life'){p.of=lifeOf;p.back=[...lifeBack]}if(view==='col')p.of=or(colOf);if(view==='farm'){p.farm=here()?.id;p.who=or(who);p.pick=!!pick}
+ if(view==='set'){if(io)p.io=true;else if(sub){p.sub=sub;if(sub==='skin'){p.skin=skinId;p.tab=skTab}if(sub==='lang')p.lang=langId}}
+ if(view==='mon'){p.tab=tab;if(tab==='mons'){p.sel=sel&&mon(S,sel)?sel:null;p.ped=!!ped;p.sheet=!!sheet}if(tab==='trees'){const t=curTree();p.tsel=t?tsel:null;p.nsel=t&&curNode()?nsel:null}if(tab==='levels')p.lsel=curSet()?lsel:null;if(tab==='traits')p.trsel=curTrait()?trsel:null;if(tab==='places')p.bg=edBg()?bgId:null}return p}
+function mark1(how,i,p,y=0){try{history[how]({vt:{i,p,y}},'')}catch{trail=null;return}trailAt=i;trail[i]=JSON.stringify(p)}
+function leap(n){hop=setTimeout(()=>{hop=0;follow()},800);history.go(n)}
+// Called after each drawing. A tap that led to another page adds a step; a change that came by itself only corrects the current one.
+function follow(){if(!trail||hop)return;const p=stepNow(),k=JSON.stringify(p);if(k===trail[trailAt])return;const kind=tapKind,back=/back$|^skinlist$/.test(kind);tapKind='';
+ if(kind&&kind!=='go'&&trailAt){const i=back?trail.lastIndexOf(k,trailAt-1):trail[trailAt-1]===k?trailAt-1:-1;if(i>=0)return leap(i-trailAt)}
+ if(!kind||back)return mark1('replaceState',trailAt,p);
+ const was=history.state?.vt;if(was)mark1('replaceState',trailAt,was.p,tapY);if(trail){trail.length=trailAt+1;mark1('pushState',trailAt+1,p)}}
+// Opens a step again. What cannot be opened again, such as a battle or the drawing page, gives the page it was opened from.
+function revisit(p){if(p.v==='mon'&&!S.dev||p.v==='arena'&&!S.pet)p={v:'pet'};
+ if(ped&&!p.ped)DO.animback();if(!p.sheet)sheet=null;if(B&&!B.done)settle(B,false);B=T=null;if(!p.io)io=null;sure=iconKey=fileMsg='';moving=false;wipeStep=0;sel=tsel=nsel=lsel=trsel=who=pick=colOf=bgId=null;sub='';
+ if(p.v==='arena'&&p.at==='train')T={step:'pick'};if(p.v==='life'){lifeOf=p.of;lifeBack=[...p.back];formAt=-1;noteDay=noteSure=''}if(p.v==='col'&&p.of){colOf=p.of;openView(p.of)}
+ if(p.v==='farm'){farm=p.farm;who=p.who;if(p.pick)pick=new Set;if(who)openView(S.retired.find(x=>x.uid===who)?.id)}
+ if(p.v==='set'&&p.sub){sub=p.sub;if(p.skin){skinId=p.skin;skTab=p.tab}if(p.lang)langId=p.lang}
+ if(p.v==='mon'){tab=p.tab;sel=p.sel||null;tsel=p.tsel||null;nsel=p.nsel||null;lsel=p.lsel||null;trsel=p.trsel||null;bgId=p.bg||null}
+ go(p.v);if(p.v==='pet'&&p.fuse){fuseOpen=true;drawPet()}}
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');tapKind=b?.dataset.go?'go':b?.dataset.do||'tap';tapY=scrollY},true);
+addEventListener('popstate',e=>{const s=e.state?.vt;if(!trail||!s)return;if(hop){clearTimeout(hop);hop=0;trailAt=s.i;return follow()}
+ const n=s.i-trailAt,open=[...document.querySelectorAll('dialog[open]')];if(!n)return;if(open.length){open.filter(d=>d.id!=='mbusy').at(-1)?.close();return leap(-n)}
+ document.activeElement?.blur?.();const was=trail[trailAt];hop=1;try{revisit(s.p)}finally{hop=0}tapKind='';scrollTo(0,s.y||0);mark1('replaceState',s.i,stepNow(),s.y);
+ // The step turned out to be the page already on screen, for example because its item was deleted: go one further.
+ if(n<0&&trail&&trail[trailAt]===was&&trailAt)history.back()});
+function startTrail(){trail=[];try{history.scrollRestoration='manual'}catch{}mark1('replaceState',history.state?.vt?.i||0,stepNow())}
 async function boot(){idb=await openIdb();S=newSave(Date.now());try{const o=await kv('readonly',s=>s.get('save'));sprites=await loadSprites();if(oldArt)await saveSprites().catch(()=>{});if(o){if(!(o.upd>=16)){await kv('readwrite',s=>s.put(structuredClone(o),'save-before-update14'));o.upd=16}if(!o.lib)await kv('readwrite',s=>{s.put(structuredClone(sprites),'sprites-before-update2');return s.put(structuredClone(o),'save-before-update2')});
   try{S=migrate(structuredClone(o));await fixSprites()}catch(e){await kv('readwrite',s=>s.put(o,'save-unreadable'));S=newSave(Date.now());awayNote='Your save could not be opened, so a copy was set aside on this device. Details:\n'+e.message}}}catch{where='Not saved: this browser blocks storage'}
  try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
- await loadTours();catchUp();setLang();connect();frameLoop();setInterval(()=>{tickN++;if(document.hidden)return ringAlerts();catchUp();listen();if(view==='pet')drawPet();if(view==='farm'&&!who)fieldTick();if(tickN%10===0&&S.pet)save(tickN%300===0)},1000);
+ await loadTours();startTrail();catchUp();setLang();connect();frameLoop();setInterval(()=>{tickN++;if(document.hidden)return ringAlerts();catchUp();listen();if(view==='pet')drawPet();if(view==='farm'&&!who)fieldTick();if(tickN%10===0&&S.pet)save(tickN%300===0)},1000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepT)keepSprites(true);if(S.savedAt)save();planAlerts()}else{clearAlerts();catchUp();if(!backFromPick())drawAll()}});bootAlerts();stopped()}
 boot();
 </script></body></html>

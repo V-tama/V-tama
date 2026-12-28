@@ -142,7 +142,22 @@ async function upgrade() {
   src.close();
 }
 
-const results = await Promise.allSettled([same(), upgrade()]);
+// 3. The browser's back walks through the pages, closes an open window first, and leaves the game only from the first page
+async function goBack() {
+  const s = await site('dist/'), errors = [], page = await player(s.url, errors);
+  const shown = () => page.evaluate(() => document.querySelector('main > section:not([hidden])').id + (document.querySelector('dialog[open]') ? ' with a window' : ''));
+  const back = async () => { await page.evaluate(() => history.back()); await page.waitForTimeout(250); return shown(); };
+  await hatch(page);
+  await page.click('#n-farm'); await page.waitForSelector('#mt-skip');
+  const seen = [await back()];
+  await go(page, 'set'); await page.click('[data-do=skins]'); await page.click('[data-do=subback]'); await page.waitForTimeout(250);
+  seen.push(await back(), await back());
+  ok('back closes a window, then goes page by page', seen.join() === 'v-farm,v-farm,v-pet', seen.join());
+  ok('no page errors going back', !errors.length, errors.join('; '));
+  await page.context().close(); s.close();
+}
+
+const results = await Promise.allSettled([same(), upgrade(), goBack()]);
 for (const r of results) if (r.status === 'rejected') ok('test ran to the end', false, r.reason.stack);
 await browser.close();
 console.log(failed ? `${failed} checks failed` : 'All checks passed');
