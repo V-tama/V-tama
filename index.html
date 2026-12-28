@@ -110,7 +110,9 @@ img.px{object-fit:contain}.act.pic i{background:var(--im) center/100% 100% no-re
 .u-nav nav{background:var(--nimg) center/100% 100%;border-color:transparent}.u-navtop nav{inset:0 0 auto;border-top:0;border-bottom:2px solid var(--line)}.u-navtop nav{padding:var(--st) var(--sr) 0 var(--sl)}.u-navtop main{padding-top:calc(80px + var(--st));padding-bottom:calc(24px + var(--sb))}.u-navtop body::after{content:none}
 .safe{background:#fff!important;color:#000!important;border:2px solid #000!important;border-radius:10px!important;font:700 16px/1.4 system-ui,sans-serif!important;text-shadow:none!important}
 .ucol{display:flex;align-items:end;gap:2px}.ucol label{flex:1}.pics{display:grid;gap:10px}.picrow{display:flex;align-items:center;gap:8px}.picrow>b{flex:1;font-size:14px}.picrow>img{width:44px;height:44px;object-fit:contain;border-radius:6px;background:repeating-conic-gradient(#d8d8d8 0 25%,#f4f4f4 0 50%) 0 0/12px 12px}.glyphs button.own{outline:2px solid var(--hot)}.glyphs .px{width:26px;height:26px}.glyphs button[aria-pressed=true]{background:var(--hot);color:var(--hotink)}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:12px;background:var(--bg);color:var(--ink);font-weight:700}
 </style></head><body>
+<div id="load" role="status" data-raw><i class="spin" aria-hidden="true"></i>Loading</div>
 <main>
 <section id="v-pet"><div class="tops" id="tops"></div><div class="shell" id="shell"><h1 id="petname" data-part="name">v-tama</h1><div id="nickbox" class="row" hidden></div>
 <div id="scr" class="scr" data-part="scr"><canvas id="bg" width="96" height="72"></canvas><div id="prop" hidden></div><img id="spr" class="spr" data-base="spr" alt=""><div id="msg" role="status"></div></div>
@@ -2498,5 +2500,7 @@ async function boot(){idb=await openIdb();S=newSave(Date.now());try{const o=awai
  try{navigator.storage?.persist?.()?.catch?.(()=>{})}catch{}
  await loadTours();await loadBackup();startTrail();catchUp();setLang();connect();frameLoop();setInterval(()=>{tickN++;if(document.hidden)return ringAlerts();catchUp();listen();if(view==='pet')drawPet();if(view==='farm'&&!who)fieldTick();if(tickN%10===0&&S.pet)save(tickN%300===0)},1000);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(keepT)keepSprites(true);if(S.savedAt)save();planAlerts()}else{clearAlerts();catchUp();if(!backFromPick())drawAll()}});bootAlerts();stopped()}
-boot();
+// The loading screen covers the empty page until the first drawing is ready. Slow pictures or fonts hold it up for 1.5 seconds at most.
+async function reveal(){const l=[...document.querySelectorAll('main img[src]')].filter(i=>i.offsetParent).map(i=>i.decode().catch(()=>{}));await Promise.race([Promise.all([...l,document.fonts?.ready]),new Promise(r=>setTimeout(r,1500))]);$('load').remove()}
+boot().finally(reveal);
 </script></body></html>
