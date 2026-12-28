@@ -15,6 +15,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Longer IDs:** an ID can have more than three parts, such as `me/dragons/fire/7k2f9a`. ([`45481e4`](https://github.com/StavSaad/v-tama/commit/45481e4))
 - Settings are folded into sections. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
 - Android's back button, the iPhone back swipe and the browser's back arrow go to the previous page of the game, and close an open window first. ([`7e819f2`](https://github.com/StavSaad/v-tama/commit/7e819f2))
 
