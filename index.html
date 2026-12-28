@@ -918,15 +918,15 @@ async function applyImport(io,on){const p=planImport(io);if(p.bad.length)throw E
 let idOn='';const moveArt=(a,b)=>{for(const p of['','anim:'])if(sprites[p+a]){sprites[p+b]=sprites[p+a];delete sprites[p+a]}};
 async function followIds(){const log=S.renames||[],done=await kv('readonly',s=>s.get('renamed')).catch(()=>null)||[],has=(l,x)=>l.some(q=>q.n===x.n),back=done.filter(x=>!has(log,x)).reverse(),next=log.filter(x=>!has(done,x));if(!back.length&&!next.length)return;
  for(const x of back)moveArt(x.to.slice(1),x.from.slice(1));for(const x of next)moveArt(x.from.slice(1),x.to.slice(1));thumbs.clear();await kv('readwrite',s=>{s.put(sprites,'sprites');return s.put(log,'renamed')}).catch(()=>{})}
-// Three parts, creator/name/code, in small letters, numbers and dashes. Returns '' when it cannot be an ID.
-function okId(t){const l=String(t).trim().replace(/^\/+|\/+$/g,'').split('/').map(x=>/[\p{L}\p{N}]/u.test(x)?x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,40):'');return l.length===3&&l.every(Boolean)?l.join('/'):''}
+// Three parts or more, creator/name/code, in small letters, numbers and dashes. Returns '' when it cannot be an ID.
+function okId(t){const l=String(t).trim().replace(/^\/+|\/+$/g,'').split('/').map(x=>/[\p{L}\p{N}]/u.test(x)?x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'').slice(0,40):'');return l.length>=3&&l.every(Boolean)?l.join('/'):''}
 const usedId=id=>[...S.lib.monsters,...S.lib.trees,...S.lib.traits,...S.lib.groups,...S.lib.sets,...S.lib.sets.flatMap(x=>x.levels),...S.skins,...S.bgs,...S.langs].some(x=>x.id===id);
 // Traits and groups have no pictures of their own to move, so their changes stay out of the log.
 function changeId(s,from,to){const m=s.lib.monsters.find(x=>x.id===from),x=m||s.lib.trees.find(x=>x.id===from),own=(/^v-tama\/([^/]+)\/k1ln$/.exec(from)||[])[1];if(m&&own&&!m.art)m.art=own;if(x)x.creator=to.split('/')[0];
  Object.assign(s,swapIds(s,Object.assign(Object.create(null),{[from]:to})));s.collected=[...new Set(s.collected)];if(s.treeSkins[from]){s.treeSkins[to]=s.treeSkins[from];delete s.treeSkins[from]}if(x)(s.renames||=[]).push({n:rnd()+rnd(),from:'='+from,to:'='+to})}
 const ID_ART='Your sprites, trees, album, farms and journals move to the new ID.',ID_TRAIT='Your monsters, groups and conditions move to the new ID.';
-const idEdit=(x,moves=ID_ART)=>idOn!==x.id?`<div class="idrow">${idLine(x)}${ib('edit','Edit ID','idedit',`data-id="${esc(x.id)}"`)}</div>`:`<div class="card in"><label>ID<input id="id-new" value="${esc(x.id)}" maxlength="130" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="small">Three parts: creator/name/code. ${moves} Files you exported before keep the old one, so importing them adds a second copy.</p><div class="tools"><button class="main" id="id-save" data-do="idsave" data-id="${esc(x.id)}">Save ID</button><button data-do="idedit" data-id="">Cancel</button></div></div>`;
-Object.assign(DO,{idedit(i,id){idOn=id},async idsave(i,from){const to=okId($('id-new').value);if(!to)return flash('An ID needs three parts, such as me/dragon/7k2f9a');if(to===from){idOn='';return}if(usedId(to))return flash('Something else already uses that ID');
+const idEdit=(x,moves=ID_ART)=>idOn!==x.id?`<div class="idrow">${idLine(x)}${ib('edit','Edit ID','idedit',`data-id="${esc(x.id)}"`)}</div>`:`<div class="card in"><label>ID<input id="id-new" value="${esc(x.id)}" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"></label><p class="small">At least three parts: creator/name/code. More parts can go in between. ${moves} Files you exported before keep the old one, so importing them adds a second copy.</p><div class="tools"><button class="main" id="id-save" data-do="idsave" data-id="${esc(x.id)}">Save ID</button><button data-do="idedit" data-id="">Cancel</button></div></div>`;
+Object.assign(DO,{idedit(i,id){idOn=id},async idsave(i,from){const to=okId($('id-new').value);if(!to)return flash('An ID needs at least three parts, such as me/dragon/7k2f9a');if(to===from){idOn='';return}if(usedId(to))return flash('Something else already uses that ID');
  const y=scrollY;for(const p of['','anim:'])delete sprites[p+to];changeId(S,from,to);if(gone)gone=swapIds(gone,Object.assign(Object.create(null),{[from]:to}));if(mpT===from)mpT=to;if(sel===from)sel=to;if(tsel===from)tsel=to;if(nsel===from)nsel=to;if(trsel===from)trsel=to;if(grsel===from)grsel=to;if(tfilter===from)tfilter=to;addM='';idOn='';S.savedAt=Date.now();await kv('readwrite',s=>s.put(S,'save')).catch(()=>{});await followIds();flash('ID changed');setTimeout(()=>scrollTo(0,y))}});
 // Enter puts the on-screen keyboard away, so the results can be seen.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&['b-find','c-find'].includes(e.target.id))e.target.blur()});
@@ -2072,9 +2072,9 @@ No monsters yet.
 Edit ID
 ID
 Save ID
-Three parts: creator/name/code. Your sprites, trees, album, farms and journals move to the new ID. Files you exported before keep the old one, so importing them adds a second copy.
-Three parts: creator/name/code. Your monsters, groups and conditions move to the new ID. Files you exported before keep the old one, so importing them adds a second copy.
-An ID needs three parts, such as me/dragon/7k2f9a
+At least three parts: creator/name/code. More parts can go in between. Your sprites, trees, album, farms and journals move to the new ID. Files you exported before keep the old one, so importing them adds a second copy.
+At least three parts: creator/name/code. More parts can go in between. Your monsters, groups and conditions move to the new ID. Files you exported before keep the old one, so importing them adds a second copy.
+An ID needs at least three parts, such as me/dragon/7k2f9a
 Something else already uses that ID
 ID changed
 Turn 90 degrees left
