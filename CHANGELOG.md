@@ -10,6 +10,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 - **Build page search and filters:** by trait, by "No sprite" or by "Not in any tree". You can also choose several monsters and add or remove a trait for all of them at once. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
 - **Undo** for the last deletion or change to many monsters on the Build page. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
 - **Backup reminder:** Settings shows the date of your last backup, and the pet page reminds you after a week without one. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- **Traits that like or dislike places:** set on the Build page. In a liked place mood falls more slowly and training gives a little more. In a disliked place mood falls faster, but that never brings a care mistake forward. ([`7f9592a`](https://github.com/StavSaad/v-tama/commit/7f9592a))
 - **Trait groups:** choose for each group if a monster can have only one of its traits or several. Traits and groups can be reordered, and their IDs edited. ([`11e416a`](https://github.com/StavSaad/v-tama/commit/11e416a))
 
 ### Changed
