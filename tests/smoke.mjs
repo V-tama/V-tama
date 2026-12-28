@@ -51,8 +51,12 @@ async function hatch(page) {
   await page.click('[data-egg]');
   await page.waitForSelector('#a-feed');
 }
+// Settings are folded into sections
+async function unfold(page, name) {
+  if (!await page.locator(`[data-sec=${name}][open]`).count()) await page.click(`[data-sec=${name}] > summary`);
+}
 async function backup(page) {
-  await go(page, 'set');
+  await go(page, 'set'); await unfold(page, 'files');
   const [d] = await Promise.all([page.waitForEvent('download'), page.click('#v-set .main[data-do=export]')]);
   return {name: d.suggestedFilename(), mimeType: 'application/octet-stream', buffer: await readFile(await d.path())};
 }
@@ -90,7 +94,7 @@ async function visit(folder) {
   }
   await go(page, 'farm'); await look('farm');
   await go(page, 'col'); await look('album');
-  await go(page, 'set'); await page.click('#s-dev'); await look('settings');
+  await go(page, 'set'); await unfold(page, 'more'); await page.click('#s-dev'); await look('settings');
   await go(page, 'mon');
   for (const tab of ['mons', 'trees', 'levels', 'traits', 'places']) { await page.click('#tab-' + tab); await look('build ' + tab); }
   const save = await saved(page);
@@ -150,7 +154,7 @@ async function goBack() {
   await hatch(page);
   await page.click('#n-farm'); await page.waitForSelector('#mt-skip');
   const seen = [await back()];
-  await go(page, 'set'); await page.click('[data-do=skins]'); await page.click('[data-do=subback]'); await page.waitForTimeout(250);
+  await go(page, 'set'); await unfold(page, 'look'); await page.click('[data-do=skins]'); await page.click('[data-do=subback]'); await page.waitForTimeout(250);
   seen.push(await back(), await back());
   ok('back closes a window, then goes page by page', seen.join() === 'v-farm,v-farm,v-pet', seen.join());
   ok('no page errors going back', !errors.length, errors.join('; '));

@@ -144,7 +144,7 @@ Mistakes, trainings and wins start again from zero with each new form. If more t
 
 ## Install it
 
-Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
+Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > About > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
 
 | Device | By hand |
 | --- | --- |
@@ -158,7 +158,7 @@ After the first visit it also works offline.
 
 ## Make your own creatures
 
-Turn on **Settings > Developer options** to see the **Build** page.
+Turn on **Settings > Advanced > Developer options** to see the **Build** page.
 
 | Tab | What you can make |
 | --- | --- |
@@ -195,15 +195,21 @@ Export one creature or everything you have as a `.vtam` file. Whoever imports it
 
 The back button on Android, the back swipe on iPhone and the browser's back arrow all go to the page you were on before. If a window is open, they close it first. From the first page, back leaves the game.
 
+### Finding and editing many creatures
+
+- **Album:** search by name, trait, level or hint, or show only the creatures you found. A search never gives away one you have not found.
+- **Build page:** search the list, and filter it by trait, by **No sprite** or by **Not in any tree**. Tap the list button to choose several creatures and give them all a trait, or take one away.
+- **Undo:** after you delete something on the Build page, an **Undo** button brings it back, along with its pictures and its place in every tree. It works until the next deletion or change to many creatures, or until the game closes.
+
 ## Where your data is saved
 
 Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded.
 
 - **Imported files:** importing a `.vtam` file copies what you choose from it, sprites included, into that database. You can move or delete the file afterwards.
-- **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Back up everything**, then import that file in the new place.
+- **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Files and backup > Back up everything**, then import that file in the new place.
 
 > [!WARNING]
-> Clearing the browser's data for this site deletes your save. Back up now and then, and keep the file somewhere safe.
+> Clearing the browser's data for this site deletes your save. **Settings > Files and backup** shows the date of your last backup, and the pet page reminds you after a week without one. Keep the file somewhere safe.
 
 ## Run it yourself
 
