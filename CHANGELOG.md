@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Import from GitHub:** paste a link to a public repository to see the packs in it, as `.vtam` files or as unpacked folders, and choose one to import. ([`d1452e3`](https://github.com/StavSaad/v-tama/commit/d1452e3))
 - **Share as a pack:** one evolution tree with everything it needs, in one `.vtam` file and never with your progress. A pack has a title, a description, a cover and a version. Importing one keeps your own version of anything you already have, unless you choose otherwise. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
 - **Editable place IDs:** the pictures, trees, conditions, farms and memories of a place follow. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
 - **Album search:** find creatures by name, trait, level or hint, or show only the ones you found. A search never gives away one you have not found. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
