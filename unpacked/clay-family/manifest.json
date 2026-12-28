@@ -1,0 +1,30 @@
+{
+ "format": "vtam",
+ "pack": {
+  "title": "Clay family",
+  "text": "A sample pack: the built-in clay family.",
+  "creator": "v-tama",
+  "version": 1,
+  "tree": "v-tama/kiln-family/k1ln",
+  "cover": "v-tama/cindle/k1ln",
+  "skin": ""
+ },
+ "formatVersion": 1,
+ "creator": "v-tama",
+ "created": "2026-12-28",
+ "contains": {
+  "monsters": 14,
+  "trees": 1,
+  "skins": 0,
+  "languages": 0,
+  "backgrounds": 0,
+  "levelNames": false,
+  "progress": false
+ },
+ "order": {
+  "trees": [
+   "v-tama/kiln-family/k1ln"
+  ]
+ },
+ "needs": []
+}

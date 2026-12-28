@@ -1,0 +1,289 @@
+{
+ "id": "v-tama/kiln-family/k1ln",
+ "name": "Kiln family",
+ "creator": "v-tama",
+ "set": "v-tama/levels/k1ln",
+ "nodes": [
+  {
+   "m": "v-tama/kiln-egg/k1ln",
+   "level": "shell",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/cindle/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/cindle/k1ln",
+   "level": "egg",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/claykin/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/claykin/k1ln",
+   "level": "hatchling",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/potterling/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/potterling/k1ln",
+   "level": "toddler",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/shardling/k1ln",
+     "when": {
+      "mistakesMin": 5
+     }
+    },
+    {
+     "to": "v-tama/kilnback/k1ln",
+     "when": {
+      "trainingsMin": 12
+     }
+    },
+    {
+     "to": "v-tama/glazewing/k1ln",
+     "when": {
+      "bondMin": 70
+     }
+    },
+    {
+     "to": "v-tama/urnox/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/shardling/k1ln",
+   "level": "youngster",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/hearthwarden/k1ln",
+     "when": {
+      "mistakesMax": 3,
+      "winsMin": 10
+     }
+    },
+    {
+     "to": "v-tama/ashwanderer/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/kilnback/k1ln",
+   "level": "youngster",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/hearthwarden/k1ln",
+     "when": {
+      "mistakesMax": 3,
+      "winsMin": 10
+     }
+    },
+    {
+     "to": "v-tama/ashwanderer/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/glazewing/k1ln",
+   "level": "youngster",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/hearthwarden/k1ln",
+     "when": {
+      "mistakesMax": 3,
+      "winsMin": 10
+     }
+    },
+    {
+     "to": "v-tama/ashwanderer/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/urnox/k1ln",
+   "level": "youngster",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/hearthwarden/k1ln",
+     "when": {
+      "mistakesMax": 3,
+      "winsMin": 10
+     }
+    },
+    {
+     "to": "v-tama/ashwanderer/k1ln",
+     "when": {}
+    }
+   ]
+  },
+  {
+   "m": "v-tama/hearthwarden/k1ln",
+   "level": "adult",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/sunforge/k1ln",
+     "when": {
+      "winsMin": 25,
+      "memory": "ember-canyon"
+     }
+    },
+    {
+     "to": "v-tama/porcelord/k1ln",
+     "when": {
+      "winsMin": 25,
+      "mistakesMax": 0
+     }
+    }
+   ]
+  },
+  {
+   "m": "v-tama/ashwanderer/k1ln",
+   "level": "adult",
+   "hours": null,
+   "next": [
+    {
+     "to": "v-tama/smokeherald/k1ln",
+     "when": {
+      "winsMin": 25,
+      "bondMin": 80
+     }
+    },
+    {
+     "to": "v-tama/mosaic-king/k1ln",
+     "when": {
+      "winsMin": 15,
+      "collected": [
+       "v-tama/shardling/k1ln",
+       "v-tama/urnox/k1ln"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "m": "v-tama/sunforge/k1ln",
+   "level": "elder",
+   "hours": null,
+   "next": []
+  },
+  {
+   "m": "v-tama/porcelord/k1ln",
+   "level": "elder",
+   "hours": null,
+   "next": []
+  },
+  {
+   "m": "v-tama/smokeherald/k1ln",
+   "level": "elder",
+   "hours": null,
+   "next": []
+  },
+  {
+   "m": "v-tama/mosaic-king/k1ln",
+   "level": "elder",
+   "hours": null,
+   "next": []
+  }
+ ],
+ "levels": {
+  "id": "v-tama/levels/k1ln",
+  "name": "Standard levels",
+  "levels": [
+   {
+    "id": "shell",
+    "label": "Egg",
+    "hours": 0.017,
+    "color": "#6e6e6e",
+    "icon": {
+     "bits": "000000000ff00ff03ffc3ffcffffffffffffffffffffffff3ffc3ffc00000000"
+    }
+   },
+   {
+    "id": "egg",
+    "label": "Newborn",
+    "hours": 0.017,
+    "color": "#b98a4a",
+    "icon": {
+     "bits": "000000000ff00ff03ffc3ffcffffffffffffffffffffffff3ffc3ffc00000000"
+    }
+   },
+   {
+    "id": "hatchling",
+    "label": "Hatchling",
+    "hours": 1,
+    "color": "#d9743f",
+    "icon": {
+     "bits": "0300030003c003c003c003c00ff00ff03ffc3ffc3ffc3ffc0ff00ff000000000"
+    }
+   },
+   {
+    "id": "toddler",
+    "label": "Toddler",
+    "hours": 24,
+    "color": "#3f8a3a",
+    "icon": {
+     "bits": "003c003c00fc00fc03fc03fc0ffc0ffc3ffc3ffc3ff03ff03c003c00c000c000"
+    }
+   },
+   {
+    "id": "youngster",
+    "label": "Youngster",
+    "hours": 48,
+    "color": "#1f7fb5",
+    "icon": {
+     "bits": "00f000f003c003c00f000f003ffc3ffc00f000f003c003c00f000f0000000000"
+    }
+   },
+   {
+    "id": "adult",
+    "label": "Adult",
+    "hours": 72,
+    "color": "#7a4fb0",
+    "icon": {
+     "bits": "0c300c30f3cff3cf33cc33cc03c003c00ff00ff03ffc3ffc3ffc3ffc00000000"
+    }
+   },
+   {
+    "id": "elder",
+    "label": "Elder",
+    "hours": 72,
+    "color": "#c23b3b",
+    "icon": {
+     "bits": "030003000fc00fc00ff00ff03ffc3ffcfc3ffc3ff00ff00f3c3c3c3c0ff00ff0"
+    }
+   },
+   {
+    "id": "legend",
+    "label": "Legend",
+    "hours": 72,
+    "color": "#c79a12",
+    "icon": {
+     "bits": "03c003c003c003c03ffc3ffc0ff00ff00ff00ff03c3c3c3c0c300c3000000000"
+    }
+   }
+  ]
+ }
+}

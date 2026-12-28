@@ -1,0 +1,380 @@
+{
+ "monsters": [
+  {
+   "id": "v-tama/kiln-egg/k1ln",
+   "name": "Kiln Egg",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Speckled clay egg, warm to the touch",
+   "stats": {
+    "power": 0,
+    "guard": 0,
+    "speed": 0
+   },
+   "traits": [
+    "v-tama/earth/tr41"
+   ],
+   "usual": "shell",
+   "sprites": {
+    "idle": [
+     "sprites/kiln-egg-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1745422735
+  },
+  {
+   "id": "v-tama/cindle/k1ln",
+   "name": "Cindle",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Glowing lump of clay with two eyes",
+   "stats": {
+    "power": 1,
+    "guard": 1,
+    "speed": 1
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/fire/tr41"
+   ],
+   "usual": "egg",
+   "sprites": {
+    "idle": [
+     "sprites/cindle-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1560046200
+  },
+  {
+   "id": "v-tama/claykin/k1ln",
+   "name": "Claykin",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Round clay blob on stubby feet",
+   "stats": {
+    "power": 2,
+    "guard": 2,
+    "speed": 2
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/gentle/tr41"
+   ],
+   "usual": "hatchling",
+   "sprites": {
+    "idle": [
+     "sprites/claykin-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 2945344365
+  },
+  {
+   "id": "v-tama/potterling/k1ln",
+   "name": "Potterling",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Small walking jug with a cracked lid",
+   "stats": {
+    "power": 4,
+    "guard": 4,
+    "speed": 4
+   },
+   "traits": [
+    "v-tama/earth/tr41"
+   ],
+   "usual": "toddler",
+   "sprites": {
+    "idle": [
+     "sprites/potterling-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1447623269
+  },
+  {
+   "id": "v-tama/shardling/k1ln",
+   "name": "Shardling",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Jagged heap of broken pots",
+   "stats": {
+    "power": 8,
+    "guard": 4,
+    "speed": 12
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/shadow/tr41"
+   ],
+   "usual": "youngster",
+   "sprites": {
+    "idle": [
+     "sprites/shardling-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 590952019
+  },
+  {
+   "id": "v-tama/kilnback/k1ln",
+   "name": "Kilnback",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Tortoise with a lit furnace for a shell",
+   "stats": {
+    "power": 12,
+    "guard": 9,
+    "speed": 3
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/fire/tr41"
+   ],
+   "usual": "youngster",
+   "sprites": {
+    "idle": [
+     "sprites/kilnback-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 382643365
+  },
+  {
+   "id": "v-tama/glazewing/k1ln",
+   "name": "Glazewing",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Bird with shiny glazed feathers",
+   "stats": {
+    "power": 7,
+    "guard": 6,
+    "speed": 11
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/air/tr41"
+   ],
+   "usual": "youngster",
+   "sprites": {
+    "idle": [
+     "sprites/glazewing-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1102629001
+  },
+  {
+   "id": "v-tama/urnox/k1ln",
+   "name": "Urnox",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Sturdy ox built from stacked urns",
+   "stats": {
+    "power": 8,
+    "guard": 11,
+    "speed": 5
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/gentle/tr41"
+   ],
+   "usual": "youngster",
+   "sprites": {
+    "idle": [
+     "sprites/urnox-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 4233896615
+  },
+  {
+   "id": "v-tama/hearthwarden/k1ln",
+   "name": "Hearthwarden",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Tall guardian with a fireplace in its chest",
+   "stats": {
+    "power": 16,
+    "guard": 20,
+    "speed": 10
+   },
+   "traits": [
+    "v-tama/fire/tr41",
+    "v-tama/gentle/tr41"
+   ],
+   "usual": "adult",
+   "sprites": {
+    "idle": [
+     "sprites/hearthwarden-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 2274250696
+  },
+  {
+   "id": "v-tama/ashwanderer/k1ln",
+   "name": "Ashwanderer",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Cloaked traveller trailing soft ash",
+   "stats": {
+    "power": 14,
+    "guard": 12,
+    "speed": 20
+   },
+   "traits": [
+    "v-tama/air/tr41",
+    "v-tama/shadow/tr41"
+   ],
+   "usual": "adult",
+   "sprites": {
+    "idle": [
+     "sprites/ashwanderer-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1968711920
+  },
+  {
+   "id": "v-tama/sunforge/k1ln",
+   "name": "Sunforge",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Giant bell-shaped forge with a small sun inside",
+   "stats": {
+    "power": 34,
+    "guard": 24,
+    "speed": 18
+   },
+   "traits": [
+    "v-tama/fire/tr41",
+    "v-tama/machine/tr41"
+   ],
+   "usual": "elder",
+   "sprites": {
+    "idle": [
+     "sprites/sunforge-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 2139265969
+  },
+  {
+   "id": "v-tama/porcelord/k1ln",
+   "name": "Porcelord",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Flawless white porcelain knight",
+   "stats": {
+    "power": 24,
+    "guard": 36,
+    "speed": 16
+   },
+   "traits": [
+    "v-tama/earth/tr41",
+    "v-tama/machine/tr41"
+   ],
+   "usual": "elder",
+   "sprites": {
+    "idle": [
+     "sprites/porcelord-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 1514385224
+  },
+  {
+   "id": "v-tama/smokeherald/k1ln",
+   "name": "Smokeherald",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Long smoke serpent wearing a clay mask",
+   "stats": {
+    "power": 22,
+    "guard": 18,
+    "speed": 36
+   },
+   "traits": [
+    "v-tama/air/tr41",
+    "v-tama/shadow/tr41"
+   ],
+   "usual": "elder",
+   "sprites": {
+    "idle": [
+     "sprites/smokeherald-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 554039052
+  },
+  {
+   "id": "v-tama/mosaic-king/k1ln",
+   "name": "Mosaic King",
+   "creator": "v-tama",
+   "version": 1,
+   "look": "Patchwork ruler made of every broken piece",
+   "stats": {
+    "power": 28,
+    "guard": 28,
+    "speed": 20
+   },
+   "traits": [
+    "v-tama/earth/tr41"
+   ],
+   "usual": "elder",
+   "sprites": {
+    "idle": [
+     "sprites/mosaic-king-k1ln/idle_1.png"
+    ]
+   },
+   "drawn": 3497489088
+  }
+ ],
+ "traits": [
+  {
+   "id": "v-tama/fire/tr41",
+   "name": "Fire",
+   "desc": "",
+   "color": "#d8432b",
+   "icon": {
+    "bits": "030003000fc00fc00ff00ff03ffc3ffcfc3ffc3ff00ff00f3c3c3c3c0ff00ff0"
+   }
+  },
+  {
+   "id": "v-tama/earth/tr41",
+   "name": "Earth",
+   "desc": "",
+   "color": "#8a5a2e",
+   "icon": {
+    "bits": "000000000ff00ff03ffc3ffcffffffffffffffffffffffff3ffc3ffc00000000"
+   }
+  },
+  {
+   "id": "v-tama/air/tr41",
+   "name": "Air",
+   "desc": "",
+   "color": "#5b8fa8",
+   "icon": {
+    "bits": "f000f000ff00ff003ff03ff00ffc0ffc03fc03fc00fc00fc0030003000000000"
+   }
+  },
+  {
+   "id": "v-tama/machine/tr41",
+   "name": "Machine",
+   "desc": "",
+   "color": "#5d6470",
+   "icon": {
+    "bits": "33cc33cc3ffc3ffcfc3ffc3ff00ff00ffc3ffc3f3ffc3ffc33cc33cc00000000"
+   }
+  },
+  {
+   "id": "v-tama/gentle/tr41",
+   "name": "Gentle",
+   "desc": "",
+   "color": "#c94f7c",
+   "icon": {
+    "bits": "3c3c3c3cffffffffffffffffffffffff3ffc3ffc0ff00ff003c003c000000000"
+   }
+  },
+  {
+   "id": "v-tama/shadow/tr41",
+   "name": "Shadow",
+   "desc": "",
+   "color": "#4b3a78",
+   "icon": {
+    "bits": "0ff00ff03f003f00fc00fc00fc00fc00fc00fc003f003f000ff00ff000000000"
+   }
+  }
+ ],
+ "groups": []
+}
