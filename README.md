@@ -165,7 +165,7 @@ Turn on **Settings > Developer options** to see the **Build** page.
 | **Monsters** | Names, stats, traits, notes and sprites, with animations for idle, walking, attacking, defeat and more |
 | **Trees** | Which creature evolves into which, and under what conditions |
 | **Levels** | The steps from egg to final form, and how long each one lasts |
-| **Traits** | Types such as Fire or Water, with their own colour and icon |
+| **Traits** | Types such as Fire or Water, with their own colour and icon. Sort them into groups, and choose for each group if a monster can have only one of its traits or several |
 | **Places** | Day and night pictures, moving pictures, the ground line and the memory each one leaves |
 
 Sprites can be single pictures, GIFs or sprite sheets.
