@@ -79,13 +79,22 @@ const text = (page, id) => page.locator(id).textContent();
 // 1. The same visit to the source and to the built copy must show the same pages and leave the same save
 async function visit(folder) {
   const s = await site(folder), errors = [], seen = {}, page = await player(s.url, errors);
-  const look = async name => { await page.waitForTimeout(120); seen[name] = (await page.evaluate(() => [...document.querySelectorAll('main > section:not([hidden]), #nav')].map(e => e.innerHTML).join('\n'))).replace(/blob:[^"')]+/g, 'blob:').replaceAll(s.url, '/').replace(/>\n+</g, '><'); };
+  const look = async name => { await page.waitForTimeout(120); seen[name] = (await page.evaluate(() => [...document.querySelectorAll('main > section:not([hidden]), #nav')].map(e => {
+    // Where the creature stands and what it eats right now depend on the moment of the look, so leave them out
+    e = e.cloneNode(true);
+    e.querySelector('#prop')?.remove();
+    const pet = e.querySelector('#spr'); for (const a of ['class', 'style', 'src']) pet?.removeAttribute(a);
+    e.querySelector('#scr')?.style.removeProperty('--gy');
+    return e.innerHTML;
+  }).join('\n'))).replace(/blob:[^"')]+/g, 'blob:').replaceAll(s.url, '/').replace(/>\n+</g, '><'); };
   await skipTour(page);
   await look('eggs');
   await hatch(page);
   for (const hours of [1, 9, 30, 60]) {
+    // Leave the game first: its clock ticks every second and could notice the new time before the reload
+    await page.goto('about:blank');
     await page.clock.setFixedTime(START + hours * HOUR);
-    await page.reload();
+    await page.goto(s.url);
     await page.waitForSelector('#nav button');
     await skipTour(page);
     const feed = page.locator('#a-feed');
