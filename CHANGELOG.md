@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Editable level IDs:** change the ID of a level or a level set on the Build page. Trees, monsters, conditions, farms and journals follow. ([`20bdd67`](https://github.com/StavSaad/v-tama/commit/20bdd67))
 - **Import from GitHub:** paste a link to a public repository to see the packs in it, as `.vtam` files or as unpacked folders, and choose one to import. ([`d1452e3`](https://github.com/StavSaad/v-tama/commit/d1452e3))
 - **Share as a pack:** one evolution tree with everything it needs, in one `.vtam` file and never with your progress. A pack has a title, a description, a cover and a version. Importing one keeps your own version of anything you already have, unless you choose otherwise. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
 - **Editable place IDs:** the pictures, trees, conditions, farms and memories of a place follow. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
