@@ -6,6 +6,8 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Share as a pack:** one evolution tree with everything it needs, in one `.vtam` file and never with your progress. A pack has a title, a description, a cover and a version. Importing one keeps your own version of anything you already have, unless you choose otherwise. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
+- **Editable place IDs:** the pictures, trees, conditions, farms and memories of a place follow. ([`587f36f`](https://github.com/StavSaad/v-tama/commit/587f36f))
 - **Album search:** find creatures by name, trait, level or hint, or show only the ones you found. A search never gives away one you have not found. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
 - **Build page search and filters:** by trait, by "No sprite" or by "Not in any tree". You can also choose several monsters and add or remove a trait for all of them at once. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
 - **Undo** for the last deletion or change to many monsters on the Build page. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
