@@ -191,6 +191,14 @@ Sprites can be single pictures, GIFs or sprite sheets.
 
 Export one creature or everything you have as a `.vtam` file. Whoever imports it chooses what to take before anything changes, and can undo the import. No other file type can be imported. If an older backup ends in `.vtam.zip`, remove `.zip` from its name.
 
+To share one evolution tree, open it on the Build page and choose **Share as a pack**:
+
+- The file holds the tree with everything it needs: its monsters and their sprites, traits and trait groups, levels, and places. Your progress is never in it.
+- Give it a title, a description and a cover. The version number goes up by itself when something in the tree changes.
+- The page lists what goes in, what you can leave out, and any condition that needs a monster from another tree.
+- **Save file** works everywhere. **Share file** opens the device's share window, in browsers that accept `.vtam` files.
+- Whoever imports a pack keeps their own version of anything they already have, unless they choose otherwise.
+
 ### Going back
 
 The back button on Android, the back swipe on iPhone and the browser's back arrow all go to the page you were on before. If a window is open, they close it first. From the first page, back leaves the game.

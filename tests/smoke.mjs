@@ -161,7 +161,24 @@ async function goBack() {
   await page.context().close(); s.close();
 }
 
-const results = await Promise.allSettled([same(), upgrade(), goBack()]);
+// 4. A pack made in the built copy opens in the source, and holds one tree and no progress
+async function packs() {
+  const [s, src] = await Promise.all([site('dist/'), site('./')]), errors = [], page = await player(s.url, errors), other = await player(src.url, errors);
+  await hatch(page);
+  await go(page, 'set'); await unfold(page, 'more'); await page.click('#s-dev');
+  await go(page, 'mon'); await page.click('#tab-trees'); await page.click('[data-do=topen]'); await page.click('[data-do=pkopen]');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.click('[data-do=pksave]')]);
+  const buffer = await readFile(await d.path());
+  ok('a pack is a .vtam without progress', d.suggestedFilename().endsWith('.vtam') && !buffer.includes('save.json'), d.suggestedFilename());
+  await skipTour(other); await go(other, 'set');
+  await other.setInputFiles('#imp', {name: d.suggestedFilename(), mimeType: 'application/octet-stream', buffer});
+  await other.waitForSelector('[data-do=ioin]');
+  ok('the pack opens in the source', (await text(other, '#v-set')).includes('Pack by') && await other.isEnabled('[data-do=ioin]'));
+  ok('no page errors with packs', !errors.length, errors.join('; '));
+  s.close(); src.close();
+}
+
+const results = await Promise.allSettled([same(), upgrade(), goBack(), packs()]);
 for (const r of results) if (r.status === 'rejected') ok('test ran to the end', false, r.reason.stack);
 await browser.close();
 console.log(failed ? `${failed} checks failed` : 'All checks passed');
