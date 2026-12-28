@@ -1,0 +1,70 @@
+# Changelog
+
+Everything notable that changed in v-tama, newest first. The game has no version numbers: every push to `main` goes live, so changes are grouped by day (UTC). Each line links to the commit it came from.
+
+## 2026-12-28
+
+### Added
+
+- **Album search:** find creatures by name, trait, level or hint, or show only the ones you found. A search never gives away one you have not found. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- **Build page search and filters:** by trait, by "No sprite" or by "Not in any tree". You can also choose several monsters and add or remove a trait for all of them at once. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- **Undo** for the last deletion or change to many monsters on the Build page. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- **Backup reminder:** Settings shows the date of your last backup, and the pet page reminds you after a week without one. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- **Trait groups:** choose for each group if a monster can have only one of its traits or several. Traits and groups can be reordered, and their IDs edited. ([`11e416a`](https://github.com/StavSaad/v-tama/commit/11e416a))
+
+### Changed
+
+- Settings are folded into sections. ([`b54aaf8`](https://github.com/StavSaad/v-tama/commit/b54aaf8))
+- Android's back button, the iPhone back swipe and the browser's back arrow go to the previous page of the game, and close an open window first. ([`7e819f2`](https://github.com/StavSaad/v-tama/commit/7e819f2))
+
+## 2026-12-27
+
+First public release, and the updates that followed the same day.
+
+### Added
+
+- **The game:** a starter family of clay creatures with branching evolutions, training, battles, farms, places that leave memories, five device skins, life journals, care alerts, your own translations, offline play, `.vtam` import and export, and an editor for monsters, sprites, animations, levels and trees. ([`7a59a84`](https://github.com/StavSaad/v-tama/commit/7a59a84))
+- **Fusion:** a pet can join with a retired partner, which is used up. ([`24f1141`](https://github.com/StavSaad/v-tama/commit/24f1141))
+- **Skins for the whole game:** colours, fonts and pictures for every page, with buttons you can move, resize or hide. ([`5ef220b`](https://github.com/StavSaad/v-tama/commit/5ef220b))
+- **Places on the Build page:** rename, change, hide and restore the built-in places, set the ground line, use moving pictures, and give each tree a starting place. Places can be picked when exporting. ([`e35c22b`](https://github.com/StavSaad/v-tama/commit/e35c22b))
+- **Win rate and time of day** as evolution conditions. ([`b02fdc7`](https://github.com/StavSaad/v-tama/commit/b02fdc7))
+- **Sounds and vibration,** with volume and mute. ([`ff26288`](https://github.com/StavSaad/v-tama/commit/ff26288))
+- **Album hints,** written from each creature's evolution conditions, and secret forms that show only a question mark until found. ([`ff26288`](https://github.com/StavSaad/v-tama/commit/ff26288))
+- **Album details:** tap a monster you have found to read about it. ([`ee4e262`](https://github.com/StavSaad/v-tama/commit/ee4e262))
+- **Tutorials** on the first visit to the pet, farm and album pages. Settings can reset them. ([`45362ff`](https://github.com/StavSaad/v-tama/commit/45362ff))
+- **One search window** on the Build page for every monster choice, such as next forms and fusion partners. ([`55607f1`](https://github.com/StavSaad/v-tama/commit/55607f1))
+- **Shortcut button** in Settings, for the home screen or desktop. ([`5e5386b`](https://github.com/StavSaad/v-tama/commit/5e5386b))
+- **Link to this repository** in Settings. ([`19f7e3a`](https://github.com/StavSaad/v-tama/commit/19f7e3a))
+
+### Changed
+
+- Good care makes a pet live longer and care mistakes make its life shorter. The time to the next stage is no longer shown. ([`dd35ad0`](https://github.com/StavSaad/v-tama/commit/dd35ad0))
+- A form can evolve into another form of the same level. Loops are blocked, and a pet never returns to a form it has been. ([`f2bf283`](https://github.com/StavSaad/v-tama/commit/f2bf283))
+- The Build page and the test speed show only with developer options turned on. ([`390258d`](https://github.com/StavSaad/v-tama/commit/390258d))
+- Battle takes the place of the Light button, and every button on the pet page makes a sound. ([`cd0b02e`](https://github.com/StavSaad/v-tama/commit/cd0b02e))
+- The food, mood and energy bars have icons, and the device buttons no longer show names. ([`2114a23`](https://github.com/StavSaad/v-tama/commit/2114a23))
+- The pet page shows the species name, with a pen for editing the nickname. ([`10ceb5d`](https://github.com/StavSaad/v-tama/commit/10ceb5d))
+- The place and mute buttons sit in the device's top corners. ([`0ce238b`](https://github.com/StavSaad/v-tama/commit/0ce238b)) ([`07c0c8f`](https://github.com/StavSaad/v-tama/commit/07c0c8f))
+- The app icon is now a hatching egg. ([`e216a7c`](https://github.com/StavSaad/v-tama/commit/e216a7c))
+- The phone's top and bottom bars match the page. ([`2ab4274`](https://github.com/StavSaad/v-tama/commit/2ab4274))
+- Exports are plain `.vtam` files, without `.zip` at the end. ([`88410f1`](https://github.com/StavSaad/v-tama/commit/88410f1))
+- Imports and exports show their progress, use less memory and explain what went wrong. ([`f0ee697`](https://github.com/StavSaad/v-tama/commit/f0ee697))
+
+### Removed
+
+- Importing `.vtam.zip` and JSON files. If an older backup ends in `.vtam.zip`, remove `.zip` from its name. ([`07c0c8f`](https://github.com/StavSaad/v-tama/commit/07c0c8f)) ([`837431b`](https://github.com/StavSaad/v-tama/commit/837431b))
+
+### Fixed
+
+- Importing a file on a phone: the game no longer loses the chosen file while the file picker is open. ([`9dd7823`](https://github.com/StavSaad/v-tama/commit/9dd7823))
+- Long names fit on the device. ([`a584efb`](https://github.com/StavSaad/v-tama/commit/a584efb))
+
+### Documentation and publishing
+
+- A workflow shrinks the game, tests the result in a browser, and publishes it only if every check passes. ([`74a7597`](https://github.com/StavSaad/v-tama/commit/74a7597))
+- The readme was rewritten with pictures, tables and an evolution chart, after an earlier addition about the game's inspiration and where data is saved. ([`ee4afd2`](https://github.com/StavSaad/v-tama/commit/ee4afd2)) ([`04e44a2`](https://github.com/StavSaad/v-tama/commit/04e44a2))
+
+## Contributors
+
+- **[Stav (@StavSaad)](https://github.com/StavSaad):** creator of v-tama and author of every commit listed here.
+- **Claude (Anthropic's AI model):** credited as co-author on every commit listed here.

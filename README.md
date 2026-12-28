@@ -227,6 +227,7 @@ python3 -m http.server
 | `sw.js` | Offline play and alerts |
 | `manifest.webmanifest` | Name, colours and icons for the installed app |
 | `docs/` | Pictures for this readme |
+| [`CHANGELOG.md`](CHANGELOG.md) | What changed, day by day |
 | `tools/build.mjs` | Makes the smaller copy that is published |
 | `tests/smoke.mjs` | Tests that copy in a browser before it is published |
 | `.github/workflows/deploy.yml` | Runs both, then publishes the site |
