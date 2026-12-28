@@ -199,6 +199,28 @@ To share one evolution tree, open it on the Build page and choose **Share as a p
 - **Save file** works everywhere. **Share file** opens the device's share window, in browsers that accept `.vtam` files.
 - Whoever imports a pack keeps their own version of anything they already have, unless they choose otherwise.
 
+#### Sharing packs through a GitHub repository
+
+Put your packs in any public GitHub repository and share its link. In the game, **Settings > Files and backup > Import from GitHub** lists every pack behind that link.
+
+A repository can hold one pack or many, each in its own folder if you like, in either form:
+
+```text
+my-packs/
+├── cave-family.vtam        a packed pack: the file as the game saved it
+└── forest-family/          an unpacked pack: the same file, unzipped
+    ├── manifest.json
+    ├── monsters.json
+    ├── trees/
+    └── sprites/
+```
+
+- **Links:** a link to the repository, or to one branch, folder or file in it.
+- **Unpacked packs** let people see the art and the changes on GitHub, but every picture is a separate download. For a tree with hundreds of pictures, the `.vtam` file opens faster.
+- **Uploading in a browser:** GitHub takes files up to 25 MB, and up to 100 files at a time. Use Git or GitHub Desktop for more. Files kept in Git LFS cannot be read.
+- **Progress is ignored:** if a file in a repository holds someone's progress, the game leaves it out.
+- **Limits:** GitHub answers about 30 searches an hour from one network. The repository must be public.
+
 ### Going back
 
 The back button on Android, the back swipe on iPhone and the browser's back arrow all go to the page you were on before. If a window is open, they close it first. From the first page, back leaves the game.

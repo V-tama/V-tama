@@ -174,6 +174,14 @@ async function packs() {
   await other.setInputFiles('#imp', {name: d.suggestedFilename(), mimeType: 'application/octet-stream', buffer});
   await other.waitForSelector('[data-do=ioin]');
   ok('the pack opens in the source', (await text(other, '#v-set')).includes('Pack by') && await other.isEnabled('[data-do=ioin]'));
+  // The same file, from a pretend GitHub repository
+  const sha = 'a'.repeat(40), say = body => ({body, headers: {'access-control-allow-origin': '*'}});
+  await page.route('https://api.github.com/**', r => r.fulfill(say(r.request().url().includes('/commits/') ? sha : JSON.stringify({tree: [{path: 'packs/clay.vtam', mode: '100644', type: 'blob', size: buffer.length}]}))));
+  await page.route(`https://raw.githubusercontent.com/me/packs/${sha}/packs/clay.vtam`, r => r.fulfill(say(buffer)));
+  await go(page, 'set'); await unfold(page, 'files'); await page.click('[data-do=gitpage]');
+  await page.fill('#git-link', 'https://github.com/me/packs'); await page.click('#git-go'); await page.click('[data-do=gitget]');
+  await page.waitForSelector('[data-do=ioin]');
+  ok('a pack opens from a GitHub link', (await text(page, '#v-set')).includes('Pack by') && await page.isEnabled('[data-do=ioin]'));
   ok('no page errors with packs', !errors.length, errors.join('; '));
   s.close(); src.close();
 }
