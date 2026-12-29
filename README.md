@@ -194,7 +194,7 @@ Export one creature or everything you have as a `.vtam` file. Whoever imports it
 To share one evolution tree, open it on the Build page and choose **Share as a pack**:
 
 - The file holds the tree with everything it needs: its monsters and their sprites, traits and trait groups, levels, and places. Your progress is never in it.
-- Give it a title, a description and a cover. The version number goes up by itself when something in the tree changes.
+- Give it a title, a description, a cover and an icon. Without an icon, the cover is used. The version number goes up by itself when something in the tree changes.
 - The page lists what goes in, what you can leave out, and any condition that needs a monster from another tree.
 - **Save file** works everywhere. **Share file** opens the device's share window, in browsers that accept `.vtam` files.
 - Whoever imports a pack keeps their own version of anything they already have, unless they choose otherwise.
@@ -215,6 +215,18 @@ my-packs/
     └── sprites/
 ```
 
+- **Name, icon and description:** three lines at the top of `manifest.json`, shown in lists of packs and before an import. The game writes them for you (**Share as a pack**, or **Export some > About this file**), or you can add them by hand:
+
+  ```json
+  {
+   "name": "Forest family",
+   "description": "Ten creatures that like the woods.",
+   "icon": "icon.png",
+   "format": "vtam"
+  }
+  ```
+
+  Only the first three are new here: keep everything else that is in the file. `icon` is the path of a PNG, GIF, WebP or JPG inside the pack, up to 1 MB, best beside `manifest.json` as `icon.png`. It is shown at up to 96 pixels. For players who already have the pack, a new listing appears by itself at the next check.
 - **Links:** a link to the repository, or to one branch, folder or file in it.
 - **Unpacked packs** let people see the art and the changes on GitHub. The game downloads their files side by side and opens them in one tap, whatever the size. It cannot use GitHub's own ZIP download, because GitHub does not let other sites read it.
 - **Picture sheets:** all frames of a creature travel in one PNG, one animation per row, so a pack has hundreds of files and not thousands. Packs and exports use sheets. A backup with your progress keeps every frame as its own file. Packs in the older layout still open.
