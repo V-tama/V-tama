@@ -2,6 +2,16 @@
 
 Everything notable that changed in v-tama, newest first. The game has no version numbers: every push to `main` goes live, so changes are grouped by day (UTC). Each line links to the commit it came from.
 
+## 2026-12-29
+
+### Changed
+
+- **Import from GitHub:** unpacked packs now come in through the repository's ZIP download, so a pack with thousands of pictures opens in seconds. A ZIP you already downloaded can be opened too. ([`883b9ad`](https://github.com/StavSaad/v-tama/commit/883b9ad))
+
+### Fixed
+
+- A level or trait whose ID has only one part lost its icon when it was exported and imported. Files made before this fix import correctly too. ([`883b9ad`](https://github.com/StavSaad/v-tama/commit/883b9ad))
+
 ## 2026-12-28
 
 ### Added
