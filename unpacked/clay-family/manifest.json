@@ -1,8 +1,11 @@
 {
  "format": "vtam",
+ "name": "Classic clay family",
+ "description": "The clay creatures that come with the game: fourteen of them, from one egg to four final forms.",
+ "icon": "icon.png",
  "pack": {
-  "title": "Clay family",
-  "text": "A sample pack: the built-in clay family.",
+  "title": "Classic clay family",
+  "text": "The clay creatures that come with the game: fourteen of them, from one egg to four final forms.",
   "creator": "v-tama",
   "version": 1,
   "tree": "v-tama/kiln-family/k1ln",
@@ -11,7 +14,7 @@
  },
  "formatVersion": 1,
  "creator": "v-tama",
- "created": "2026-12-28",
+ "created": "2026-12-29",
  "contains": {
   "monsters": 14,
   "trees": 1,
