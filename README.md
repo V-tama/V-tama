@@ -68,10 +68,10 @@ Look in about three times a day to feed, play with, clean and train your creatur
 | Rule | Value |
 | --- | --- |
 | Full food or mood bar | Lasts about 12 waking hours |
-| Empty energy bar | Refills in about 8 waking hours |
+| Empty energy bar | Refills in about 8 hours awake, or 4 hours asleep |
 | Mess | One more about every 6 waking hours. Three make it sick |
 | Care mistake | An hour hungry, unhappy or sick, then one more every 4 hours |
-| Sleep | 22:00 to 7:00, which you can change. Food and mood stop falling |
+| Sleep | 22:00 to 7:00, which you can change. Food and mood stop falling, and energy comes back twice as fast |
 | Time away | Counts for up to 24 hours, with at most 3 care mistakes |
 | Good care | Each waking hour with every need met adds 12 minutes of life |
 | Poor care | Each care mistake takes away 6 hours |

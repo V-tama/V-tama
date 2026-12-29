@@ -276,8 +276,9 @@ const feels=s=>{const m=mon(s,s.pet?.id);let n=0;for(const i of m?.traits||[]){c
 function moodDrop(s){const p=s.pet,d=slower(p,'mood')/180,f=feels(s),lose=Math.min(p.mood,d*(f>0?.8:f<0?1.25:1));p.sulk=Math.min(4-p.mood,p.sulk||0)+Math.max(0,lose-Math.min(p.mood,d));p.mood=Math.max(0,p.mood-lose);
  const spare=p.mood<=0&&p.sulk>1e-9;if(spare)p.sulk-=d;if(!(p.sulk>1e-9))delete p.sulk;return spare}
 function minute(s,ctx){const p=s.pet,q=spot(s),m=mon(s,p.id),si=q.i;p.age++;p.life++;(p.places||={})[s.bg]=(p.places[s.bg]||0)+1;
- if(si>0){if(!asleep(s)){
-  p.food=Math.max(0,p.food-slower(p,'food')/180);const spare=moodDrop(s);p.energy=Math.min(4,p.energy+1/120/slower(p,'energy'));
+ // Energy comes back all day, and twice as fast during sleep.
+ if(si>0){const zz=asleep(s);p.energy=Math.min(4,p.energy+(zz?2:1)/120/slower(p,'energy'));if(!zz){
+  p.food=Math.max(0,p.food-slower(p,'food')/180);const spare=moodDrop(s);
   if(++p.messT>=360){p.messT=0;p.mess=Math.min(4,p.mess+1);if(p.mess>=3&&!p.sick){p.sick=true;say(s,petName(s)+' fell sick','sick')}}
   const c=calls(p);for(const k in c){if(!c[k]){p.wait[k]=0;continue}if(k==='mood'&&spare)continue;p.wait[k]=(p.wait[k]||0)+1;if((p.wait[k]-60)%240===0&&ctx.mistakes<ctx.cap){ctx.mistakes++;p.mistakes++;p.bond=Math.max(0,p.bond-3);p.care=Math.max(-CARE_CAP,(p.care||0)-CARE_MISS);say(s,'Care mistake: '+{food:'hungry',mood:'unhappy',sick:'sick'}[k]+' for too long','miss')}}
   if(p.food>1&&p.mood>1&&!p.sick&&p.mess<2)p.care=Math.min(CARE_CAP,(p.care||0)+CARE_GOOD)}}
@@ -2628,7 +2629,7 @@ Growing up
 It evolves by itself
 Care mistakes, training, wins and bond can all change what it becomes.
 It sleeps at night
-The lights go out by themselves, and food and mood stop falling. The youngest pets stay awake.
+The lights go out by themselves, food and mood stop falling, and energy comes back twice as fast. The youngest pets stay awake.
 It never dies
 At the end it retires to your farm. Good care gives it a longer life.
 Your farm
@@ -2822,7 +2823,7 @@ pet:[['Raise your pet',[['paw','Choose an egg','Tap one under the device. It hat
 ['Care for it',[['feed','','Fills food and makes your bond stronger.'],['play','','Lifts mood and makes your bond stronger.'],['treat','','Lifts mood twice as much, but too many weaken your bond.'],['clean','','Clears the mess. Too much mess makes your pet sick.'],['heal','','Cures a sick pet.']]],
 ['Make it stronger',[['train','','Raises Power, Guard or Speed. Uses energy.'],['battle','','Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.'],['fuse','','Shows up when your pet can fuse with one from your farm. That one is used up.']]],
 ['Other buttons',[['pause','','Stops time until you tap it again.'],['place','','Goes to the next place. The one it stays in most leaves a memory for later eggs.'],['mute','','Turns the sound off or on.'],['journal','','The story of its life so far.']]],
-['Growing up',[['star','It evolves by itself','Care mistakes, training, wins and bond can all change what it becomes.'],['eyeoff','It sleeps at night','The lights go out by themselves, and food and mood stop falling. The youngest pets stay awake.'],['house','It never dies','At the end it retires to your farm. Good care gives it a longer life.']]]],
+['Growing up',[['star','It evolves by itself','Care mistakes, training, wins and bond can all change what it becomes.'],['eyeoff','It sleeps at night','The lights go out by themselves, food and mood stop falling, and energy comes back twice as fast. The youngest pets stay awake.'],['house','It never dies','At the end it retires to your farm. Good care gives it a longer life.']]]],
 farm:[['Your farm',[['house','A home for retired pets','A pet moves here at the end of its life. Each farm holds 20.'],['paw','Tap a pet','See its forms, give it a nickname or move it to another farm.'],['star','Favourite','A pet with a star cannot be used up in a fusion.'],['book','Life journal','Read everything that happened in its life.']]],
 ['Look after your farms',[['plus','New farm','Add as many as you like.'],['gear','Farm settings','Change the name and the place, or choose which farm new arrivals go to.'],['move','Move pets','With two farms or more, select pets and move them together.'],['fuse','Friends matter','Some pets evolve only if certain friends live on a farm, or by fusing with one.']]]],
 col:[['Your album',[['album','Every pet you find','A monster is added when your pet becomes it.'],['search','Search','Look for a name, a trait, a level or a hint.'],['eye','Tap one you found','See its picture, stats and notes.'],['paw','Not found yet','These are dark shapes until you raise them. A question mark is a secret.']]],
