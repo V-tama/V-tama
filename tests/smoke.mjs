@@ -196,7 +196,7 @@ async function packs() {
   await page.unroute('https://api.github.com/**');
   await page.route('https://api.github.com/**', r => r.fulfill(say(r.request().url().includes('/commits/') ? 'b'.repeat(40) : JSON.stringify({tree: [{path: 'packs/clay.vtam', mode: '100644', type: 'blob', size: buffer.length, sha: 'newer'}]}))));
   await page.route(`https://raw.githubusercontent.com/me/packs/${'b'.repeat(40)}/packs/clay.vtam`, r => r.fulfill(say(buffer)));
-  await go(page, 'set'); await unfold(page, 'files'); await page.click('[data-do=gitpage]'); await page.click('[data-do=gitcheck]');
+  await go(page, 'set'); await page.click('[data-do=packspage]'); await page.click('[data-do=gitcheck]');
   await page.waitForSelector('[data-do=gitup]');
   await go(page, 'pet'); await page.waitForSelector('#git-news');
   ok('an update of a pack is told', (await text(page, '#git-news')).includes('1 pack has an update'));
