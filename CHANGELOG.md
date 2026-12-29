@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **A notice when a new version of the game is out**, on the pet page and in Settings, with a button that loads it. ([`8509362`](https://github.com/StavSaad/v-tama/commit/8509362))
 - **A tutorial for Your packs**, shown the first time that page opens. ([`66f145d`](https://github.com/StavSaad/v-tama/commit/66f145d))
 - **Uninstall** for every pack, with an undo. The classic clay family is now an installed pack from the `sample/packs` branch, so it gets updates and can be uninstalled too. The game also works with no creatures at all. ([`04e24e7`](https://github.com/StavSaad/v-tama/commit/04e24e7))
 - **Name, icon and description** in `manifest.json`, for packs and for any other `.vtam` file. They show in Your packs, in Import from GitHub and before an import, and can be written by hand. ([`047e923`](https://github.com/StavSaad/v-tama/commit/047e923))
@@ -26,6 +27,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Fixed
 
+- For up to 10 minutes after a release, opening the game could still show the version before it. ([`8509362`](https://github.com/StavSaad/v-tama/commit/8509362))
 - A level or trait whose ID has only one part lost its icon when it was exported and imported. Files made before this fix import correctly too. ([`883b9ad`](https://github.com/StavSaad/v-tama/commit/883b9ad))
 
 ## 2026-12-28
