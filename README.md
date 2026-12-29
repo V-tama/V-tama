@@ -201,7 +201,7 @@ To share one evolution tree, open it on the Build page and choose **Share as a p
 
 #### Sharing packs through a GitHub repository
 
-Put your packs in any public GitHub repository and share its link. In the game, **Settings > Files and backup > Import from GitHub** lists every pack behind that link.
+Put your packs in any public GitHub repository and share its link. In the game, **Settings > Your packs > Import from GitHub** lists every pack behind that link.
 
 A repository can hold one pack or many, each in its own folder if you like, in either form:
 
@@ -234,6 +234,7 @@ my-packs/
 - **Uploading in a browser:** GitHub takes files up to 25 MB, and up to 100 files at a time. Use Git or GitHub Desktop for more. Files kept in Git LFS cannot be read.
 - **Progress is ignored:** if a file in a repository holds someone's progress, the game leaves it out.
 - **Updates:** the game remembers the link of every pack you import from GitHub and looks if the pack has changed there: when the game opens, when you come back to it, and every three hours while it is open. If it has, the pet page tells you, and **Settings > Your packs** has an **Update** button. Parts you have not touched take the new version, and parts you changed yourself stay, unless you choose otherwise.
+- **Small updates:** an update of an unpacked pack downloads the texts and only the pictures that changed. The rest comes from the pictures already in the game, unless you changed them. A `.vtam` file is always downloaded whole, so unpacked is better for a large pack that changes often.
 - **Uninstall:** every pack in **Settings > Your packs** can be uninstalled, and you can undo that until you close the game. Monsters that live on your farms, or that another tree needs, stay.
 - **The classic clay family** is a pack too. It comes with the game, works offline, and gets its updates from the [`sample/packs`](https://github.com/StavSaad/v-tama/tree/sample/packs/unpacked/clay-family) branch. If you uninstall it, **Import from GitHub > Find the classic clay family** brings it back.
 - **Publishing an update:** put the new file or folder in the place of the old one. If its name or folder changes, the game cannot find it any more.
