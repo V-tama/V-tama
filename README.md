@@ -234,6 +234,8 @@ my-packs/
 - **Uploading in a browser:** GitHub takes files up to 25 MB, and up to 100 files at a time. Use Git or GitHub Desktop for more. Files kept in Git LFS cannot be read.
 - **Progress is ignored:** if a file in a repository holds someone's progress, the game leaves it out.
 - **Updates:** the game remembers the link of every pack you import from GitHub and looks if the pack has changed there: when the game opens, when you come back to it, and every three hours while it is open. If it has, the pet page tells you, and **Settings > Your packs** has an **Update** button. Parts you have not touched take the new version, and parts you changed yourself stay, unless you choose otherwise.
+- **Uninstall:** every pack in **Settings > Your packs** can be uninstalled, and you can undo that until you close the game. Monsters that live on your farms, or that another tree needs, stay.
+- **The classic clay family** is a pack too. It comes with the game, works offline, and gets its updates from the [`sample/packs`](https://github.com/StavSaad/v-tama/tree/sample/packs/unpacked/clay-family) branch. If you uninstall it, **Import from GitHub > Find the classic clay family** brings it back.
 - **Publishing an update:** put the new file or folder in the place of the old one. If its name or folder changes, the game cannot find it any more.
 - **Limits:** GitHub answers about 30 searches an hour from one network. The repository must be public.
 
