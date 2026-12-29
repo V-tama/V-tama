@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Name, icon and description** in `manifest.json`, for packs and for any other `.vtam` file. They show in Your packs, in Import from GitHub and before an import, and can be written by hand. ([`047e923`](https://github.com/StavSaad/v-tama/commit/047e923))
 - **Pack updates:** the game remembers where a pack from GitHub came from, checks once a day if it has changed there, and tells you on the pet page. An update keeps the parts you changed yourself. ([`79fbb79`](https://github.com/StavSaad/v-tama/commit/79fbb79))
 
 ### Changed
