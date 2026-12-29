@@ -216,8 +216,9 @@ my-packs/
 ```
 
 - **Links:** a link to the repository, or to one branch, folder or file in it.
-- **Unpacked packs** let people see the art and the changes on GitHub, and come in through GitHub's ZIP of the repository. Tap **Download ZIP**, then **Open the ZIP** and choose the file you got. GitHub does not let another site read that ZIP by itself, so it takes these two steps. A pack of up to 300 files can also open without a ZIP, picture by picture.
-- **A ZIP you already have:** **Open a downloaded ZIP** finds the packs in it, without a link. If Safari on a Mac unpacks the ZIP by itself, turn off "Open safe files after downloading" in its settings.
+- **Unpacked packs** let people see the art and the changes on GitHub. The game downloads their files side by side and opens them in one tap, whatever the size. It cannot use GitHub's own ZIP download, because GitHub does not let other sites read it.
+- **Picture sheets:** all frames of a creature travel in one PNG, one animation per row, so a pack has hundreds of files and not thousands. Packs and exports use sheets. A backup with your progress keeps every frame as its own file. Packs in the older layout still open.
+- **Editing a sheet:** you can paint in it with any program that saves PNG. Keep its size and the position of the frames, which are listed in `monsters.json` as `file.png#x,y,width,height`.
 - **Uploading in a browser:** GitHub takes files up to 25 MB, and up to 100 files at a time. Use Git or GitHub Desktop for more. Files kept in Git LFS cannot be read.
 - **Progress is ignored:** if a file in a repository holds someone's progress, the game leaves it out.
 - **Limits:** GitHub answers about 30 searches an hour from one network. The repository must be public.
