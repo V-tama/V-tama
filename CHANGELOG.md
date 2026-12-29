@@ -6,7 +6,8 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
-- **Import from GitHub:** unpacked packs now come in through the repository's ZIP download, so a pack with thousands of pictures opens in seconds. A ZIP you already downloaded can be opened too. ([`883b9ad`](https://github.com/StavSaad/v-tama/commit/883b9ad))
+- **Picture sheets:** packs and exports join all frames of a creature into one PNG, without changing a pixel. A library of 20,916 files and 166 MB became 449 files and 68 MB. Files with single frames still import, and backups still use them. ([`cec3295`](https://github.com/StavSaad/v-tama/commit/cec3295))
+- **Import from GitHub:** an unpacked repository of any size opens in one tap. If the connection breaks, the next try goes on where it stopped. This replaces the ZIP download that was here for a few hours. ([`cec3295`](https://github.com/StavSaad/v-tama/commit/cec3295))
 
 ### Fixed
 
