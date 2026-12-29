@@ -221,6 +221,8 @@ my-packs/
 - **Editing a sheet:** you can paint in it with any program that saves PNG. Keep its size and the position of the frames, which are listed in `monsters.json` as `file.png#x,y,width,height`.
 - **Uploading in a browser:** GitHub takes files up to 25 MB, and up to 100 files at a time. Use Git or GitHub Desktop for more. Files kept in Git LFS cannot be read.
 - **Progress is ignored:** if a file in a repository holds someone's progress, the game leaves it out.
+- **Updates:** the game remembers the link of every pack you import from GitHub and looks once a day if the pack has changed there. If it has, the pet page tells you, and **Import from GitHub** has an **Update** button. Parts you have not touched take the new version, and parts you changed yourself stay, unless you choose otherwise.
+- **Publishing an update:** put the new file or folder in the place of the old one. If its name or folder changes, the game cannot find it any more.
 - **Limits:** GitHub answers about 30 searches an hour from one network. The repository must be public.
 
 ### Going back
@@ -235,7 +237,7 @@ The back button on Android, the back swipe on iPhone and the browser's back arro
 
 ## Where your data is saved
 
-Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded.
+Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded. If you have imported packs from GitHub, the game asks GitHub once a day if they have changed. Remove a pack from the list under **Import from GitHub** to stop that.
 
 - **Imported files:** importing a `.vtam` file copies what you choose from it, sprites included, into that database. You can move or delete the file afterwards.
 - **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Files and backup > Back up everything**, then import that file in the new place.
