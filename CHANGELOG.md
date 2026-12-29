@@ -14,6 +14,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Energy rises during sleep**, twice as fast as awake: an empty bar fills in about 4 hours. Before, it stood still all night. ([`01cb5f0`](https://github.com/StavSaad/v-tama/commit/01cb5f0))
 - **Smaller pack updates:** an update of an unpacked pack downloads only the pictures that changed. In a pack of 70 MB, a change to eight text files takes 1.6 MB. ([`66f145d`](https://github.com/StavSaad/v-tama/commit/66f145d))
 - **Pack updates** are looked for when the game opens or comes back to the front, and every three hours while it is open, in place of once a day. ([`89c8d8d`](https://github.com/StavSaad/v-tama/commit/89c8d8d))
 - **Your packs** is a page of its own, open from the top level of Settings, and it explains itself when it is still empty. ([`8361fdc`](https://github.com/StavSaad/v-tama/commit/8361fdc))
