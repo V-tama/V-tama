@@ -60,7 +60,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 | **Play** | Lifts mood and makes your bond stronger |
 | **Clean** | Clears the mess, which makes your creature sick if it piles up |
 | **Medicine** | Cures a sick creature |
-| **Battle** | Climbs the ladder. Costs energy, and losing lowers mood |
+| **Battle** | Climbs the ladder, or [meets a friend online](#battle-a-friend). Costs energy, and losing lowers mood |
 | **Train** | Raises Power, Guard or Speed. Costs energy |
 | **Pause** | Stops time until you tap it again |
 
@@ -99,7 +99,7 @@ Open **Battle > Battle a friend** while both of you have the game open. One play
 - **Same monsters:** both games need both monsters, matched by global ID. If one is missing, the game names the pack it comes from.
 - **Secret moves:** both choose at the same time, with 20 seconds for each round. Neither game can see the other's move before both are locked in.
 - **Lost connection:** the battle waits 30 seconds for a player to come back, then ends without a winner.
-- A friend battle costs 1 energy. It does not count for the ladder or for evolution.
+- A friend battle costs 1 energy. Wins and losses count for evolution, but not for the ladder. Giving up counts as a loss, and a draw or a lost connection counts for nobody.
 
 ### Places and memories
 

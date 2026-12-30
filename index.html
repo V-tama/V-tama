@@ -546,7 +546,7 @@ async function playRound(k,move=B?.plan?.move,coin){const b=B;if(!b||b.busy||b.d
  if(!me.hp||!foe.hp||b.round>=ROUNDS)return b.net?netFinish(b):finish(b);b.round++;b.busy=false;if(b.net){b.left=PICK_S;b.say='Choose your move';drawFight();return N&&netStep(N)}b.plan=planMove(foe);b.say=hintText();drawFight()}
 function finish(b){const won=b.me.hp===b.foe.hp?b.me.speed>=b.foe.speed:b.me.hp>b.foe.hp;b.done=won?'won':'lost';setSide(won?b.foe:b.me,'defeat');setSide(won?b.me:b.foe,'happy');beep(won?'win':'lose');b.say=won?`${b.me.name} wins!`:`${b.foe.name} wins this time`;settle(b,won);b.n=++fightN;drawFight()}
 // The result counts only if the same creature is still being raised.
-function settle(b,won){if(b.paid||b.net)return;b.paid=true;if(S.pet===b.pet){endBattle(S,b.foe.rank,won);save()}}
+function settle(b,won){if(b.paid)return;b.paid=true;if(b.net&&!b.done&&!won&&N)N.quit=N.g;if(S.pet===b.pet){endBattle(S,b.net?0:b.foe.rank,won);save()}}
 function arenaTick(now){if(T)return meterTick(now);if(!B||!$('fight'))return;const fl=$('fleft');if(fl){const x=B.picked||B.busy?'':B.left+' s';if(fl.textContent!==x)fl.textContent=x}for(const k of['me','foe']){const f=B[k],img=$('im-'+k),P=poseOf(f.id,f.pose);show(img,f.id,P,now-f.at,44,facing(f.id,k==='me'?1:-1),false,f.hurt>now&&!calm.matches?' hurt':'');const l=(f.pose==='defeat'?restAt(img,f.id,P,f.x,44,facing(f.id,k==='me'?1:-1)):f.x)+'%',z=f.pose==='attack'?'1':'';if(img.style.left!==l)img.style.left=l;if(img.style.zIndex!==z)img.style.zIndex=z}}
 // Training: stop the marker near the middle, three times. Each try lasts at most 5 seconds.
 function drawTrain(){const t=T,p=S.pet;if(!p)return go('pet');if(t.step==='pick'){const no=why(S);$('v-arena').innerHTML=`${bar('Training','arenaback','Back to your pet')}<div class="card"><p>Choose what to train. Then stop the marker as close to the middle as you can, three times.</p>${no?`<p class="warn">${esc(no)}</p>`:''}<div class="moves">${['power','guard','speed'].map(k=>`<button data-do="train1" data-id="${k}"${no?' disabled':''}>${pic(k)}<b>${cap1(k)}</b><span class="small">${+p[k]}</span></button>`).join('')}</div><p class="small">Training costs 1 energy.</p></div>${status()}`;return}
@@ -1515,7 +1515,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-find]');if
 
 // ---------- Localization: every phrase is looked up by its English text, with {1}, {2} for the parts that change. ----------
 // A language is {id, name, creator, rtl, words: {English: translation}}. Anything missing stays in English.
-const WORDS=`Battle a friend
+const WORDS=`Your friend gave up, so you win
+Battle a friend
 Online, against a friend's real creature.
 Leave your friend
 Back to battles
@@ -1547,7 +1548,7 @@ Code from your friend
 Join
 Before you start
 Both games must be open, and both need both monsters. They match by global ID, so import the same packs.
-A friend battle costs 1 energy. It does not count for the ladder or for evolution.
+A friend battle costs 1 energy. Wins and losses count for evolution, but not for the ladder. Giving up counts as a loss.
 The two phones connect directly, so each can see the internet address (IP) of the other. Your creature's name, stats and pack are sent, nothing else from your game.
 Send this code to your friend, and keep the game open.
 Send the link
@@ -2823,7 +2824,7 @@ function catchUp(){const at=S.log.length?S.log.at(-1):null,n=advance(S,Date.now(
 // That server passes on only messages in PeerJS's own shape.
 // From then on they talk directly (WebRTC), or through a TURN relay when their networks do not allow that. Only the two creatures' names, stats and pack links are sent, never pictures:
 // both games must have both monsters, by global ID. The TURN relay is ExpressTURN's free plan. It has one fixed login, and a page without a server cannot hide that.
-const NET={v:1,url:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',ice:[{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:free.expressturn.com:3478','turn:free.expressturn.com:3478?transport=tcp'],username:'000000002114020888',credential:'106mBjoINDTx9zOQLrDysyeQf9E='}]};
+const NET={v:2,url:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',ice:[{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:free.expressturn.com:3478','turn:free.expressturn.com:3478?transport=tcp'],username:'000000002114020888',credential:'106mBjoINDTx9zOQLrDysyeQf9E='}]};
 // PICK_S: seconds to choose a move. HOLD_MS: how long a lost connection may take to come back. LINK_MS: how long a first connection may take.
 const PICK_S=20,HOLD_MS=3e4,LINK_MS=4e4,CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 // N: the meeting with a friend. step: home, wait (made a code), seek (typed a code), lobby (connected), over (ended, with msg). B is still the battle on screen.
@@ -2837,7 +2838,7 @@ function netHome(code=''){netQuit();B=T=null;N={step:'home',typed:code,msg:''};i
 function netStart(host,code){netQuit();N={step:host?'wait':'seek',host,code,typed:code,sid:host?'':randHex(8),token:randHex(8),beat:0,g:1,out:[],in:new Map,mine:new Map,up:false,met:false,fails:0,sigAt:0,hiAt:0,pcAt:0,tryAt:0,heard:0};N.tick=setInterval(netTick,1000,N);sigOpen(N)}
 function shut(n){clearInterval(n.tick);const w=n.ws,pc=n.pc;n.ws=n.pc=n.ch=null;n.up=false;try{w?.close()}catch{}try{pc?.close()}catch{}}
 // Leaves the friend. The short wait lets the goodbye out before the line closes.
-function netQuit(){const n=N;N=null;if(!n?.tick)return;clearInterval(n.tick);if(n.up){send(n,{t:'bye'});setTimeout(shut,400,n)}else shut(n)}
+function netQuit(){const n=N;N=null;if(!n?.tick)return;clearInterval(n.tick);if(n.up){send(n,{t:'bye',q:n.quit||0});setTimeout(shut,400,n)}else shut(n)}
 function netOver(n,msg){if(N!==n)return;shut(n);N={step:'over',typed:'',msg};if(B?.net&&!B.done)B=null;redraw()}
 // --- Finding each other ---
 const hostName=n=>'v-tama-'+n.code;
@@ -2886,7 +2887,8 @@ function shareCard(n){if(!S.pet)return;const c=myCard(n),k=JSON.stringify(c);if(
 // Both games must know both monsters, by global ID.
 const lacks=n=>!n.foe?'wait':n.foe.v!==NET.v?'old':!mon(S,n.foe.id)?'me':n.foe.has!==S.pet?.id?'foe':'';
 function netIn(n,raw){n.heard=Date.now();if(typeof raw!=='string'||raw.length>4000)return;let m;try{m=JSON.parse(raw)}catch{return}if(!m||m.t==='p')return;
- if(m.t==='bye')return netOver(n,'Your friend left');if(m.t==='full')return netOver(n,'Two players are already using this code');
+ // q: the battle the friend gave up. Without it, the friend saw the end of this battle already, and it is still playing here.
+ if(m.t==='bye'){if(B?.net&&!B.done){if(m.q!==n.g){n.bye=true;return}settle(B,true);return netOver(n,'Your friend gave up, so you win')}return netOver(n,'Your friend left')}if(m.t==='full')return netOver(n,'Two players are already using this code');
  if(m.t==='card'){n.foe=cleanCard(m.c)||n.foe;shareCard(n);return redraw()}
  if(!['ready','seal','open'].includes(m.t)||!Number.isInteger(m.g)||m.g>n.g+1)return;const k=[m.t,m.g,m.r||0].join();if(n.in.has(k)||n.in.size>500)return;n.in.set(k,m);netStep(n);redraw()}
 const isReady=n=>n.out.some(m=>m.t==='ready'&&m.g===n.g);
@@ -2900,14 +2902,14 @@ function netStep(n){if(N!==n)return;const mine=n.out.find(m=>m.t==='ready'&&m.g=
   // The same coin on both phones, made from both secrets
   playRound(my.m,m,((parseInt(my.x[0],16)^parseInt(x[0],16))&1)===(n.host?1:0))})}
 async function netPick(m){const n=N,b=B;if(!n?.tick||!b?.net||b.busy||b.done||b.picked)return;b.picked=true;const r=b.round,x=randHex(16),my={m,x};n.mine.set(r,my);b.say=`Waiting for ${b.foe.name}`;redraw();const h=await seal(n.host,n.g,r,m,x);if(B!==b||N!==n)return;my.sealed=true;keep1(n,{t:'seal',g:n.g,r,h});netStep(n)}
-function netFinish(b){const d=b.me.hp-b.foe.hp||b.me.speed-b.foe.speed;b.done=d>0?'won':d<0?'lost':'draw';if(d){setSide(d>0?b.foe:b.me,'defeat');setSide(d>0?b.me:b.foe,'happy')}beep(d>0?'win':d<0?'lose':'go');b.say=d?`${(d>0?b.me:b.foe).name} wins!`:'It is a draw';if(N?.tick){N.g++;N.mine.clear()}b.n=++fightN;drawFight()}
+function netFinish(b){const d=b.me.hp-b.foe.hp||b.me.speed-b.foe.speed;b.done=d>0?'won':d<0?'lost':'draw';if(d){setSide(d>0?b.foe:b.me,'defeat');setSide(d>0?b.me:b.foe,'happy')}beep(d>0?'win':d<0?'lose':'go');b.say=d?`${(d>0?b.me:b.foe).name} wins!`:'It is a draw';if(d)settle(b,d>0);else b.paid=true;if(N?.tick){N.g++;N.mine.clear()}b.n=++fightN;if(N?.bye)netOver(N,'Your friend left');drawFight()}
 // --- Pages ---
 const netCardOf=(f,title)=>`<div class="card foe">${mon(S,f.id)?`<img ${face(f.id)} alt="">`:`<span class="nopic">${pic('eyeoff')}</span>`}<div><span class="small">${title}</span><h3>${esc(f.name)}</h3>${f.kind&&f.kind!==f.name?`<p class="small">${esc(f.kind)}</p>`:''}<div class="stats">${stat('power','Power',f.power)}${stat('guard','Guard',f.guard)}${stat('speed','Speed',f.speed)}</div></div></div>`;
 function drawNet(){const n=N,no=why(S);if(!S.pet)return go('pet');let h='';
  if(n.step==='home'||n.step==='over')h=`${n.msg?`<div class="card" role="alert"><p><b>${esc(n.msg)}</b></p></div>`:''}${no?`<p class="warn">${esc(no)}</p>`:''}
   <div class="card"><h3>Start a battle</h3><p>You get a code to send to your friend.</p><button class="main" data-do="nethost"${no?' disabled':''}>Make a code</button></div>
   <div class="card"><h3>Join a battle</h3><label>Code from your friend<input id="net-code" value="${esc(n.typed)}" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false" data-raw></label><button class="main" id="net-go" data-do="netjoin"${no?' disabled':''}>Join</button></div>
-  <div class="card"><h3>Before you start</h3><p>Both games must be open, and both need both monsters. They match by global ID, so import the same packs.</p><p class="small">A friend battle costs 1 energy. It does not count for the ladder or for evolution.</p><p class="small">The two phones connect directly, so each can see the internet address (IP) of the other. Your creature's name, stats and pack are sent, nothing else from your game.</p></div>`;
+  <div class="card"><h3>Before you start</h3><p>Both games must be open, and both need both monsters. They match by global ID, so import the same packs.</p><p class="small">A friend battle costs 1 energy. Wins and losses count for evolution, but not for the ladder. Giving up counts as a loss.</p><p class="small">The two phones connect directly, so each can see the internet address (IP) of the other. Your creature's name, stats and pack are sent, nothing else from your game.</p></div>`;
  if(n.step==='wait'){const l=codeLink(n.code);h=`<div class="card mid"><p>Send this code to your friend, and keep the game open.</p><b class="bigcode" data-raw>${n.code}</b>${qrSvg(l)}<button class="main" data-do="netshare">Send the link</button><p role="status">${n.tryAt?'Connecting…':'Waiting for your friend…'}</p></div>`}
  if(n.step==='seek')h=`<div class="card mid"><b class="bigcode" data-raw>${n.code}</b><p role="status">${n.tryAt?'Connecting…':'Looking for your friend…'}</p><p class="small">Your friend's game must be open on the page with this code.</p></div>`;
  if(n.step==='lobby'){const f=n.foe,x=lacks(n),mine=myCard(n),ready=isReady(n),theirs=n.in.has(['ready',n.g,0].join()),k=x==='me'?f.pack:mine.pack;
