@@ -56,7 +56,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 | Button | What it does |
 | --- | --- |
 | **Meal** | Fills food and makes your bond stronger |
-| **Treat** | Lifts mood twice as much as playing, but too many weaken your bond |
+| **Fuse** | Lights up when your creature can fuse with one from your farm. You choose the partner, which is then used up |
 | **Play** | Lifts mood and makes your bond stronger |
 | **Clean** | Clears the mess, which makes your creature sick if it piles up |
 | **Medicine** | Cures a sick creature |
