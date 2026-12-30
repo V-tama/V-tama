@@ -15,7 +15,7 @@ Inspired by the Digimon virtual pet and Tamagotchi.
 
 <img src="docs/family.png" width="700" alt="The fourteen creatures of the starter clay family, from egg to final forms">
 
-[Features](#features) · [How to play](#how-to-play) · [Evolutions](#evolutions) · [Install](#install-it) · [Make your own](#make-your-own-creatures) · [Your data](#where-your-data-is-saved) · [Run it yourself](#run-it-yourself)
+[Features](#features) · [How to play](#how-to-play) · [Evolutions](#evolutions) · [Install](#install-it) · [Make your own](#make-your-own-creatures) · [Your data](#where-your-data-is-saved) · [Privacy](PRIVACY.md) · [Run it yourself](#run-it-yourself)
 
 </div>
 
@@ -262,7 +262,7 @@ The back button on Android, the back swipe on iPhone and the browser's back arro
 
 ## Where your data is saved
 
-Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded. If you have imported packs from GitHub, the game asks GitHub if they have changed, when it opens and every few hours. Remove a pack from **Settings > Your packs** to stop that.
+Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded. The game asks GitHub if your packs have changed, when it opens and every few hours. Remove a pack from **Settings > Your packs** to stop that. The [privacy policy](PRIVACY.md) explains all of this in plain words.
 
 A battle with a friend is the one time your game talks to another player. [PeerJS](https://peerjs.com/)'s free server introduces the two phones. When they cannot connect directly, [ExpressTURN](https://www.expressturn.com/) passes the encrypted messages on. Your creature's name, stats and pack are sent, and each phone can see the internet address (IP) of the other. Nothing connects until you make a code or join with one.
 
