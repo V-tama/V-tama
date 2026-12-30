@@ -207,7 +207,7 @@ function leadsTo(t,id){const lv=nodeOf(t,id)?.level,l=t.nodes.filter(n=>n.level=
 function spot(s){const t=treeOf(s,s.pet.tree),n=nodeOf(t,s.pet.id),i=levelAt(s,t,s.pet.id);return{t,n,i,L:setOf(s,t)?.levels[i]}}
 const hoursOf=q=>q.n.hours||q.L.hours;
 function asleep(s){const p=s.pet;if(!p||spot(s).i<2)return false;const h=new Date(s.clock).getHours();return s.sleepFrom===s.sleepTo?false:s.sleepFrom>s.sleepTo?h>=s.sleepFrom||h<s.sleepTo:h>=s.sleepFrom&&h<s.sleepTo}
-function hatch(s,tree,id,now){s.pet={id,tree,nick:'',age:0,life:0,food:4,mood:4,energy:4,mess:0,messT:0,sick:false,wait:{},mistakes:0,trainings:0,wins:0,treats:0,bond:30,power:0,guard:0,speed:0,path:[id],forms:[],diary:[],trained:0};s.last=s.clock=now;s.rem=0;const home=treeOf(s,tree)?.start;if(home&&bgOf(home,s))s.bg=home;giveGifts(s);newForm(s);jot(s,'egg','A new '+mon(s,id).name+' from '+treeOf(s,tree).name);if(s.pet.mem.length)jot(s,'egg','It remembers '+[...new Set(s.pet.mem)].map(i=>bgName(i,s)).join(', '));collect(s,id)}
+function hatch(s,tree,id,now){s.pet={id,tree,nick:'',age:0,life:0,food:4,mood:4,energy:4,mess:0,messT:0,sick:false,wait:{},mistakes:0,trainings:0,wins:0,treats:0,bond:30,power:0,guard:0,speed:0,path:[id],forms:[],diary:[],trained:0,foes:newFoes()};s.last=s.clock=now;s.rem=0;const home=treeOf(s,tree)?.start;if(home&&bgOf(home,s))s.bg=home;giveGifts(s);newForm(s);jot(s,'egg','A new '+mon(s,id).name+' from '+treeOf(s,tree).name);if(s.pet.mem.length)jot(s,'egg','It remembers '+[...new Set(s.pet.mem)].map(i=>bgName(i,s)).join(', '));collect(s,id)}
 // Monsters fought in a battle. The album shows their name, also if they were never raised.
 function meet(s,id){if(!s.met.includes(id))s.met.push(id)}
 function collect(s,id){if(!s.collected.includes(id))s.collected.push(id)}
@@ -258,8 +258,9 @@ function migrate(s){s.dev=s.dev===true;if(!s.dev)s.speed=1;s.bgs=okBgs(s.bgs);if
  if(s.pet&&!(spot(s).L&&mon(s,s.pet.id)))throw Error('The creature being raised is missing from the monsters or trees');
  s.past=s.past.filter(x=>x?.uid&&x.id);for(const x of s.past){x.nick||='';if(!Array.isArray(x.path))x.path=[x.id]}for(const x of[...s.retired,...s.past,...(s.pet?[s.pet]:[])])if(x.fused!==undefined)x.fused=Array.isArray(x.fused)?x.fused.map(String):[];
  for(const x of[...s.retired,...s.past]){if(!/^[\w-]{1,60}$/.test(x.uid))x.uid='r'+rnd()+rnd();oldLife(s,x,x.at,(+x.days||0)*DAY)}if(s.pet){oldLife(s,s.pet,s.clock,s.pet.life);s.pet.trained??=s.pet.trainings;for(const k of['light','lit','slept'])delete s.pet[k]}
- // Opponents were not kept before the album showed them. The ladder is the same in every life, so the highest step reached tells who they were.
- if(Array.isArray(s.met))s.met=[...new Set(s.met.map(String))];else{s.met=[];const top=Math.min(RUNGS,Math.max(0,...[s.pet,...s.retired,...s.past].map(x=>+x?.rung||0)));if(s.lib.monsters.length)for(let r=1;r<=top;r++)meet(s,rival(s,r).id)}
+ // Opponents were not kept before the album showed them. Until then the ladder was the same in every life, so the highest step reached tells who they were.
+ if(Array.isArray(s.met))s.met=[...new Set(s.met.map(String))];else{s.met=[];const top=Math.min(RUNGS,Math.max(0,...[s.pet,...s.retired,...s.past].map(x=>+x?.rung||0)));const l=ladder(s,false);if(l.length)for(let r=1;r<=top;r++)meet(s,l[Math.floor((r-.5)/RUNGS*l.length)].id)}
+ if(s.pet)s.pet.foes??=newFoes();
  return s}
 
 const calls=p=>({food:p.food<=0,mood:p.mood<=0,sick:p.sick});
@@ -522,7 +523,15 @@ herdTick(performance.now())}
 const MOVES={strike:['Strike','power','feint'],block:['Block','guard','strike'],feint:['Feint','speed','block']},RUNGS=20,ROUNDS=5;
 const why=s=>{const p=s.pet;return!p?'Choose an egg first':!spot(s).i?'Still an egg':s.paused?'Time is paused':asleep(s)?'It is asleep':p.sick?'Too sick for this':p.energy<1?'Too tired for this':''};
 // Opponents are monsters from your own list, from low levels to high. Their strength depends only on their place on the ladder.
-function rival(s,r){const seen=new Map;for(const t of s.lib.trees)for(const n of t.nodes){const i=levelAt(s,t,n.m),m=mon(s,n.m);if(i>0&&m&&!(m.secret&&!s.collected.includes(m.id))&&!seen.has(m.id))seen.set(m.id,{m,i})}const l=[...seen.values()].sort((a,b)=>a.i-b.i),q=l.length?l[Math.min(l.length-1,Math.floor((r-.5)/RUNGS*l.length))].m:s.lib.monsters[0]||mon(s,s.pet.id),st=q.stats,sum=st.power+st.guard+st.speed+3,all=5+4*r+.12*r*r,f=k=>Math.max(1,Math.round(all*(st[k]+1)/sum));return{id:q.id,name:q.name,rank:r,power:f('power'),guard:f('guard'),speed:f('speed')}}
+// Those in no tree stand at their usual level, or without one, beside the level with the most similar stats. free=false leaves them out.
+function ladder(s,free=true){const seen=new Map,add=(m,i)=>{if(i>0&&m&&!(m.secret&&!s.collected.includes(m.id))&&!seen.has(m.id))seen.set(m.id,{m,i})},all=m=>m.stats.power+m.stats.guard+m.stats.speed,inTree=new Set;
+ for(const t of s.lib.trees)for(const n of t.nodes){inTree.add(n.m);add(mon(s,n.m),levelAt(s,t,n.m))}
+ if(free){const l=[...seen.values()],near=m=>{let best=1,gap=1/0;for(const i of new Set(l.map(x=>x.i))){const q=l.filter(x=>x.i===i),d=Math.abs(q.reduce((a,x)=>a+all(x.m),0)/q.length-all(m));if(d<gap){gap=d;best=i}}return best};for(const m of s.lib.monsters)if(!inTree.has(m.id))add(m,usualOf(s,m)?.rank??near(m))}
+ return[...seen.values()].sort((a,b)=>a.i-b.i).map(x=>x.m)}
+function usualOf(s,m){for(const x of s.lib.sets){const rank=x.levels.findIndex(l=>l.id===m.usual);if(rank>=0)return{v:x.levels[rank],rank}}}
+// The list is cut into one part for each step. pet.foes picks one from each part, the same for a whole life.
+const newFoes=()=>Math.floor(Math.random()*2**32),luck=(a,r)=>{let x=(a^Math.imul(r,0x9E3779B1))>>>0;x=Math.imul(x^x>>>16,0x45d9f3b);x=Math.imul(x^x>>>16,0x45d9f3b);return((x^x>>>16)>>>0)/2**32};
+function rival(s,r,l=ladder(s)){const lo=Math.floor((r-1)*l.length/RUNGS),hi=Math.max(lo+1,Math.floor(r*l.length/RUNGS)),q=l.length?l[lo+Math.floor(luck(s.pet?.foes||0,r)*(hi-lo))]:s.lib.monsters[0]||mon(s,s.pet.id),st=q.stats,sum=st.power+st.guard+st.speed+3,all=5+4*r+.12*r*r,f=k=>Math.max(1,Math.round(all*(st[k]+1)/sum));return{id:q.id,name:q.name,rank:r,power:f('power'),guard:f('guard'),speed:f('speed')}}
 const hitOf=(a,b)=>Math.round(24*Math.max(.5,Math.min(2,Math.sqrt((a.power+5)/(b.guard+5)))));
 // The opponent likes the move of its best stat. Before each round it gives a hint, which is right less often higher up.
 function planMove(f){const best=f.power>=f.guard&&f.power>=f.speed?'strike':f.guard>=f.speed?'block':'feint',k=Object.keys(MOVES),any=()=>k[Math.floor(Math.random()*3)],move=Math.random()<.3?best:any(),hint=Math.random()<.5-.01*f.rank?move:any();return{move,hint}}
@@ -533,7 +542,7 @@ function trained(s,k,gain){const p=s.pet;p.trainings++;p[k]+=gain;p.trained=(p.t
 // B: the battle on screen. T: the training on screen.
 let B=null,T=null,fightN=0;const wait=ms=>new Promise(r=>setTimeout(r,ms)),cap1=k=>k[0].toUpperCase()+k.slice(1);
 function openArena(mode){B=T=null;netQuit();if(mode==='train')T={step:'pick'};go('arena');pane.scrollTo(0,0)}
-function drawArena(){if(B)return drawFight();if(T)return drawTrain();if(N)return drawNet();const p=S.pet,no=why(S);if(!p)return go('pet');const top=p.rung||0,next=Math.min(RUNGS,top+1),l=[];for(let r=next;r>Math.max(0,next-4);r--)l.push(rival(S,r));
+function drawArena(){if(B)return drawFight();if(T)return drawTrain();if(N)return drawNet();const p=S.pet,no=why(S);if(!p)return go('pet');const top=p.rung||0,next=Math.min(RUNGS,top+1),all=ladder(S),l=[];for(let r=next;r>Math.max(0,next-4);r--)l.push(rival(S,r,all));
  $('v-arena').innerHTML=`${bar('Battle','arenaback','Back to your pet')}<div class="card"><div class="bar"><h3>${esc(petName(S))}</h3><b class="small">${top?`Step ${top} of ${RUNGS}`:'New to the ladder'}</b></div>${stats(p)}${fought(p)?`<p class="small">Won ${p.wins} of ${fought(p)} battles in this form.</p>`:''}<p class="small">A battle costs 1 energy. Losing makes it sad, but never harms it.</p>${no?`<p class="warn">${esc(no)}</p>`:''}</div>
  <div class="card foe"><span class="nopic">${pic('battle')}</span><div><h3>Battle a friend</h3><p class="small">Online, against a friend's real creature.</p></div>${window.claude?'<a style="color:inherit" href="https://stavsaad.github.io/v-tama/" target="_blank" rel="noopener">Open the game\'s site</a>':`<button data-do="net"${no?' disabled':''}>Open</button>`}</div>
  ${l.map(f=>`<div class="card foe"><img ${face(f.id)} alt=""><div><span class="small">${f.rank>top?'Next opponent':'Rematch'}, step ${f.rank}</span><h3>${esc(f.name)}</h3><div class="stats">${stat('power','Power',f.power)}${stat('guard','Guard',f.guard)}${stat('speed','Speed',f.speed)}</div></div><button class="${f.rank>top?'main':''}" data-do="fight" data-i="${f.rank}"${no?' disabled':''}>Fight</button></div>`).join('')}
@@ -696,7 +705,7 @@ function undelete(g){if(g.k==='bulk'){for(const[id,was,now]of g.was){const m=mon
 function monPage(){const m=mon(S,sel),n=sprites[m.id]?.length||0,used=S.lib.trees.filter(t=>nodeOf(t,m.id));return`${bar(m.name,'back','Back to all monsters',ib('copy','Duplicate','copy')+(S.pet?.id===m.id?'':bin('del','Delete this monster','Delete')))}${asks('del','This removes '+m.name+' from all trees too.')}<div class="card"><div class="art"><img ${face(m.id)} alt=""><div><label class="file ib main" title="${n?'Replace sprite':'Add your sprite'}"><span class="vh">${n?'Replace sprite':'Add your sprite'}</span>${pic('pic')}<input id="up" type="file" accept="image/png,image/gif,image/webp" multiple></label>${n?ib('trash','Remove sprite','nosprite'):''}</div></div><button class="main wideb" data-do="anim">${pic('film')}Edit animations</button>
  <p class="small">${n?n+(n>1?' frames, played in order.':' picture.'):'Tap the picture button to add your sprite. Choose several to use them as idle frames.'}</p>
  ${field('m-name','Name',m.name,'mname')}<label>Notes<textarea id="m-look" rows="6" data-ch="mlook">${esc(m.look)}</textarea></label><div class="three">${['power','guard','speed'].map(k=>num('m-'+k,k[0].toUpperCase()+k.slice(1),m.stats[k],`data-ch="mstat" data-k="${k}"`)).join('')}</div>
- <label>Usual level<select id="m-usual" data-ch="usual">${opts([['','None'],...S.lib.sets.flatMap(x=>x.levels.map(q=>[q.id,q.label])).filter((a,i,z)=>z.findIndex(b=>b[0]===a[0])===i)],m.usual)}</select></label><p class="small">Only a suggestion for when you add it to a tree.</p><label class="tick"><input type="checkbox" id="m-secret" data-ch="msecret"${m.secret?' checked':''}>Secret in the album</label><p class="small">Shows only a question mark until you find it.</p></div>
+ <label>Usual level<select id="m-usual" data-ch="usual">${opts([['','None'],...S.lib.sets.flatMap(x=>x.levels.map(q=>[q.id,q.label])).filter((a,i,z)=>z.findIndex(b=>b[0]===a[0])===i)],m.usual)}</select></label><p class="small">A suggestion for when you add it to a tree. Until then, it sets its place on the ladder.</p><label class="tick"><input type="checkbox" id="m-secret" data-ch="msecret"${m.secret?' checked':''}>Secret in the album</label><p class="small">Shows only a question mark until you find it.</p></div>
  <div class="card"><h3>Traits</h3>${byGroup().filter(([,l])=>l.length).map(([g,l,sub])=>`${sub?groupHead(g):''}${g?.one&&l.filter(t=>m.traits.includes(t.id)).length>1?'<p class="warn">Only one of these can stay. Tap the ones to remove.</p>':''}<div class="badges">${l.map(t=>traitBtn(t,'mtrait',m.traits.includes(t.id))).join('')}</div>`).join('')||'<p>No traits yet. Add some in the Traits tab.</p>'}</div>
  <div class="card"><h3>Used in trees</h3>${used.map(t=>`<button class="line" data-do="gonode" data-id="${esc(t.id)}">${pic('tree')}<span>${esc(t.name)}: <span>${esc(setOf(S,t).levels[levelAt(S,t,m.id)].label)}</span></span></button>`).join('')||'<p>Not in any tree yet. Open a tree and add it there.</p>'}</div>
  ${idEdit(m)}${S.pet?.id===m.id?'<p class="small">You are raising this one, so it cannot be deleted now.</p>':''}`}
@@ -745,7 +754,8 @@ function drawPad(){const c=$('pad'),o=iconOwner();if(!c||!o)return;const x=c.get
  c.onpointerdown=e=>{on=null;hit(e)};c.onpointermove=e=>{if(e.buttons&&on!==null)hit(e)};c.onpointerup=c.onpointerleave=()=>{if(on!==null){on=null;save();drawBuild()}}}
 async function addIcon(f){const o=iconOwner();if(!f||!o)return;try{const b=await createImageBitmap(f),c=document.createElement('canvas'),k=Math.min(32/b.width,32/b.height);c.width=c.height=32;const x=c.getContext('2d');x.imageSmoothingEnabled=k<1;x.drawImage(b,(32-b.width*k)/2,(32-b.height*k)/2,b.width*k,b.height*k);o.icon=okIcon({img:c.toDataURL('image/png')});save()}catch{flash('That picture could not be read')}drawAll()}
 // One album for every tree: levels with the same name are joined, and each monster shows once, at its lowest level.
-function albumLevels(){const rows=new Map(),seen=new Set(),all=S.lib.trees.flatMap(t=>setOf(S,t).levels.flatMap((v,rank)=>t.nodes.filter(n=>n.level===v.id&&mon(S,n.m)).map(n=>({v,rank,m:n.m})))).sort((a,b)=>a.rank-b.rank);
+// Those in no tree show once you met or found them, at their usual level.
+function albumLevels(){const rows=new Map(),seen=new Set(),all=S.lib.trees.flatMap(t=>setOf(S,t).levels.flatMap((v,rank)=>t.nodes.filter(n=>n.level===v.id&&mon(S,n.m)).map(n=>({v,rank,m:n.m}))));const known=new Set([...S.met,...S.collected]),inTree=new Set(all.map(x=>x.m));for(const m of S.lib.monsters)if(known.has(m.id)&&!inTree.has(m.id))all.push({...(usualOf(S,m)||{v:{label:'No level',icon:{bits:'0'.repeat(64)}},rank:1e9}),m:m.id});all.sort((a,b)=>a.rank-b.rank);
  for(const{v,m}of all){if(seen.has(m))continue;seen.add(m);const k=v.label.trim().toLowerCase();if(!rows.has(k))rows.set(k,{v,l:[]});rows.get(k).l.push(m)}return[...rows.values()]}
 // ---------- Album hints: always written from the conditions of the evolutions that lead to a monster, without numbers. ----------
 // One route is the list of its conditions in words. A monster you have not found is never named in a hint.
@@ -1520,7 +1530,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-find]');if
 
 // ---------- Localization: every phrase is looked up by its English text, with {1}, {2} for the parts that change. ----------
 // A language is {id, name, creator, rtl, words: {English: translation}}. Anything missing stays in English.
-const WORDS=`Your friend gave up, so you win
+const WORDS=`No level
+Your friend gave up, so you win
 Battle a friend
 Online, against a friend's real creature.
 Leave your friend
@@ -2072,7 +2083,7 @@ Tap the picture button to add your sprite. Choose several to use them as idle fr
 Notes
 Usual level
 None
-Only a suggestion for when you add it to a tree.
+A suggestion for when you add it to a tree. Until then, it sets its place on the ladder.
 No traits yet. Add some in the Traits tab.
 Used in trees
 Not in any tree yet. Open a tree and add it there.
