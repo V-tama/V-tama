@@ -2,6 +2,12 @@
 
 Everything notable that changed in v-tama, newest first. The game has no version numbers: every push to `main` goes live, so changes are grouped by day (UTC). Each line links to the commit it came from.
 
+## 2026-12-30
+
+### Added
+
+- **Battle a friend**, live and online, with the real creature on both sides. The players meet with a code, a link or a QR code, and both games need both monsters. ([`06d9b35`](https://github.com/StavSaad/v-tama/commit/06d9b35))
+
 ## 2026-12-29
 
 ### Added

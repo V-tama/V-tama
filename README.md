@@ -33,6 +33,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 
 - 🥚 **A starter family** of 14 clay creatures, with branching evolutions and four final forms
 - ⚔️ **Battles and training:** a timing game to train, and a ladder of 20 opponents to climb
+- 🤝 **Battles with a friend**, live and online, each with your own real creature
 - 🏡 **Farms** for retired creatures, 20 in each, with as many farms as you like
 - 🧬 **Fusion** with a retired creature, for families that use it
 - 📖 **An album and life journals:** hints for creatures you have not found, and the story of each life
@@ -90,6 +91,15 @@ A battle lasts up to five rounds. Each round, you and your opponent pick a move:
 | **Feint** | Speed | Block |
 
 If both pick the same move, the faster creature hits for half. Before each round your opponent gives a hint about its next move, but the higher you climb, the less you can trust it. After five rounds, the one with more health wins.
+
+### Battle a friend
+
+Open **Battle > Battle a friend** while both of you have the game open. One player makes a code and sends it as text, a link or a QR code, and the other joins with it.
+
+- **Same monsters:** both games need both monsters, matched by global ID. If one is missing, the game names the pack it comes from.
+- **Secret moves:** both choose at the same time, with 20 seconds for each round. Neither game can see the other's move before both are locked in.
+- **Lost connection:** the battle waits 30 seconds for a player to come back, then ends without a winner.
+- A friend battle costs 1 energy. It does not count for the ladder or for evolution.
 
 ### Places and memories
 
@@ -253,6 +263,8 @@ The back button on Android, the back swipe on iPhone and the browser's back arro
 ## Where your data is saved
 
 Your game is saved on your own device, in the browser's database for this site (IndexedDB). Your save and your pictures are never uploaded. If you have imported packs from GitHub, the game asks GitHub if they have changed, when it opens and every few hours. Remove a pack from **Settings > Your packs** to stop that.
+
+A battle with a friend is the one time your game talks to another player. [PeerJS](https://peerjs.com/)'s free server introduces the two phones. When they cannot connect directly, [ExpressTURN](https://www.expressturn.com/) passes the encrypted messages on. Your creature's name, stats and pack are sent, and each phone can see the internet address (IP) of the other. Nothing connects until you make a code or join with one.
 
 - **Imported files:** importing a `.vtam` file copies what you choose from it, sprites included, into that database. You can move or delete the file afterwards.
 - **One browser, one save:** another device or another browser starts with its own empty save. To move your game, use **Settings > Files and backup > Back up everything**, then import that file in the new place.

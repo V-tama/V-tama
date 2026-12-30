@@ -204,7 +204,39 @@ async function packs() {
   s.close(); src.close();
 }
 
-const results = await Promise.allSettled([same(), upgrade(), goBack(), packs()]);
+// 5. Two players of the built copy meet through a pretend PeerJS server and play a round against each other
+async function friends() {
+  const s = await site('dist/'), errors = [], pages = await Promise.all([player(s.url, errors), player(s.url, errors)]), [a, c] = pages, lines = new Map;
+  const meet = ws => {
+    const id = new URL(ws.url()).searchParams.get('id');
+    lines.set(id, ws); ws.send('{"type":"OPEN"}');
+    ws.onMessage(d => { const f = JSON.parse(d); if (lines.has(f.dst)) lines.get(f.dst).send(JSON.stringify({...f, src: id})); });
+  };
+  for (const p of pages) {
+    await p.routeWebSocket('wss://0.peerjs.com/**', meet);
+    await hatch(p);
+    await p.clock.setFixedTime(START + 3 * HOUR);
+    await p.waitForTimeout(1500);
+    await p.click('#a-battle');
+    await p.click('[data-do=net]');
+  }
+  await a.click('[data-do=nethost]');
+  await c.fill('#net-code', (await text(a, '.bigcode')).trim());
+  await c.click('[data-do=netjoin]');
+  await Promise.all(pages.map(p => p.click('[data-do=netready]', {timeout: 30000})));
+  await Promise.all(pages.map((p, i) => p.click(`[data-do=move2][data-id=${['strike', 'feint'][i]}]`)));
+  await Promise.all(pages.map(p => p.waitForFunction(() => /2/.test(document.querySelector('#fbtn .small')?.textContent), null, {timeout: 15000})));
+  const health = (p, k) => p.evaluate(k => parseFloat(document.getElementById('hp-' + k).style.width), k);
+  const [mine, foe, theirs, me] = await Promise.all([health(a, 'me'), health(a, 'foe'), health(c, 'foe'), health(c, 'me')]);
+  ok('two friends see the same round', mine === 100 && foe < 100 && theirs === mine && me === foe, [mine, foe, theirs, me].join());
+  await c.click('[data-do=arenaback]');
+  await a.waitForSelector('#v-arena [role=alert]');
+  ok('a friend who leaves is told', (await text(a, '#v-arena')).includes('Your friend left'));
+  ok('no page errors with a friend', !errors.length, errors.join('; '));
+  s.close();
+}
+
+const results = await Promise.allSettled([same(), upgrade(), goBack(), packs(), friends()]);
 for (const r of results) if (r.status === 'rejected') ok('test ran to the end', false, r.reason.stack);
 await browser.close();
 console.log(failed ? `${failed} checks failed` : 'All checks passed');
