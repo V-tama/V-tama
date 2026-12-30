@@ -12,6 +12,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **The ladder takes every monster**, also those in no tree, and picks other opponents in every life. Secret ones still stay out until you find them. ([`2f8d323`](https://github.com/StavSaad/v-tama/commit/2f8d323))
 - **Friend battles count for evolution:** wins and losses change the same counters as ladder battles, but not the ladder itself. Giving up is a loss, and a win for the friend. Both players need this version. ([`33f8073`](https://github.com/StavSaad/v-tama/commit/33f8073))
 
 ## 2026-12-29

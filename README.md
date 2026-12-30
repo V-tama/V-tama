@@ -32,7 +32,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 ## Features
 
 - 🥚 **A starter family** of 14 clay creatures, with branching evolutions and four final forms
-- ⚔️ **Battles and training:** a timing game to train, and a ladder of 20 opponents to climb
+- ⚔️ **Battles and training:** a timing game to train, and a ladder of 20 opponents to climb, with new ones in every life
 - 🤝 **Battles with a friend**, live and online, each with your own real creature
 - 🏡 **Farms** for retired creatures, 20 in each, with as many farms as you like
 - 🧬 **Fusion** with a retired creature, for families that use it
@@ -256,7 +256,7 @@ The back button on Android, the back swipe on iPhone and the browser's back arro
 
 ### Finding and editing many creatures
 
-- **Album:** search by name, trait, level or hint, or show only the creatures you found. Creatures you met in battle but never raised are grey, with their name and hint. A search never gives away one you have neither found nor met.
+- **Album:** search by name, trait, level or hint, or show only the creatures you found. Creatures you met in battle but never raised are grey, with their name and hint. Those in no tree show only once you have met them. A search never gives away one you have neither found nor met.
 - **Build page:** search the list, and filter it by trait, by **No sprite** or by **Not in any tree**. Tap the list button to choose several creatures and give them all a trait, or take one away.
 - **Undo:** after you delete something on the Build page, an **Undo** button brings it back, along with its pictures and its place in every tree. It works until the next deletion or change to many creatures, or until the game closes.
 
