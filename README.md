@@ -256,7 +256,7 @@ The back button on Android, the back swipe on iPhone and the browser's back arro
 
 ### Finding and editing many creatures
 
-- **Album:** search by name, trait, level or hint, or show only the creatures you found. Creatures you met in battle but never raised are grey, with their name and hint. Those in no tree show only once you have met them. A search never gives away one you have neither found nor met.
+- **Album:** search by name, trait, level or hint, or show only the creatures you found. Creatures you met in battle but never raised are grey, with their name and hint. Those in no tree show only once you have met them. Creatures marked **Secret** in the editor never show, also after you raise them, and are never opponents on the ladder. A search never gives away one you have neither found nor met.
 - **Build page:** search the list, and filter it by trait, by **No sprite** or by **Not in any tree**. Tap the list button to choose several creatures and give them all a trait, or take one away.
 - **Undo:** after you delete something on the Build page, an **Undo** button brings it back, along with its pictures and its place in every tree. It works until the next deletion or change to many creatures, or until the game closes.
 
