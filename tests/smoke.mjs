@@ -132,6 +132,8 @@ async function upgrade() {
   s.folder = 'dist/';
   await old.reload(); await old.waitForSelector('#a-feed');
   const now = await saved(old);
+  // Headless Chromium has no phone bars, so the wrong dvh of an installed app cannot happen here: the page must not use dvh at all.
+  ok('menu bar on screen after a reload', await old.evaluate(() => { const r = document.querySelector('#nav').getBoundingClientRect(); return r.height > 40 && r.bottom <= innerHeight; }) && !/\ddvh/.test(await readFile('dist/index.html', 'utf8')));
   ok('built copy is the one open', (await old.content()).length < (await readFile('index.html')).length);
   ok('old save opens', before.pet && now.pet?.id === before.pet.id && await text(old, '#petname') === pet, await text(old, '#petname'));
 
