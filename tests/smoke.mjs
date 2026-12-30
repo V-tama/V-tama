@@ -231,7 +231,7 @@ async function friends() {
   ok('two friends see the same round', mine === 100 && foe < 100 && theirs === mine && me === foe, [mine, foe, theirs, me].join());
   await c.click('[data-do=arenaback]');
   await a.waitForSelector('#v-arena [role=alert]');
-  ok('a friend who leaves is told', (await text(a, '#v-arena')).includes('Your friend left'));
+  ok('giving up is a win for the friend', (await text(a, '#v-arena')).includes('Your friend gave up, so you win'));
   ok('no page errors with a friend', !errors.length, errors.join('; '));
   s.close();
 }
