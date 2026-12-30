@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Monsters you met in battle show in the album** before you raise them: a grey picture with the name and the hint. ([`f6e5a28`](https://github.com/StavSaad/v-tama/commit/f6e5a28))
 - **A privacy policy** in plain words, linked from the readme and from **Settings > About**. ([`0714bc5`](https://github.com/StavSaad/v-tama/commit/0714bc5))
 - **Battle a friend**, live and online, with the real creature on both sides. The players meet with a code, a link or a QR code, and both games need both monsters. ([`06d9b35`](https://github.com/StavSaad/v-tama/commit/06d9b35))
 
