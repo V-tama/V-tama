@@ -8,6 +8,10 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 - **Battle a friend**, live and online, with the real creature on both sides. The players meet with a code, a link or a QR code, and both games need both monsters. ([`06d9b35`](https://github.com/StavSaad/v-tama/commit/06d9b35))
 
+### Changed
+
+- **Friend battles count for evolution:** wins and losses change the same counters as ladder battles, but not the ladder itself. Giving up is a loss, and a win for the friend. Both players need this version. ([`33f8073`](https://github.com/StavSaad/v-tama/commit/33f8073))
+
 ## 2026-12-29
 
 ### Added
