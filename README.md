@@ -25,9 +25,9 @@ Look in about three times a day to feed, play with, clean and train your creatur
 
 | Raise | Battle | Collect |
 | :---: | :---: | :---: |
-| <img src="docs/pet.png" width="240" alt="The pet page: a creature called Glazewing in a meadow, on a red clay device"> | <img src="docs/battle.png" width="240" alt="A battle, with the moves Strike, Block and Feint"> | <img src="docs/farm.png" width="240" alt="A farm with four retired creatures"> |
+| <img src="docs/pet.png" width="240" alt="The pet page: a creature called Glazewing in a meadow, on a red clay device"> | <img src="docs/battle.png" width="240" alt="A battle between Glazewing and Kilnback, with the moves Strike, Block and Feint"> | <img src="docs/farm.png" width="240" alt="A farm with three retired creatures"> |
 | **Discover** | **Build** | **Restyle** |
-| <img src="docs/album.png" width="240" alt="The album, with creatures grouped by level"> | <img src="docs/build.png" width="240" alt="The editor, showing what a creature evolves into"> | <img src="docs/skin.png" width="240" alt="The same creature on a blue egg-shaped device"> |
+| <img src="docs/album.png" width="240" alt="The album, with creatures grouped by level and one in grey that was only met in battle"> | <img src="docs/build.png" width="240" alt="The editor, showing what a creature evolves into"> | <img src="docs/skin.png" width="240" alt="The same creature on a blue egg-shaped device"> |
 
 ## Features
 
