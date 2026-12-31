@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Retire early is on the pet page**, at the end of the creature's information box, and no longer in Settings. It lets you keep a form as a fusion partner before it evolves. It asks before anything happens. ([`e6502da`](https://github.com/StavSaad/v-tama/commit/e6502da))
 - **Settings are in a new order:** Game and alerts comes first, then Look and sound, Packs, Files and backup, Diary, Advanced and About. The button that adds the game to your home screen moved from About to Game and alerts. ([`1bed865`](https://github.com/StavSaad/v-tama/commit/1bed865))
 - **The place condition is about now, not the past:** an evolution that asked for the memory of a place now asks that the creature lives there at the moment it evolves. Trees and packs you already have change by themselves. Memories still bring gifts, and an egg can still ask for one. ([`e144b4c`](https://github.com/StavSaad/v-tama/commit/e144b4c))
 - **The pet page no longer shows what the next egg remembers** while you have no creature. The memories still work as before. ([`5ae7650`](https://github.com/StavSaad/v-tama/commit/5ae7650))
