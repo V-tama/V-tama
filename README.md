@@ -32,7 +32,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 ## Features
 
 - 🥚 **A starter family** of 14 clay creatures, with branching evolutions and four final forms
-- ⚔️ **Battles and training:** a timing game to train, and a ladder of 20 opponents to climb, with new ones in every life
+- ⚔️ **Battles and training:** three short games to train, played with the device's buttons, and a ladder of 20 opponents to climb, with new ones in every life
 - 🤝 **Battles with a friend**, live and online, each with your own real creature
 - 🏡 **Farms** for retired creatures, 20 in each, with as many farms as you like
 - 🧬 **Fusion** with a retired creature, for families that use it
@@ -61,7 +61,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 | **Medicine** | Cures a sick creature |
 | **Fuse** | Lights up when your creature can fuse with one from your farm. You choose the partner, which is then used up |
 | **Battle** | Climbs the ladder, or [meets a friend online](#battle-a-friend). Costs energy, and losing lowers mood |
-| **Train** | Raises Power, Guard or Speed. Costs energy |
+| **Train** | Starts one of [three short games](#training) that raise Power, Guard or Speed. Costs energy |
 | **Pause** | Stops time until you tap it again |
 
 ### The numbers behind it
@@ -79,6 +79,18 @@ Look in about three times a day to feed, play with, clean and train your creatur
 
 > [!NOTE]
 > Good or poor care changes the length of the last form only, by up to half. Evolving keeps its normal timing.
+
+### Training
+
+Training happens on the device. The first three buttons change to Power, Guard and Speed, and the fourth goes back. Each game has three tries, and explains itself the first time.
+
+| Game | How to play |
+| --- | --- |
+| **Power** | Press the button to stop the marker in the green part |
+| **Guard** | Something flies at your creature from the left or the right. Press that side just before it hits |
+| **Speed** | One of the three buttons lights up. Press it fast |
+
+Three perfect tries raise the stat by 3, and other results by 1 or 2. A training costs 1 energy, which is taken at the first try. If you leave halfway, the tries that are left count as missed. If a skin hides the buttons, tap the screen instead.
 
 ### Battles
 

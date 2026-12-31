@@ -6,11 +6,13 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **A game for each stat, on the device:** Train keeps your creature on its screen, and the device's buttons are the controls. Stop the marker for Power, block from the right side for Guard, and press the button that lights up for Speed. Each game has a short tutorial, sounds and vibration. ([`3c76c90`](https://github.com/V-tama/V-tama/commit/3c76c90))
 - **Find packs:** a page in Settings with packs that people made and shared. Search it, look at a pack and get it in a few taps. Anyone can [send in a pack](https://github.com/V-tama/packs). ([`52e9f04`](https://github.com/V-tama/V-tama/commit/52e9f04))
 - **The chosen egg goes in on a memory card:** the egg window shrinks into a card, the card slides into the bottom of the device, and then the egg appears. A tap skips it, and it stays out when your device asks for less motion. ([`f143a91`](https://github.com/V-tama/V-tama/commit/f143a91))
 
 ### Changed
 
+- **Training takes its energy at the first try**, so you can leave before that for free. If you leave halfway, the tries that are left count as missed, and your creature still gains a little. The game waits while you are in another app. Train is dim when your creature can't train. ([`3c76c90`](https://github.com/V-tama/V-tama/commit/3c76c90))
 - **Updating a pack takes everything from the new version:** all parts are ticked, the level names too, and parts you changed yourself also suggest the new version. To keep one of yours, choose **Mine** beside it. A pack you import for the first time still suggests keeping yours. ([`51d1a5a`](https://github.com/V-tama/V-tama/commit/51d1a5a))
 - **Packs from GitHub come without their secret monsters**, and their pictures are not downloaded from unpacked packs. Those that a tree, your farms or your creature needs still come, and those you already have but nothing needs go with the next update of the pack. Turn on Developer options to get them all. ([`a6aef0e`](https://github.com/V-tama/V-tama/commit/a6aef0e))
 - **Find packs does not count secret monsters.** Packs exported from now on say how many of their monsters are secret. ([`464c644`](https://github.com/V-tama/V-tama/commit/464c644))
