@@ -4,6 +4,10 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ## 2026-12-31
 
+### Added
+
+- **The chosen egg goes in on a memory card:** the egg window shrinks into a card, the card slides into the bottom of the device, and then the egg appears. A tap skips it, and it stays out when your device asks for less motion. ([`aa9e789`](https://github.com/StavSaad/v-tama/commit/aa9e789))
+
 ### Changed
 
 - **The information box is gone while you have no creature**, and the eggs come right under the device. It still opens for news, such as a pack update. An egg can no longer retire early. ([`251f9ef`](https://github.com/StavSaad/v-tama/commit/251f9ef))
