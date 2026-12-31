@@ -554,7 +554,8 @@ function usualOf(s,m){for(const x of s.lib.sets){const rank=x.levels.findIndex(l
 // The list is cut into one part for each step. pet.foes picks one from each part, the same for a whole life.
 const newFoes=()=>Math.floor(Math.random()*2**32),luck=(a,r)=>{let x=(a^Math.imul(r,0x9E3779B1))>>>0;x=Math.imul(x^x>>>16,0x45d9f3b);x=Math.imul(x^x>>>16,0x45d9f3b);return((x^x>>>16)>>>0)/2**32};
 function rival(s,r,l=ladder(s)){const lo=Math.floor((r-1)*l.length/RUNGS),hi=Math.max(lo+1,Math.floor(r*l.length/RUNGS)),q=l.length?l[lo+Math.floor(luck(s.pet?.foes||0,r)*(hi-lo))]:s.lib.monsters.find(m=>!m.secret)||mon(s,s.pet.id),st=q.stats,sum=st.power+st.guard+st.speed+3,all=5+4*r+.12*r*r,f=k=>Math.max(1,Math.round(all*(st[k]+1)/sum));return{id:q.id,name:q.name,rank:r,power:f('power'),guard:f('guard'),speed:f('speed')}}
-const hitOf=(a,b)=>Math.round(24*Math.max(.5,Math.min(2,Math.sqrt((a.power+5)/(b.guard+5)))));
+// Damage: 24 when the hitter's Power equals the other's Guard, twice the Power doubles it (nearly, because of the +5), and it stays between 10 and 60. Friend battles need the same sum on both phones: raise NET.v when it changes.
+const hitOf=(a,b)=>Math.round(24*Math.max(.4,Math.min(2.5,(a.power+5)/(b.guard+5))));
 // The opponent likes the move of its best stat. Before each round it gives a hint, which is right less often higher up.
 function planMove(f){const best=f.power>=f.guard&&f.power>=f.speed?'strike':f.guard>=f.speed?'block':'feint',k=Object.keys(MOVES),any=()=>k[Math.floor(Math.random()*3)],move=Math.random()<.3?best:any(),hint=Math.random()<.5-.01*f.rank?move:any();return{move,hint}}
 // One round: who hits, and how hard. side: 'me', 'foe' or ''.
@@ -569,7 +570,7 @@ function drawArena(){if(B)return drawFight();if(N)return drawNet();const p=S.pet
  <div class="card foe"><span class="nopic">${pic('battle')}</span><div><h3>Battle a friend</h3><p class="small">Online, against a friend's real creature.</p></div>${window.claude?'<a style="color:inherit" href="https://v-tama.github.io/V-tama/" target="_blank" rel="noopener">Open the game\'s site</a>':`<button data-do="net"${no?' disabled':''}>Open</button>`}</div>
  ${l.map(f=>`<div class="card foe"><img ${face(f.id)} alt=""><div><span class="small">${f.rank>top?'Next opponent':'Rematch'}, step ${f.rank}</span><h3>${esc(f.name)}</h3><div class="stats">${stat('power','Power',f.power)}${stat('guard','Guard',f.guard)}${stat('speed','Speed',f.speed)}</div></div><button class="${f.rank>top?'main':''}" data-do="fight" data-i="${f.rank}"${no?' disabled':''}>Fight</button></div>`).join('')}
  <div class="card"><h3>How it works</h3>${moveHelp()}<p class="small">If both choose the same move, the faster one hits for half. After ${ROUNDS} rounds, the one with more health wins.</p></div>${status()}`}
-const moveHelp=()=>`<div class="moves">${Object.values(MOVES).map(([l,p,b])=>`<span>${pic(p)}<b>${l}</b><span class="small">beats ${MOVES[b][0]}</span></span>`).join('')}</div>`;
+const moveHelp=()=>`<div class="moves">${Object.values(MOVES).map(([l,p,b])=>`<span>${pic(p)}<b>${l}</b><span class="small">beats ${MOVES[b][0]}</span></span>`).join('')}</div><p class="small">More Power makes every hit harder, and more Guard makes the hits you take softer.</p>`;
 function startFight(r){const no=why(S);if(no)return flash(no);const p=S.pet;p.energy--;const foe=rival(S,r);meet(S,foe.id);const me={id:p.id,name:petName(S),power:p.power,guard:p.guard,speed:p.speed};for(const f of[me,foe])Object.assign(f,{hp:100,pose:'idle',at:performance.now(),x:f===me?27:73,hurt:0,show:''});B={n:++fightN,pet:p,me,foe,round:1,busy:false,done:'',say:'',plan:planMove(foe)};B.say=hintText()}
 const hintText=()=>`${B.foe.name} ${{strike:'looks ready to strike',block:'is raising its guard',feint:'is moving around you'}[B.plan.hint]}`;
 function drawFight(){const b=B,h=$('fight');if(h?.dataset.n!==String(b.n)){$('v-arena').innerHTML=`${bar('Battle','arenaback',b.net?'Leave your friend':b.done?'Back to the ladder':'Give up')}<div class="arena" id="fight" data-n="${b.n}"><canvas width="96" height="72"></canvas>${['me','foe'].map(k=>`<div class="hp ${k}"><b>${esc(b[k].name)}</b><i><u id="hp-${k}"></u></i></div><img id="im-${k}" class="spr" data-base="spr" alt="${esc(b[k].name)}"><span class="mv" id="mv-${k}" hidden></span>`).join('')}</div><p id="fsay" class="fsay" role="status"></p><div id="fbtn"></div>`;setGy($('fight'),gnd(S.bg));land($('fight').firstElementChild.getContext('2d'),new Date().getHours(),false,S.bg)}
@@ -578,7 +579,7 @@ function drawFight(){const b=B,h=$('fight');if(h?.dataset.n!==String(b.n)){$('v-
  const f=b.done?`<div class="tools">${b.net&&N?.tick?`<button class="main" data-do="netready"${why(S)||lacks(N)?' disabled':''}>Fight again</button><button data-do="arenaback">Leave</button></div>${N.in.has(['ready',N.g,0].join())?'<p><b>Your friend wants to fight again!</b></p>':''}${why(S)?`<p class="warn">${esc(why(S))}</p>`:''}`:`<button class="main" data-do="arenaback">${b.net?'Back':'Back to the ladder'}</button></div>${b.net&&N?.msg?`<p>${esc(N.msg)}</p>`:''}`}`:`<div class="bar"><p class="small">Round ${b.round} of ${ROUNDS}</p>${b.net?'<b id="fleft" data-raw></b>':''}</div><div class="moves">${Object.entries(MOVES).map(([k,[l,p,q]])=>`<button data-do="move2" data-id="${k}"${b.busy||b.picked?' disabled':''}>${pic(p)}<b>${l}</b><span class="small">beats ${MOVES[q][0]}</span></button>`).join('')}</div>`;if($('fbtn').dataset.h!==f){$('fbtn').dataset.h=f;$('fbtn').innerHTML=f}arenaTick(performance.now())}
 const setSide=(f,pose)=>{f.pose=pose;f.at=performance.now()};
 async function playRound(k,move=B?.plan?.move,coin){const b=B;if(!b||b.busy||b.done)return;if(!move)return netPick(k);b.busy=true;const{me,foe}=b,alive=()=>B===b&&view==='arena',r=clash(me,foe,k,move,coin);me.show=k;foe.show=move;b.say=`${me.name} chose ${MOVES[k][0]}\n${foe.name} chose ${MOVES[move][0]}`;drawFight();await wait(700);if(!alive())return;
- const a=r.side==='me'?me:foe,d=a===me?foe:me,home=a.x;setSide(a,'attack');if(!calm.matches)a.x=home+(a===me?18:-18);b.say=r.tie?`Same move! ${a.name} is faster`:`${a.name} hits`;drawFight();await wait(450);if(!alive())return;d.hp=Math.max(0,d.hp-r.dmg);d.hurt=performance.now()+600;drawFight();await wait(Math.max(500,Math.min(1800,lengthOf(poseOf(a.id,'attack'))-450)));if(!alive())return;a.x=home;setSide(a,'idle');me.show=foe.show='';
+ const a=r.side==='me'?me:foe,d=a===me?foe:me,home=a.x;setSide(a,'attack');if(!calm.matches)a.x=home+(a===me?18:-18);b.say=r.tie?`Same move! ${a.name} is faster`:`${a.name} hits`;drawFight();await wait(450);if(!alive())return;d.hp=Math.max(0,d.hp-r.dmg);b.say=`${a.name} hits for ${r.dmg} damage`;d.hurt=performance.now()+600;drawFight();await wait(Math.max(500,Math.min(1800,lengthOf(poseOf(a.id,'attack'))-450)));if(!alive())return;a.x=home;setSide(a,'idle');me.show=foe.show='';
  if(!me.hp||!foe.hp||b.round>=ROUNDS)return b.net?netFinish(b):finish(b);b.round++;b.busy=false;if(b.net){b.left=PICK_S;b.say='Choose your move';drawFight();return N&&netStep(N)}b.plan=planMove(foe);b.say=hintText();drawFight()}
 function finish(b){const won=b.me.hp===b.foe.hp?b.me.speed>=b.foe.speed:b.me.hp>b.foe.hp;b.done=won?'won':'lost';setSide(won?b.foe:b.me,'defeat');setSide(won?b.me:b.foe,'happy');beep(won?'win':'lose');b.say=won?`${b.me.name} wins!`:`${b.foe.name} wins this time`;settle(b,won);b.n=++fightN;drawFight()}
 // The result counts only if the same creature is still being raised.
@@ -2807,6 +2808,7 @@ Strike
 Block
 Feint
 beats {1}
+More Power makes every hit harder, and more Guard makes the hits you take softer.
 If both choose the same move, the faster one hits for half. After {1} rounds, the one with more health wins.
 Too sick for this
 Too tired for this
@@ -2819,6 +2821,7 @@ Round {1} of {2}
 {1} chose {2}
 Same move! {1} is faster
 {1} hits
+{1} hits for {2} damage
 {1} wins!
 {1} wins this time
 Stop the marker in the green part.
@@ -3053,7 +3056,7 @@ function catchUp(){const at=S.log.length?S.log.at(-1):null,n=advance(S,Date.now(
 // That server passes on only messages in PeerJS's own shape.
 // From then on they talk directly (WebRTC), or through a TURN relay when their networks do not allow that. Only the two creatures' names, stats and pack links are sent, never pictures:
 // both games must have both monsters, by global ID. The TURN relay is ExpressTURN's free plan. It has one fixed login, and a page without a server cannot hide that.
-const NET={v:2,url:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',ice:[{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:free.expressturn.com:3478','turn:free.expressturn.com:3478?transport=tcp'],username:'000000002114020888',credential:'106mBjoINDTx9zOQLrDysyeQf9E='}]};
+const NET={v:3,url:'wss://0.peerjs.com/peerjs?key=peerjs&version=1.5.5',ice:[{urls:'stun:stun.cloudflare.com:3478'},{urls:['turn:free.expressturn.com:3478','turn:free.expressturn.com:3478?transport=tcp'],username:'000000002114020888',credential:'106mBjoINDTx9zOQLrDysyeQf9E='}]};
 // PICK_S: seconds to choose a move. HOLD_MS: how long a lost connection may take to come back. LINK_MS: how long a first connection may take.
 const PICK_S=20,HOLD_MS=3e4,LINK_MS=4e4,CODE_ABC='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 // N: the meeting with a friend. step: home, wait (made a code), seek (typed a code), lobby (connected), over (ended, with msg). B is still the battle on screen.

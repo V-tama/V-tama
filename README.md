@@ -102,6 +102,8 @@ A battle lasts up to five rounds. Each round, you and your opponent pick a move:
 | **Block** | Guard | Strike |
 | **Feint** | Speed | Block |
 
+Every hit compares the attacker's Power with the other's Guard. It does 24 damage when they are equal, about double with twice the Power and about half against twice the Guard, but always between 10 and 60. Both creatures start with 100 health.
+
 If both pick the same move, the faster creature hits for half. Before each round your opponent gives a hint about its next move, but the higher you climb, the less you can trust it. After five rounds, the one with more health wins.
 
 ### Battle a friend
