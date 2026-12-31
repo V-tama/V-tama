@@ -49,7 +49,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 2. **Look in three times a day.** A short visit is enough.
 3. **Train and battle** when it has energy.
 4. **Watch it evolve.** Its care, training, wins and bond decide the next form.
-5. **Start again.** After about nine days a clay creature retires, and you pick a new egg.
+5. **Start again.** After about nine days a clay creature retires, and you pick a new egg. To keep a form before it evolves, for example as a fusion partner, tap **Retire early** on the pet page.
 
 ### Care
 
