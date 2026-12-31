@@ -45,7 +45,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 
 ## How to play
 
-1. **Choose an egg.** It hatches by itself after about a minute.
+1. **Choose an egg.** It goes into the device on a memory card, and hatches by itself after about a minute.
 2. **Look in three times a day.** A short visit is enough.
 3. **Train and battle** when it has energy.
 4. **Watch it evolve.** Its care, training, wins and bond decide the next form.
