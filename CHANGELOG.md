@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **The information box is gone while you have no creature**, and the eggs come right under the device. It still opens for news, such as a pack update. An egg can no longer retire early. ([`251f9ef`](https://github.com/StavSaad/v-tama/commit/251f9ef))
 - **Retire early is on the pet page**, at the end of the creature's information box, and no longer in Settings. It lets you keep a form as a fusion partner before it evolves. It asks before anything happens. ([`e6502da`](https://github.com/StavSaad/v-tama/commit/e6502da))
 - **Updating a pack removes its old secret monsters:** those that are no longer in the pack go, with their pictures, so they take no space. They stay if you changed them, or if a tree, your creature, your farms or another pack needs them. ([`345c6df`](https://github.com/StavSaad/v-tama/commit/345c6df))
 - **Settings are in a new order:** Game and alerts comes first, then Look and sound, Packs, Files and backup, Diary, Advanced and About. The button that adds the game to your home screen moved from About to Game and alerts. ([`1bed865`](https://github.com/StavSaad/v-tama/commit/1bed865))
