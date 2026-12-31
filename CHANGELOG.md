@@ -12,7 +12,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
-- **Fuse is a button on the device**, where Treat was. It is dim until a fusion is possible, and the choice of partner opens right under the device. Treats are gone: playing lifts mood. Older skins keep their layout. ([`8d9ed63`](https://github.com/StavSaad/v-tama/commit/8d9ed63))
+- **Fuse is a button on the device**, and Treat is gone. The first row is now Meal, Play, Clean and Medicine, and the second starts with Fuse. It is dim until a fusion is possible, and the choice of partner opens right under the device. Playing lifts mood. Older skins get the same order, unless their buttons were moved by hand. ([`8d9ed63`](https://github.com/StavSaad/v-tama/commit/8d9ed63))
 - **Secret monsters stay hidden for good:** they are not in the album, not in its count and not on the ladder, also after you raise them. Before, a question mark stood in the album until you found them. ([`214bda1`](https://github.com/StavSaad/v-tama/commit/214bda1))
 - **The ladder takes every monster**, also those in no tree, and picks other opponents in every life. Secret ones still stay out until you find them. ([`2f8d323`](https://github.com/StavSaad/v-tama/commit/2f8d323))
 - **Friend battles count for evolution:** wins and losses change the same counters as ladder battles, but not the ladder itself. Giving up is a loss, and a win for the friend. Both players need this version. ([`33f8073`](https://github.com/StavSaad/v-tama/commit/33f8073))
