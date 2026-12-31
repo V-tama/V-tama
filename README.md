@@ -105,6 +105,8 @@ Open **Battle > Battle a friend** while both of you have the game open. One play
 
 The place your creature spends the most time in becomes a memory. Your next creatures carry the memories of your last three lives, and each one brings a gift. A life shorter than a day leaves none.
 
+The place also matters right away: some forms only come while your creature lives in a certain place.
+
 | Place | Gift |
 | --- | --- |
 | Clay yard | No bonus |
@@ -132,7 +134,7 @@ flowchart TD
     shardling & kilnback & glazewing & urnox --> check{10 or more wins and<br>3 mistakes or fewer?}
     check -->|yes| hearthwarden[Hearthwarden]
     check -->|no| ashwanderer[Ashwanderer]
-    hearthwarden -->|25 wins and a memory<br>of Ember canyon| sunforge[[Sunforge]]
+    hearthwarden -->|25 wins, living in<br>Ember canyon| sunforge[[Sunforge]]
     hearthwarden -->|25 wins and no mistakes| porcelord[[Porcelord]]
     ashwanderer -->|25 wins and bond 80| smokeherald[[Smokeherald]]
     ashwanderer -->|15 wins, with Shardling<br>and Urnox in the album| mosaic[[Mosaic King]]
@@ -192,7 +194,7 @@ Sprites can be single pictures, GIFs or sprite sheets.
 - [x] Time of day
 - [x] Certain creatures, traits or levels living on a farm
 - [x] Creatures or traits raised in your recent lives
-- [x] The memory of a place
+- [x] The place it lives in at that moment
 - [x] Fusion with a retired creature
 
 </details>

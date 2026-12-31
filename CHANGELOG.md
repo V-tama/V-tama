@@ -2,6 +2,12 @@
 
 Everything notable that changed in v-tama, newest first. The game has no version numbers: every push to `main` goes live, so changes are grouped by day (UTC). Each line links to the commit it came from.
 
+## 2026-12-31
+
+### Changed
+
+- **The place condition is about now, not the past:** an evolution that asked for the memory of a place now asks that the creature lives there at the moment it evolves. Trees and packs you already have change by themselves. Memories still bring gifts, and an egg can still ask for one. ([`e144b4c`](https://github.com/StavSaad/v-tama/commit/e144b4c))
+
 ## 2026-12-30
 
 ### Added
