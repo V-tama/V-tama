@@ -11,6 +11,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Updating a pack takes everything from the new version:** all parts are ticked, the level names too, and parts you changed yourself also suggest the new version. To keep one of yours, choose **Mine** beside it. A pack you import for the first time still suggests keeping yours. ([`51d1a5a`](https://github.com/V-tama/V-tama/commit/51d1a5a))
 - **Packs from GitHub come without their secret monsters**, and their pictures are not downloaded from unpacked packs. Those that a tree, your farms or your creature needs still come, and those you already have but nothing needs go with the next update of the pack. Turn on Developer options to get them all. ([`a6aef0e`](https://github.com/V-tama/V-tama/commit/a6aef0e))
 - **Find packs does not count secret monsters.** Packs exported from now on say how many of their monsters are secret. ([`464c644`](https://github.com/V-tama/V-tama/commit/464c644))
 - **The information box is gone while you have no creature**, and the eggs come right under the device. It still opens for news, such as a pack update. An egg can no longer retire early. ([`9144acf`](https://github.com/V-tama/V-tama/commit/9144acf))
