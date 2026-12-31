@@ -215,6 +215,8 @@ To share one evolution tree, open it on the Build page and choose **Share as a p
 
 Put your packs in any public GitHub repository and share its link. In the game, **Settings > Your packs > Import from GitHub** lists every pack behind that link.
 
+To let every player find your pack, [send its link](https://github.com/V-tama/packs/issues/new?template=add-pack.yml) to the list in [V-tama/packs](https://github.com/V-tama/packs). **Settings > Find packs** shows that list in the game. The game reads the name, icon and description of each pack from its own repository, so they are always the newest. Packs that use the characters of others have a **Fan pack** label.
+
 A repository can hold one pack or many, each in its own folder if you like, in either form:
 
 ```text
