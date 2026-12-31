@@ -12,6 +12,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Speed training waits for your creature:** the next light comes after it has reached the star and finished its happy animation. It runs on from there, and walks back when the game is over. ([`384ceda`](https://github.com/V-tama/V-tama/commit/384ceda))
 - **Power and Guard count more in battle:** a hit does 24 damage when the attacker's Power equals the other's Guard. About twice the Power doubles it, and about twice the Guard halves it. A hit does at least 10 and at most 60, and the game now shows the damage of each hit. To battle a friend, you both need this version. ([`ceb420c`](https://github.com/V-tama/V-tama/commit/ceb420c))
 - **Training takes its energy at the first try**, so you can leave before that for free. If you leave halfway, the tries that are left count as missed, and your creature still gains a little. The game waits while you are in another app. Train is dim when your creature can't train. ([`3c76c90`](https://github.com/V-tama/V-tama/commit/3c76c90))
 - **Updating a pack takes everything from the new version:** all parts are ticked, the level names too, and parts you changed yourself also suggest the new version. To keep one of yours, choose **Mine** beside it. A pack you import for the first time still suggests keeping yours. ([`51d1a5a`](https://github.com/V-tama/V-tama/commit/51d1a5a))
