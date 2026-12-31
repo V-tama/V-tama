@@ -56,6 +56,6 @@ These companies and projects have their own rules, and may keep technical record
 
 ## Changes and questions
 
-If the game starts to work differently, this page will be updated, and its [history](https://github.com/StavSaad/v-tama/commits/main/PRIVACY.md) shows every change.
+If the game starts to work differently, this page will be updated, and its [history](https://github.com/V-tama/V-tama/commits/main/PRIVACY.md) shows every change.
 
-Questions are welcome as an [issue on GitHub](https://github.com/StavSaad/v-tama/issues). Issues are public, so please leave out anything private.
+Questions are welcome as an [issue on GitHub](https://github.com/V-tama/V-tama/issues). Issues are public, so please leave out anything private.

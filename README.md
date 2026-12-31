@@ -8,7 +8,7 @@
 
 Inspired by the Digimon virtual pet and Tamagotchi.
 
-[![Play now](https://img.shields.io/badge/play-now-c94f2c?style=for-the-badge)](https://stavsaad.github.io/v-tama/)
+[![Play now](https://img.shields.io/badge/play-now-c94f2c?style=for-the-badge)](https://v-tama.github.io/V-tama/)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2f6fb5?style=for-the-badge)](LICENSE)
 ![Works offline](https://img.shields.io/badge/works-offline-3f8a3a?style=for-the-badge)
 ![No account needed](https://img.shields.io/badge/account-not_needed-7a4fb0?style=for-the-badge)
@@ -156,7 +156,7 @@ Mistakes, trainings and wins start again from zero with each new form. If more t
 
 ## Install it
 
-Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > Game and alerts > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
+Open **[v-tama.github.io/V-tama](https://v-tama.github.io/V-tama/)**, then use **Settings > Game and alerts > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
 
 | Device | By hand |
 | --- | --- |
@@ -248,7 +248,7 @@ my-packs/
 - **Updates:** the game remembers the link of every pack you import from GitHub and looks if the pack has changed there: when the game opens, when you come back to it, and every three hours while it is open. If it has, the pet page tells you, and **Settings > Your packs** has an **Update** button. Parts you have not touched take the new version, and parts you changed yourself stay, unless you choose otherwise. **Secret** monsters that are no longer in the pack are removed with their pictures, unless you changed them, or a tree, your creature, your farms or another pack needs them.
 - **Small updates:** an update of an unpacked pack downloads the texts and only the pictures that changed. The rest comes from the pictures already in the game, unless you changed them. A `.vtam` file is always downloaded whole, so unpacked is better for a large pack that changes often.
 - **Uninstall:** every pack in **Settings > Your packs** can be uninstalled, and you can undo that until you close the game. Monsters that live on your farms, or that another tree needs, stay.
-- **The classic clay family** is a pack too. It comes with the game, works offline, and gets its updates from the [`sample/packs`](https://github.com/StavSaad/v-tama/tree/sample/packs/unpacked/clay-family) branch. If you uninstall it, **Import from GitHub > Find the classic clay family** brings it back.
+- **The classic clay family** is a pack too. It comes with the game, works offline, and gets its updates from the [`sample/packs`](https://github.com/V-tama/V-tama/tree/sample/packs/unpacked/clay-family) branch. If you uninstall it, **Import from GitHub > Find the classic clay family** brings it back.
 - **Publishing an update:** put the new file or folder in the place of the old one. If its name or folder changes, the game cannot find it any more.
 - **Limits:** GitHub answers about 30 searches an hour from one network. The repository must be public.
 
@@ -279,7 +279,7 @@ A battle with a friend is the one time your game talks to another player. [PeerJ
 There is nothing to install or build. Serve the folder with any web server and open the address it prints:
 
 ```sh
-git clone https://github.com/StavSaad/v-tama.git
+git clone https://github.com/V-tama/V-tama.git
 cd v-tama
 python3 -m http.server
 ```
