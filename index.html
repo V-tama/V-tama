@@ -58,7 +58,7 @@ img[data-still],.iopic{image-rendering:auto!important}.foe{grid-template-columns
 .arena{position:relative;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:6px solid #3a1a12}.arena canvas{width:100%;height:100%;display:block;image-rendering:pixelated}.arena .spr{transition:left .25s}.hurt{animation:blink .15s steps(2) 4!important}@keyframes blink{50%{opacity:.15}}
 .hp{position:absolute;z-index:2;top:8px;width:44%;font-size:14px;line-height:1.2;color:#33180f;background:#fff4dde6;border-radius:8px;padding:4px 8px 6px}.hp.me{left:8px}.hp.foe{right:8px;text-align:end;display:block}.hp b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hp i{display:block;height:9px;background:#0004;border-radius:3px;overflow:hidden}.hp u{display:block;height:100%;background:#3f8a3a;transition:width .3s}
 .mv{position:absolute;z-index:2;top:30%;width:40px;height:40px;border-radius:50%;background:#fff4dd;color:#8f3114;display:grid;place-items:center;translate:-50% 0}#mv-me{left:27%}#mv-foe{left:73%}.fsay{min-height:3em;text-align:center;font-weight:700}.fsay span{display:block}#fbtn{display:grid;gap:8px}
-.meter{position:relative;height:44px;border-radius:10px;background:color-mix(in srgb,var(--line) 45%,var(--card));direction:ltr;overflow:hidden}.meter i{position:absolute;top:0;bottom:0}.meter .good{left:32%;width:36%;background:#ffd45e}.meter .best{left:44%;width:12%;background:#3f8a3a}.meter b{position:absolute;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--ink)}.marks{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-weight:700}.mid{text-align:center}.stop{min-height:72px;font-size:22px;touch-action:manipulation}
+.mid{text-align:center}
 .scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px}.scene{display:grid;gap:2px;padding:6px 6px 8px;text-align:start;justify-items:start;font-size:14px}.scene img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;image-rendering:pixelated}.scene span{font-weight:400;font-size:13px}
 .memo{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700}.memo img{width:36px;height:27px;border-radius:5px;image-rendering:pixelated}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.shot{width:100%;aspect-ratio:4/3;border-radius:8px;display:block;image-rendering:pixelated}.mon:disabled{opacity:.6}
 .pal{display:flex;flex-wrap:wrap;gap:4px;flex:1}.pal button{width:40px;min-height:40px;padding:0;border-radius:8px}.pal button[aria-pressed=true]{outline:3px solid var(--hot);outline-offset:1px}.colr input{width:56px}.sheetbox{overflow:auto;max-height:480px;background:repeating-conic-gradient(#d8d8d8 0 25%,#f4f4f4 0 50%) 0 0/16px 16px;border-radius:8px}.sheetbox canvas{width:100%;display:block;cursor:pointer}
@@ -76,6 +76,16 @@ button.act{height:auto}.act.off i{opacity:.4}
 #mfind{position:fixed;inset:calc(8px + var(--st)) 0 auto;width:min(544px,calc(100% - 16px));max-width:none;height:min(640px,calc(var(--vvh,100svh) - 16px - var(--st) - var(--sb)));max-height:none;margin:0 auto;padding:10px 12px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink)}#mfind[open]{display:flex;flex-direction:column;gap:8px}#mfind::backdrop{background:#0008}#mfind .seek{flex:1}#mf-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;align-content:start;gap:2px}
 .hit{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;text-align:start;border-color:transparent;background:none;color:inherit;padding:4px 8px;min-height:54px}.hit img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated}.hit span{overflow-wrap:anywhere}.hit .small{font-weight:400;max-width:120px;text-align:end}.hit[aria-current]{border-color:var(--hot)}
 button.mpick{display:flex;justify-content:space-between;width:100%;text-align:start;background:var(--card)}.mpick>span:not(.vh){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mpick .px{opacity:.7}.next .mpick{flex:1}
+/* Training on the device. Sizes are shares of the screen, which skins can make small. */
+#tr{position:absolute;inset:0;container-type:size;color:#33180f;pointer-events:none}#tr>*{position:absolute}#tr .px{width:100%;height:100%;display:block}
+.tbox{display:grid;place-items:center;align-content:center;gap:1cqw;background:#fff4dd;border:1.2cqw solid #33180f;box-shadow:0 1.2cqw 0 #0005;font-weight:700;line-height:1}#tr .tpick{top:3%;width:24%;height:39%;font-size:8cqw}#tr .tpick .px{width:14cqw;height:14cqw}
+#tr .tpips{left:3cqw;top:3cqw;display:flex;gap:1.6cqw}.tpips i{width:8.4cqw;height:8.4cqw;padding:.8cqw;border:1.2cqw solid #33180f;background:#fff4dd}.tpips .g1{background:#ffd45e}.tpips .g2{background:#3f8a3a;color:#fff4dd}.tpips .g0{color:#c23b3b}
+.tmeter{left:5%;right:5%;bottom:4%;height:9%;border:1.2cqw solid #33180f;background:#fff4dd;direction:ltr}.tmeter>*{position:absolute;top:0;bottom:0}.tmeter .good{left:32%;width:36%;background:#ffd45e}.tmeter .best{left:44%;width:12%;background:#3f8a3a}.tmeter b{top:-2.4cqw;bottom:-2.4cqw;width:2.4cqw;margin-left:-1.2cqw;background:#c23b3b;outline:.8cqw solid #fff4dd}
+#tr .tobj{width:14cqw;height:14cqw;translate:-50% 0;filter:drop-shadow(0 0 1px #fff4dd) drop-shadow(0 0 1px #fff4dd) drop-shadow(0 0 2px #fff4dd)}.tobj.foe{color:#c23b3b}.tobj.guard{color:#0b5a60}.tobj.star{color:#a84a26}#tr .tgain{left:50%;top:14%;translate:-50% 0;padding:2cqw 5cqw;display:flex;gap:2.4cqw;font-size:10cqw}#tr .tgain .px{width:11cqw;height:11cqw}
+#acts.tr .act{touch-action:none}#acts.tr .act i{opacity:1}#acts.tr .act.dim i{opacity:.35}#acts.tr .act.lit i{box-shadow:0 0 0 .9cqw #fff4dd,0 0 4cqw 1.8cqw #ffd45e}
+.demo{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(#8ed0d8 58%,#6fae45 0);height:150px;container-type:size;color:#33180f;direction:ltr}.demo>*{position:absolute}.demo>img{left:50%;bottom:36%;height:42%;translate:-50% 0;image-rendering:pixelated}.demo .tmeter{left:20%;right:20%;bottom:26%;height:7%;border-width:2px}.demo .tmeter b{width:4px;margin-left:-2px;top:-4px;bottom:-4px;outline-width:1px;left:50%}.demo .tobj{width:28px;height:28px;translate:-50% 0;top:26%}.demo .tobj .px{width:100%;height:100%}.demo .keys{left:0;right:0;bottom:0;height:20%;background:var(--shell-c);display:flex;justify-content:center;align-items:center;gap:26px}.demo .keys i{width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--bicon);display:grid;place-items:center;opacity:.4}.demo .keys .px{width:14px;height:14px}.demo .keys .on{opacity:1;box-shadow:0 0 0 2px #fff4dd,0 0 8px 3px #ffd45e}
+@media(prefers-reduced-motion:no-preference){.d-power .tmeter b{animation:dmark 3.2s linear infinite}.d-guard .foe{animation:dfoe 3.2s linear infinite}.d-guard .guard,.d-speed .star{animation:dshow 3.2s steps(1) infinite}.d-speed .on{animation:dlit 3.2s steps(1) infinite}.d-power .on,.d-guard .on{animation:dpress 3.2s infinite}}
+@keyframes dmark{0%{left:4%}30%{left:96%}48%,100%{left:50%}}@keyframes dfoe{0%{left:96%}48%,75%{left:72%;opacity:1}76%,100%{left:72%;opacity:0}}@keyframes dshow{0%{opacity:0}45%,85%{opacity:1}90%{opacity:0}}@keyframes dlit{0%{opacity:.4;box-shadow:none}45%{opacity:1}85%{opacity:.4;box-shadow:none}}@keyframes dpress{0%,44%{scale:1}48%{scale:.75}56%,100%{scale:1}}
 /* The egg window as a memory card. It slides in behind the device, so the device lies above it. */
 #v-pet.carding{position:relative}.carding>.shell{z-index:3}.carding>#eggs{visibility:hidden}.carding #msg{visibility:hidden}
 .shell::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -1.7cqw 0 #1a0f0b;clip-path:inset(0 32.5%);opacity:0;transition:opacity .2s;pointer-events:none}.carding>.shell:not(.cut)::after{opacity:.85}
@@ -97,7 +107,7 @@ button.mpick{display:flex;justify-content:space-between;width:100%;text-align:st
 @media(max-width:520px){.level{grid-template-columns:36px minmax(0,1fr) 44px}.level.head{display:none}.level .hrs{grid-column:2;grid-row:2}.level .hrs span{display:inline}.level .hrs input{width:96px}.level+.level{margin-top:6px}#v-mon .next{flex-wrap:wrap;justify-content:flex-end}#v-mon .next .mpick{flex:1 0 calc(100% - 46px);width:0}#v-mon .bar h2{font-size:21px}#v-mon .bar .slim{max-width:46%}}
 label{display:grid;gap:4px;font-size:14px;font-weight:700}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end}
 .field{position:relative;aspect-ratio:4/3;border:6px solid #3a1a12;border-radius:18px;overflow:hidden}.field canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
-.field button{position:absolute;height:26%;width:auto;aspect-ratio:1;min-height:0;padding:0;border:0;background:none;transform:translateX(-50%);transition:left 3s linear,bottom 3s linear}.field img{position:absolute;left:50%;bottom:0;height:100%;translate:-50% 0;image-rendering:pixelated;display:block;pointer-events:none}.gym{position:relative;height:130px;overflow:hidden}.gym .spr{bottom:6%}.field .zz{filter:brightness(.55)}
+.field button{position:absolute;height:26%;width:auto;aspect-ratio:1;min-height:0;padding:0;border:0;background:none;transform:translateX(-50%);transition:left 3s linear,bottom 3s linear}.field img{position:absolute;left:50%;bottom:0;height:100%;translate:-50% 0;image-rendering:pixelated;display:block;pointer-events:none}.field .zz{filter:brightness(.55)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:3px}.chips button{flex:none}[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
 .evo{border-top:2px solid var(--line);padding-top:12px;display:grid;gap:8px}
 .file{position:relative}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
@@ -127,7 +137,7 @@ img.px{object-fit:contain}.act.pic i{background:var(--im) center/100% 100% no-re
 <div id="load" role="status" data-raw><i class="spin" aria-hidden="true"></i>Loading</div>
 <main id="pane" tabindex="-1">
 <section id="v-pet"><div class="tops" id="tops"></div><div class="shell" id="shell"><h1 id="petname" data-part="name">v-tama</h1><div id="nickbox" class="row" hidden></div>
-<div id="scr" class="scr" data-part="scr"><canvas id="bg" width="96" height="72"></canvas><div id="prop" hidden></div><img id="spr" class="spr" data-base="spr" alt=""><div id="msg" role="status"></div></div>
+<div id="scr" class="scr" data-part="scr"><canvas id="bg" width="96" height="72"></canvas><div id="prop" hidden></div><img id="spr" class="spr" data-base="spr" alt=""><div id="tr" aria-hidden="true" hidden></div><div id="msg" role="status"></div></div>
 <div class="bars" id="bars" data-part="bars"></div><div class="acts" id="acts"></div></div>
 <div class="card" id="info"></div><div class="card" id="eggs"></div></section>
 <section id="v-mon" hidden></section><section id="v-farm" hidden></section><section id="v-col" hidden></section><section id="v-life" hidden></section><section id="v-arena" hidden></section><section id="v-set" hidden></section>
@@ -393,7 +403,7 @@ const stat=(k,label,v)=>`<span class="stat" title="${label}">${pic(k)}<span clas
 const stats=p=>`<div class="stats">${stat('power','Power',+p.power)}${stat('guard','Guard',+p.guard)}${stat('speed','Speed',+p.speed)}${stat('bond','Bond',+p.bond)}${p.mistakes===undefined?'':stat('miss','Care mistakes',+p.mistakes)+stat('train','Trainings',+p.trainings)+(p.wins===undefined?'':stat('battle','Wins',+p.wins))}</div>`;
 let view='pet',sel=null,note='',noteT=0,awayNote='',tickN=0,sure='',backupText='';
 const flash=t=>{note=t;noteT=Date.now()+2500};
-function go(v){if(v!=='arena'){if(B&&!B.done)settle(B,false);B=T=null;netQuit()}if(v!=='pet'){fuseOpen=false;fuseUid=''}view=v;drawNav();for(const k of['pet','mon','farm','col','set','life','arena'])$('v-'+k).hidden=k!==v;if(v!=='set')tourMsg='';drawAll();askTour()}
+function go(v){if(v!=='arena'){if(B&&!B.done)settle(B,false);B=null;netQuit()}trainQuit();if(v!=='pet'){fuseOpen=false;fuseUid=''}view=v;drawNav();for(const k of['pet','mon','farm','col','set','life','arena'])$('v-'+k).hidden=k!==v;if(v!=='set')tourMsg='';drawAll();askTour()}
 // The Build page is there only while developer options are on.
 let navDev=null;
 function drawNav(){const v=view;navDev=!!S.dev;$('nav').innerHTML=(uiOn()&&uiSkin().ui?.order||Object.keys(NAVS)).map(k=>[k,...NAVS[k]]).filter(([k])=>k!=='mon'||S.dev).map(([k,l,p])=>`<button id="n-${k}" data-go="${k}"${k===(v==='arena'?'pet':v==='life'?lifeOf==='pet'?'pet':'farm':v)?' aria-current="page"':''}>${pic(p)}${l}</button>`).join('')}
@@ -488,12 +498,12 @@ function scene(){const x=$('bg').getContext('2d');const g=gnd(S.bg),up=Math.roun
  for(let i=0;i<(S.pet?.mess||0);i++){const a=22+i*17;x.fillStyle='#4b2a1a';x.fillRect(a,64-up,7,4);x.fillRect(a+2,61-up,3,3)}}
 function drawPet(){applyUi();const p=S.pet,m=p&&mon(S,p.id);scene();$('spr').hidden=!m;const zz=asleep(S);
  const nh=m&&spot(S).i?`<button data-do="nick">${esc(petName(S))}</button>${ib('edit','Edit nickname','nick')}`:m?esc(m.name):'v-tama';if($('petname').dataset.h!==nh){$('petname').dataset.h=nh;$('petname').innerHTML=nh}if(m){$('spr').alt=m.name;petTick(performance.now())}
- const c=p&&calls(p),t=noteT>Date.now()?note:!p?eggsOf(S).length?'Choose an egg below':'No eggs yet':S.paused?'Paused':zz?'Asleep':c.sick?'Sick: needs medicine':c.food?'Hungry!':c.mood?'Unhappy!':p.mess>1?'Needs cleaning':'';$('msg').innerHTML=t?`<span>${esc(t)}</span>`:'';
- $('bars').innerHTML=barsHtml(k=>p?Math.min(100,p[k]*25):0);const sk=curSkin(),wk=JSON.stringify(sk);if(skinWas!==wk){skinWas=wk;drawActs();wear($('shell'),sk)}for(const b in EXTRAS)if($('a-'+b))$('a-'+b).hidden=!usable(b);{const f=$('a-fuse'),on=usable('fuse');f.classList.toggle('off',!on);f.setAttribute('aria-disabled',!on)}if($('a-mute')&&$('a-mute').dataset.k!==btnPic('mute')){$('a-mute').dataset.k=btnPic('mute');$('a-mute').innerHTML=actHtml('mute',btnPic('mute'),btnName('mute'))}
+ const c=p&&calls(p),t=noteT>Date.now()?note:T?'':!p?eggsOf(S).length?'Choose an egg below':'No eggs yet':S.paused?'Paused':zz?'Asleep':c.sick?'Sick: needs medicine':c.food?'Hungry!':c.mood?'Unhappy!':p.mess>1?'Needs cleaning':'';$('msg').innerHTML=t?`<span>${esc(t)}</span>`:'';
+ $('bars').innerHTML=barsHtml(k=>p?Math.min(100,p[k]*25):0);const sk=curSkin(),wk=JSON.stringify(sk);if(skinWas!==wk){skinWas=wk;drawActs();wear($('shell'),sk)}for(const b in EXTRAS)if($('a-'+b))$('a-'+b).hidden=!usable(b);{const f=$('a-fuse'),on=usable('fuse');f.classList.toggle('off',!on);f.setAttribute('aria-disabled',!on);const g=$('a-train'),no=!!why(S);g.classList.toggle('off',no);g.setAttribute('aria-disabled',no)}if(T)trainWear();if($('a-mute')&&$('a-mute').dataset.k!==btnPic('mute')){$('a-mute').dataset.k=btnPic('mute');$('a-mute').innerHTML=actHtml('mute',btnPic('mute'),btnName('mute'))}
  const tops=(inPanel('place')?ib('pic','Change place','bgnext'):'')+(inPanel('mute')?muteBtn():''),te=$('tops');if(topsWas!==tops){topsWas=tops;te.innerHTML=tops}te.hidden=!tops;{const pn=$('petname'),t=pn.firstElementChild||pn,cut=()=>t.scrollWidth>t.clientWidth+1;pn.classList.remove('long','tiny');if(cut()){pn.classList.add('long');if(cut())pn.classList.add('tiny')}}te.classList.toggle('over',sk.shape==='egg'&&!sk.cut);
  const q=m&&spot(S),st=q?.L;
  const pz=S.paused?'go':'pause';if($('a-pause').dataset.k!==pz){$('a-pause').dataset.k=pz;$('a-pause').innerHTML=actHtml('pause',pz,S.paused?'Resume':'Pause')}
- const inf=(m?fuseInfo():'')+newerCard()+newsCard()+remind()+(awayNote?`<div><h3>While you were away</h3>${awayNote.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+(m?`<div class="bar"><div class="who"><h2>${esc(m.name)}</h2>${badge(st,st.label)}</div>${inPanel('journal')?ib('book','Life journal','life','data-id="pet"'):''}${moreBtn()}</div>${moreInfo()}${stats(p)}${traitRow(m)}`:'')+(m?endBtn():'')+(S.speed>1?`<p class="small"><b>Test speed ${S.speed}x is on.</b></p>`:'');$('info').hidden=!inf;if(infoWas!==inf){infoWas=inf;$('info').innerHTML=inf}
+ const inf=T?trainInfo():(m?fuseInfo():'')+newerCard()+newsCard()+remind()+(awayNote?`<div><h3>While you were away</h3>${awayNote.split('\n').map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:'')+(m?`<div class="bar"><div class="who"><h2>${esc(m.name)}</h2>${badge(st,st.label)}</div>${inPanel('journal')?ib('book','Life journal','life','data-id="pet"'):''}${moreBtn()}</div>${moreInfo()}${stats(p)}${traitRow(m)}`:'')+(m?endBtn():'')+(S.speed>1?`<p class="small"><b>Test speed ${S.speed}x is on.</b></p>`:'');$('info').hidden=!inf;if(infoWas!==inf){infoWas=inf;$('info').innerHTML=inf}
  $('eggs').hidden=!!p;if(!p&&!$('eggs').dataset.on){$('eggs').dataset.on='1';{const all=eggsOf(S);$('eggs').innerHTML=!all.length?`<h2>No eggs yet</h2><p>Eggs come from evolution trees. Import a pack to get one.</p><div><button class="main" data-do="getpacks">${pic('search')}Find packs</button></div>`:'<h2>Choose an egg</h2><div class="grid">'+all.map(e=>{const m=mon(S,e.n.m),shared=all.some(x=>x!==e&&x.n.m===e.n.m)?`<span class="small">${esc(e.t.name)}</span>`:'';return e.ok?tile(m,`data-egg="${esc(m.id)}" data-tree="${esc(e.t.id)}"`).replace('</button>',()=>shared+'</button>'):`<button class="mon off" disabled><img ${face(m.id)} alt=""><span class="small">Needs ${esc(memText(e.n.need))}</span>${shared}</button>`}).join('')+'</div>'}}}
 const iconSvg=i=>i.img?`<img src="${esc(i.img)}" alt="">`:`<svg viewBox="0 0 16 16" aria-hidden="true">${[...Array(256)].map((_,k)=>parseInt(i.bits[k>>2],16)>>(3-k%4)&1?`<rect x="${k%16}" y="${k>>4}" width="1.02" height="1.02"/>`:'').join('')}</svg>`;
 const badge=(x,name)=>`<span class="badge" style="background:${okColor(x.color)}">${iconSvg(x.icon)}${esc(name)}</span>`;
@@ -551,10 +561,10 @@ function planMove(f){const best=f.power>=f.guard&&f.power>=f.speed?'strike':f.gu
 function clash(me,foe,a,b,coin=Math.random()<.5){const tie=a===b,side=tie?(me.speed===foe.speed?(coin?'me':'foe'):me.speed>foe.speed?'me':'foe'):MOVES[a][2]===b?'me':'foe',full=side==='me'?hitOf(me,foe):hitOf(foe,me);return{side,tie,dmg:tie?Math.round(full/2):full}}
 function endBattle(s,rank,won){const p=s.pet;if(won){p.wins++;p.won=(p.won||0)+1;p.bond=Math.min(100,p.bond+3);const first=rank>(p.rung||0);p.rung=Math.max(p.rung||0,rank);if(p.won===1)jot(s,'fight','First battle won');if(first&&rank===RUNGS)jot(s,'fight','Beat the whole ladder');else if(first&&rank%5===0)jot(s,'fight','Reached step '+rank+' of the ladder')}else{p.lost=(p.lost||0)+1;p.losses=(p.losses||0)+1;p.mood=Math.max(0,p.mood-1)}}
 function trained(s,k,gain){const p=s.pet;p.trainings++;p[k]+=gain;p.trained=(p.trained||0)+1;if([1,5,10].includes(p.trained)||p.trained%25===0)jot(s,'train',p.trained===1?'First training':p.trained+' trainings in its life')}
-// B: the battle on screen. T: the training on screen.
+// B: the battle on screen. T: the training on the device.
 let B=null,T=null,fightN=0;const wait=ms=>new Promise(r=>setTimeout(r,ms)),cap1=k=>k[0].toUpperCase()+k.slice(1);
-function openArena(mode){B=T=null;netQuit();if(mode==='train')T={step:'pick'};go('arena');pane.scrollTo(0,0)}
-function drawArena(){if(B)return drawFight();if(T)return drawTrain();if(N)return drawNet();const p=S.pet,no=why(S);if(!p)return go('pet');const top=p.rung||0,next=Math.min(RUNGS,top+1),all=ladder(S),l=[];for(let r=next;r>Math.max(0,next-4);r--)l.push(rival(S,r,all));
+function openArena(){B=null;netQuit();go('arena');pane.scrollTo(0,0)}
+function drawArena(){if(B)return drawFight();if(N)return drawNet();const p=S.pet,no=why(S);if(!p)return go('pet');const top=p.rung||0,next=Math.min(RUNGS,top+1),all=ladder(S),l=[];for(let r=next;r>Math.max(0,next-4);r--)l.push(rival(S,r,all));
  $('v-arena').innerHTML=`${bar('Battle','arenaback','Back to your pet')}<div class="card"><div class="bar"><h3>${esc(petName(S))}</h3><b class="small">${top?`Step ${top} of ${RUNGS}`:'New to the ladder'}</b></div>${stats(p)}${fought(p)?`<p class="small">Won ${p.wins} of ${fought(p)} battles in this form.</p>`:''}<p class="small">A battle costs 1 energy. Losing makes it sad, but never harms it.</p>${no?`<p class="warn">${esc(no)}</p>`:''}</div>
  <div class="card foe"><span class="nopic">${pic('battle')}</span><div><h3>Battle a friend</h3><p class="small">Online, against a friend's real creature.</p></div>${window.claude?'<a style="color:inherit" href="https://v-tama.github.io/V-tama/" target="_blank" rel="noopener">Open the game\'s site</a>':`<button data-do="net"${no?' disabled':''}>Open</button>`}</div>
  ${l.map(f=>`<div class="card foe"><img ${face(f.id)} alt=""><div><span class="small">${f.rank>top?'Next opponent':'Rematch'}, step ${f.rank}</span><h3>${esc(f.name)}</h3><div class="stats">${stat('power','Power',f.power)}${stat('guard','Guard',f.guard)}${stat('speed','Speed',f.speed)}</div></div><button class="${f.rank>top?'main':''}" data-do="fight" data-i="${f.rank}"${no?' disabled':''}>Fight</button></div>`).join('')}
@@ -573,13 +583,66 @@ async function playRound(k,move=B?.plan?.move,coin){const b=B;if(!b||b.busy||b.d
 function finish(b){const won=b.me.hp===b.foe.hp?b.me.speed>=b.foe.speed:b.me.hp>b.foe.hp;b.done=won?'won':'lost';setSide(won?b.foe:b.me,'defeat');setSide(won?b.me:b.foe,'happy');beep(won?'win':'lose');b.say=won?`${b.me.name} wins!`:`${b.foe.name} wins this time`;settle(b,won);b.n=++fightN;drawFight()}
 // The result counts only if the same creature is still being raised.
 function settle(b,won){if(b.paid)return;b.paid=true;if(b.net&&!b.done&&!won&&N)N.quit=N.g;if(S.pet===b.pet){endBattle(S,b.net?0:b.foe.rank,won);save()}}
-function arenaTick(now){if(T)return meterTick(now);if(!B||!$('fight'))return;const fl=$('fleft');if(fl){const x=B.picked||B.busy?'':B.left+' s';if(fl.textContent!==x)fl.textContent=x}for(const k of['me','foe']){const f=B[k],img=$('im-'+k),P=poseOf(f.id,f.pose);show(img,f.id,P,now-f.at,44,facing(f.id,k==='me'?1:-1),false,f.hurt>now&&!calm.matches?' hurt':'');const l=(f.pose==='defeat'?restAt(img,f.id,P,f.x,44,facing(f.id,k==='me'?1:-1)):f.x)+'%',z=f.pose==='attack'?'1':'';if(img.style.left!==l)img.style.left=l;if(img.style.zIndex!==z)img.style.zIndex=z}}
-// Training: stop the marker near the middle, three times. Each try lasts at most 5 seconds.
-function drawTrain(){const t=T,p=S.pet;if(!p)return go('pet');if(t.step==='pick'){const no=why(S);$('v-arena').innerHTML=`${bar('Training','arenaback','Back to your pet')}<div class="card"><p>Choose what to train. Then stop the marker as close to the middle as you can, three times.</p>${no?`<p class="warn">${esc(no)}</p>`:''}<div class="moves">${['power','guard','speed'].map(k=>`<button data-do="train1" data-id="${k}"${no?' disabled':''}>${pic(k)}<b>${cap1(k)}</b><span class="small">${+p[k]}</span></button>`).join('')}</div><p class="small">Training costs 1 energy.</p></div>${status()}`;return}
- $('v-arena').innerHTML=`${bar('Training','arenaback','Stop training')}<div class="card"><div class="gym"><img id="t-spr" class="spr" data-base="spr" style="visibility:hidden" alt=""></div><div class="meter" id="meter"><i class="good"></i><i class="best"></i><b id="mark"></b></div><div class="marks">${[0,1,2].map(i=>`<span>${t.hits[i]===undefined?'·':['Missed','Good','Perfect'][t.hits[i]]}</span>`).join('')}</div>${t.step==='end'?`<h3 class="mid">${cap1(t.k)} went up by ${t.gain}</h3><button class="main" data-do="arenaback">Done</button>`:'<button class="main stop" data-do="trainstop">Stop</button>'}</div>`;meterTick(performance.now())}
-const markAt=(t,now)=>{const q=(now-t.at)/(1500-300*t.hits.length)%2;return q<1?q:2-q};
-function meterTick(now){const t=T;if(!$('mark'))return;if(t.step==='run'){if(now-t.at>5000)return stopMark(1);$('mark').style.left=markAt(t,now)*100+'%'}else if(t.x!==undefined)$('mark').style.left=t.x*100+'%';const img=$('t-spr');if(img&&S.pet){const P=poseOf(S.pet.id,t.step==='end'?'happy':'train');show(img,S.pet.id,P,now-t.from,100,false)}}
-function stopMark(x){const t=T;if(t.step!=='run')return;t.x=x??markAt(t,performance.now());const d=Math.abs(t.x-.5);t.hits.push(d<.06?2:d<.18?1:0);t.at=performance.now();if(t.hits.length===3){const n=t.hits.reduce((a,b)=>a+b,0);t.gain=(n===6?3:n>=3?2:1)+(S.pet===t.pet&&feels(S)>0?1:0);t.step='end';t.from=t.at;if(S.pet===t.pet){trained(S,t.k,t.gain);save()}}drawTrain()}
+function arenaTick(now){if(!B||!$('fight'))return;const fl=$('fleft');if(fl){const x=B.picked||B.busy?'':B.left+' s';if(fl.textContent!==x)fl.textContent=x}for(const k of['me','foe']){const f=B[k],img=$('im-'+k),P=poseOf(f.id,f.pose);show(img,f.id,P,now-f.at,44,facing(f.id,k==='me'?1:-1),false,f.hurt>now&&!calm.matches?' hurt':'');const l=(f.pose==='defeat'?restAt(img,f.id,P,f.x,44,facing(f.id,k==='me'?1:-1)):f.x)+'%',z=f.pose==='attack'?'1':'';if(img.style.left!==l)img.style.left=l;if(img.style.zIndex!==z)img.style.zIndex=z}}
+// ---------- Training, on the device ----------
+// T: the training on the device. step: pick (choose what to train), ready, run (a try), show (how it went), end (what it gained). at: when the step began.
+// hits holds 0 (missed), 1 (good) or 2 (perfect) for each of the three tries. The energy is paid at the end of the first try, so leaving before that is free.
+const TRAIN={power:'Stop the marker in the green part.',guard:'Block it just before it hits.',speed:'Press the button that lights up, fast.'};
+let downOn='';
+// Works out the pay for the tries. Leaving halfway counts the tries that are left as missed.
+function trainPay(t){while(t.hits.length<3)t.hits.push(0);const n=t.hits.reduce((a,b)=>a+b,0);t.gain=(n===6?3:n>=3?2:1)+(feels(S)>0?1:0);trained(S,t.k,t.gain);save()}
+function openTrain(){noteT=0;fuseOpen=false;fuseUid='';netQuit();const now=performance.now();T={step:'pick',pet:S.pet,at:now,last:now,hits:[],x:50,dir:0,pose:'idle',pAt:now};pane.scrollTo(0,0);trainPaint();trainLoop(T)}
+// Ends it without drawing the page, for whoever is about to do that.
+function trainQuit(){const t=T;if(!t)return;T=null;if(t.paid&&!t.gain&&S.pet===t.pet){trainPay(t);flash(`${cap1(t.k)} went up by ${t.gain}`)}$('tr').hidden=true;$('tr').innerHTML='';$('acts').classList.remove('tr');skinWas=infoWas='';Object.assign(actor,{x:t.x,dir:t.dir,pose:'idle',at:performance.now(),q:[],next:performance.now()+3000})}
+function trainLeave(){tapKind='trainback';trainQuit();drawAll()}
+const trainStep=(step,now=performance.now())=>{T.step=step;T.at=now};
+// The first three of the device's buttons play and the fourth goes back. Where a skin hides some, others take their place.
+// side: they stand above each other, as on the wide shape, so left and right need a button from each side. With fewer than three buttons, the screen takes the taps.
+function trainKeys(){const L=layoutOf(curSkin()),v=['feed','play','clean','heal','fuse','battle','train','pause'].filter(b=>onDev(b)),l=v.slice(0,4),wide=i=>{const n=l.map(b=>L.b[b][i]);return Math.max(...n)-Math.min(...n)},side=wide(1)>wide(0),a=side?1:0;l.sort((p,q)=>L.b[p][a]-L.b[q][a]||L.b[p][1-a]-L.b[q][1-a]);if(l.length<3)return{keys:[],back:l[0]||'',touch:true};
+ const keys=l.slice(0,3);let ends=[keys[0],keys[2]];if(side){const x=b=>L.b[b][0],far=v.filter(b=>b!==l[3]&&Math.abs(x(b)-x(keys[0]))>20).sort((p,q)=>Math.abs(L.b[p][1]-L.b[keys[0]][1])-Math.abs(L.b[q][1]-L.b[keys[0]][1]))[0];if(far)ends=[keys[0],far].sort((p,q)=>x(p)-x(q))}
+ return{keys,ends,back:l[3]||'',side}}
+// What each button does now: {button: [icon, name, action, lit]}.
+function trainMap(){const t=T,{keys,ends,back}=trainKeys(),m={};if(keys.length){if(t.step==='pick')Object.keys(TRAIN).forEach((k,i)=>m[keys[i]]=[k,cap1(k),k]);else if(t.step!=='end'){if(t.k==='power')m[keys[0]]=['power','Stop','hit'];if(t.k==='guard'){m[ends[0]]=['left','Left',0];m[ends[1]]=['right','Right',1]}if(t.k==='speed')keys.forEach((b,i)=>m[b]=['star',`Button ${i+1}`,i,t.lit===i])}}if(back)m[back]=['back','Back','back'];return m}
+function trainWear(){const m=trainMap(),P=skinPics(curSkin()),key=JSON.stringify([T.k,m]),box=$('acts');box.classList.add('tr');for(const b of ALLB){const e=$('a-'+b);if(!e||e.dataset.t===key)continue;e.dataset.t=key;const x=m[b],dark=T.k==='speed'&&T.step!=='pick'&&x&&x[0]==='star'&&!x[3];
+  if(b!=='mute'){e.innerHTML=actHtml(b,x?x[0]:btnPic(b),x?x[1]:btnName(b));e.classList.toggle('pic',!x&&!!P['act-'+b]);e.setAttribute('aria-disabled',!x);e.classList.toggle('dim',!x||dark);e.classList.toggle('lit',!!x?.[3])}}}
+// Where the light of the speed game stands on the screen: in the same order as the buttons.
+const starAt=i=>trainKeys().side?[16,24+i*23]:[[18,50,82][i],i?12:24];
+function trainPaint(){const t=T,e=$('tr'),g=t.step==='run'||t.step==='show',at=(cls,k,x,y)=>`<div class="tobj ${cls}" style="left:${x}%;top:${y}%">${pic(k)}</div>`;let h='';
+ if(t.step==='pick')h=Object.keys(TRAIN).map((k,i)=>`<div class="tbox tpick" style="left:${10+i*28}%">${pic(k)}<span>${+S.pet[k]}</span></div>`).join('');
+ else{h=`<div class="tpips">${[0,1,2].map(i=>`<i class="g${t.hits[i]??''}">${t.hits[i]===2?pic('star'):t.hits[i]===0?pic('x'):''}</i>`).join('')}</div>`;
+  if(t.k==='power'&&t.step!=='end')h+=`<div class="tmeter"><i class="good"></i><i class="best"></i><b id="t-mark" style="left:${(t.m??0)*100}%"></b></div>`;
+  if(t.k==='guard'&&g){const hit=t.step==='show'&&t.hits.at(-1);if(t.step==='run'||hit)h+=`<div id="t-foe" class="tobj foe" style="left:${hit?t.way?80:20:t.m??-20}%;top:50%">${pic('battle')}</div>`;if(hit)h+=at('guard','guard',t.way?66:34,50)}
+  if(t.k==='speed'&&g&&t.lit!==undefined)h+=at('star','star',...starAt(t.lit));
+  if(t.step==='end')h+=`<div class="tbox tgain">${pic(t.k)}<span>+${t.gain}</span></div>`}
+ e.hidden=false;e.innerHTML=h;trainWear();drawPet()}
+function trainInfo(){const t=T,k=trainKeys(),end=t.step==='end',n=t.hits.at(-1);return`<div class="bar"><h3>${t.k?cap1(t.k):'Training'}</h3>${k.back?'':`<button data-do="trainback">Stop training</button>`}${t.step==='pick'?`<button data-do="trainhow">${pic('book')}How to play</button>`:''}</div><p role="status">${end?`${cap1(t.k)} went up by ${t.gain}`:t.step==='pick'?'Choose what to train.':t.step==='show'?['Missed','Good','Perfect'][n]:TRAIN[t.k]}</p>${t.step==='pick'?`<p class="small">Training costs 1 energy.</p>`:''}${k.touch&&!end?'<p class="small">This skin hides the buttons, so tap the screen instead.</p>':''}`}
+function trainStart(k){const no=why(S);if(no)return flash(no),drawPet();Object.assign(T,{k,hits:[],paid:false,gain:0});beep('tap');trainStep('ready');trainPaint();askTour()}
+// A new try. The marker starts at a random spot outside the good part; the other two keep the player waiting for a random moment.
+function trainTry(now){const t=T,r=Math.random();delete t.lit;Object.assign(t,{x:50,dir:0,m:undefined,wait:400+r*1000});if(t.k==='power'){do t.from=Math.random()*2;while(Math.abs(markAt(t,0)-.5)<.25);t.m=markAt(t,0)}if(t.k==='guard')t.way=Math.random()<.5?0:1;if(t.k==='speed')t.next=Math.floor(Math.random()*3);trainPose('idle',now);trainStep('run',now);trainPaint()}
+const markAt=(t,ms)=>{const q=(t.from+ms/(1500-300*t.hits.length))%2;return q<1?q:2-q},flyMs=t=>1000-150*t.hits.length,quick=t=>560-40*t.hits.length;
+function trainScore(n,now){const t=T;t.hits.push(n);if(!t.paid){t.paid=true;S.pet.energy=Math.max(0,S.pet.energy-1);save()}beep(['miss','good','perfect'][n]);if(n&&t.k==='speed'){const x=starAt(t.lit)[0];t.dir=Math.sign(x-t.x);t.to=x<30?28:x>70?72:50}trainPose(!n?'upset':t.k==='speed'&&t.to!==t.x&&!calm.matches?'walk':t.k==='guard'?'idle':'train',now);t.hurt=!n&&t.k==='guard';t.stay=Math.max(750,Math.min(1500,n&&t.k==='power'?lengthOf(poseOf(S.pet.id,'train')):0));trainStep('show',now);trainPaint()}
+// A press. early presses in the speed game start the wait again, so pressing at random does not help.
+function trainAct(a,now=performance.now()){const t=T;if(a==='back')return beep('tap'),trainLeave();if(t.step==='pick')return trainStart(a);if(t.step!=='run')return;const ms=now-t.at;
+ if(t.k==='power'){t.m=markAt(t,ms);const d=Math.abs(t.m-.5);return trainScore(d<.06?2:d<.18?1:0,now)}
+ if(ms<t.wait){if(t.k==='speed'){t.at=now;t.wait=400+Math.random()*1000;beep('no')}return}
+ if(t.k==='guard'){const f=(ms-t.wait)/flyMs(t);t.dir=a?1:-1;return trainScore(a!==t.way?0:f>=.8?2:f>=.45?1:0,now)}
+ const late=ms-t.wait;trainScore(a!==t.next?0:late<quick(t)?2:late<900?1:0,now)}
+const trainPress=b=>{const x=trainMap()[b];if(x)trainAct(x[2])};
+// Without buttons: the screen is cut in three for a choice, or in two for left and right.
+function trainTap(x){const t=T;trainAct(t.step==='pick'?Object.keys(TRAIN)[Math.min(2,Math.floor(x*3))]:t.k==='guard'?x<.5?0:1:t.k==='speed'?Math.min(2,Math.floor(x*3)):'hit')}
+function trainPose(k,now){if(T.pose!==k||k==='train'){T.pose=k;T.pAt=now}}
+// Runs at the speed of the screen while there is a training. After a break, such as another app or a tutorial, the step goes on where it was.
+function trainLoop(t){if(T!==t)return;requestAnimationFrame(()=>trainLoop(t));const now=performance.now(),dt=now-t.last;t.last=now;if(view!=='pet'||S.pet!==t.pet)return trainLeave();if(dt>300||$('mtut').open){t.at+=dt;return}trainTick(now,dt)}
+function trainTick(now,dt){const t=T,ms=now-t.at;
+ if(t.step==='ready'&&ms>700)return trainTry(now);
+ if(t.step==='run'){if(t.k==='power'){if(ms>5000)return trainScore(0,now);t.m=markAt(t,ms);$('t-mark').style.left=t.m*100+'%'}
+  if(t.k==='guard'&&ms>=t.wait){const f=(ms-t.wait)/flyMs(t);if(f>1)return trainScore(0,now);t.m=t.way?104-38*f:-4+38*f;$('t-foe').style.left=t.m+'%'}
+  if(t.k==='speed'&&ms>=t.wait){if(t.lit===undefined){t.lit=t.next;trainPaint()}if(ms-t.wait>1100)return trainScore(0,now)}}
+ if(t.step==='show'){if(t.pose==='walk'){const d=t.to-t.x;if(Math.abs(d)<1)trainPose('happy',now);else t.x+=Math.sign(d)*Math.min(Math.abs(d),dt*.06)}if(ms>t.stay){t.hurt=false;if(t.hits.length<3)return trainTry(now);t.x=50;t.dir=0;trainPay(t);beep(t.gain>2?'win':'play');trainPose('happy',now);trainStep('end',now);return trainPaint()}}
+ if(t.step==='end'&&ms>1700){if(why(S))return trainLeave();delete t.k;t.hits=[];t.paid=false;t.gain=0;trainPose('idle',now);trainStep('pick',now);trainPaint()}}
+function trainShow(now){const t=T,img=$('spr'),id=S.pet.id;show(img,id,poseOf(id,t.pose),now-t.pAt,52,t.dir&&facing(id,t.dir),false,t.hurt&&!calm.matches?' hurt':'');const l=t.x+'%';if(img.style.left!==l)img.style.left=l}
+// Presses count when the finger lands, not when it lifts. The click that follows is then ignored.
+document.addEventListener('pointerdown',e=>{downOn='';if(!T||e.button)return;const b=e.target.closest('#acts button');if(b){if(b.id==='a-mute')return;downOn=b.id;trainPress(b.id.slice(2))}else if(e.target.closest('#scr')&&trainKeys().touch){const r=$('scr').getBoundingClientRect();trainTap((e.clientX-r.left)/r.width)}});
 // ---------- Life journal and form history ----------
 // ---------- Animations ----------
 // Idle frames are in sprites[id]. Everything else is in sprites['anim:'+id]: {face, idle:{fps,loop,hold}, walk:{f,fps,loop,hold}, ...}.
@@ -637,7 +700,7 @@ function frameTick(){if(document.hidden||!S)return;frameN++;const now=performanc
 // ---------- The creature on the main screen: a short list of steps, then strolling and resting. ----------
 let actor={id:null,x:50,dir:0,pose:'idle',at:0,q:[],next:0,last:0};
 function setPose(k,now){if(actor.pose!==k){actor.pose=k;actor.at=now}}
-function petTick(now){const p=S.pet,a=actor,img=$('spr');if(!p)return;const id=p.id,egg=!spot(S).i,zz=!egg&&asleep(S);if(a.id!==id)actor=Object.assign(a,{id,x:50,dir:0,pose:'idle',at:now,q:[],next:now+3000});const dt=Math.min(120,now-a.last);a.last=now;
+function petTick(now){const p=S.pet,a=actor,img=$('spr');if(!p)return;if(T)return trainShow(now);const id=p.id,egg=!spot(S).i,zz=!egg&&asleep(S);if(a.id!==id)actor=Object.assign(a,{id,x:50,dir:0,pose:'idle',at:now,q:[],next:now+3000});const dt=Math.min(120,now-a.last);a.last=now;
  if(egg||zz){a.q=[];prop('');if(egg){a.x=50;a.dir=0;if(a.pose==='squeeze'){if(now-a.at>=Math.max(300,lengthOf(poseOf(id,'squeeze'))))setPose('idle',now),a.next=now+8000+Math.random()*14000}else{setPose('idle',now);if(ownFrames(id,'squeeze').length&&now>a.next&&!S.paused)setPose('squeeze',now)}}else setPose('sleep',now)}
  else{const s=a.q[0];if(s){if(s.x!==undefined&&!calm.matches){const d=s.x-a.x;if(Math.abs(d)<.6){a.q.shift();setPose('idle',now)}else{a.dir=Math.sign(d);setPose('walk',now);a.x+=Math.sign(d)*Math.min(Math.abs(d),dt*(s.fast?.05:.018))}}
    else if(s.pose){if(!s.on){s.on=now;a.pose=s.pose;a.at=now;s.ms=Math.min(6000,Math.max(s.least||1200,lengthOf(poseOf(id,s.pose))))}if(s.prop)prop(s.prop,s.px,s.eat?Math.min(3,Math.floor((now-s.on)/s.ms*4)):0,s.pose==='play');if(now-s.on>=s.ms){a.q.shift();prop('');setPose('idle',now);a.next=now+2500}}else a.q.shift()}
@@ -1434,7 +1497,7 @@ Object.assign(DO,{bgnext(){const l=bgShown(S.bg),b=l[(l.findIndex(b=>b.id===S.bg
  memadd(i){const n=curNode();n.need={id:'yard',count:1}},memdel(){delete curNode().need},
  clear(){sub='clear';wipe=new Set;wipeStep=0;pane.scrollTo(0,0)},wipeno(){wipeStep=0},async wipego(){if(!wipe.size)return;if(wipeStep<2){wipeStep++;return}await clearNow(wipe);flash('Memory cleared')}});
 Object.assign(CH,{abtitle(v){lookRow('file').title=line(v,60);return true},abtext(v){lookRow('file').text=line(v,300)},pktitle(v){packRow(curTree()).title=v.trim().slice(0,60)||curTree().name.slice(0,60);pk.file=null;return true},pktext(v){packRow(curTree()).text=v.trim().slice(0,300);pk.file=null},pkcover(v){packRow(curTree()).cover=v;pk.file=null;return true},pkopt(v,d,t){t.checked?pk.off.delete(d.id):pk.off.add(d.id);pk.file=null},bgname(v){bgRow().name=v.trim()||'Place';return true},bggift(v){bgRow().gift=v;return true},bgfps(v){for(const c of sprites['bg:'+bgId][2])if(c)c.fps=+v;saveSprites().catch(()=>{})},tstart(v){if(v)curTree().start=v;else delete curTree().start},wmem(v,d){const m=curNode().need;m[d.k]=d.k==='count'?+v:v;return true},wipe(v,d,t){t.checked?wipe.add(d.k):wipe.delete(d.k);wipeStep=0;return true}});
-Object.assign(DO,{arena(){openArena()},fight(i,x){startFight(i)},move2(i,k){playRound(k)},arenaback(){if(B){const b=B;if(!b.done)settle(b,false);B=null;if(b.net)netQuit();return}T=null;go('pet')},train1(i,k){const no=why(S);if(no)return flash(no);S.pet.energy--;T={step:'run',k,pet:S.pet,hits:[],at:performance.now(),from:performance.now()}},trainstop(){stopMark()}});
+Object.assign(DO,{arena(){openArena()},fight(i,x){startFight(i)},move2(i,k){playRound(k)},arenaback(){if(B){const b=B;if(!b.done)settle(b,false);B=null;if(b.net)netQuit();return}go('pet')},trainback(){trainQuit()},trainhow(){openTour('train')}});
 // ---------- Device skins ----------
 // Positions are in hundredths of the shell's width, so a layout fits any screen. Buttons are placed by their centre.
 const BUTTONS=['feed','play','clean','heal','fuse','battle','train','pause'],SHAPES={round:['Rounded',156],square:['Square',156],egg:['Egg',172],wide:['Wide',104]},PATTERNS={none:'Plain',stripes:'Stripes',dots:'Dots',checks:'Checks',picture:'My picture'},FINISH={matte:'Matte',gloss:'Glossy',clear:'See-through'},BSHAPES={round:'Round',soft:'Soft square',square:'Square'},BSTYLE={solid:'Filled',ring:'Outline'};
@@ -2758,7 +2821,31 @@ Same move! {1} is faster
 {1} hits
 {1} wins!
 {1} wins this time
-Choose what to train. Then stop the marker as close to the middle as you can, three times.
+Stop the marker in the green part.
+Block it just before it hits.
+Press the button that lights up, fast.
+Choose what to train.
+How to play
+Button {1}
+This skin hides the buttons, so tap the screen instead.
+Start
+Train Power
+Watch the marker
+It moves from side to side on the screen.
+Press the button with the sword
+Stop the marker in the green part for a perfect try. Yellow is good.
+Three tries
+The better they go, the more it gains: 1, 2 or 3.
+Train Guard
+Watch both sides
+Something flies at your pet from the left or the right.
+Press that side
+Just before it hits is perfect. Too early is a miss.
+Train Speed
+Wait for a light
+One of the buttons lights up, and a star on the screen shows which one.
+Press it fast
+The faster, the better. Too soon, and you wait again.
 Training costs 1 energy.
 Stop training
 Stop
@@ -2801,7 +2888,7 @@ Lifts mood and makes your bond stronger.
 Clears the mess. Too much mess makes your pet sick.
 Cures a sick pet.
 Make it stronger
-Raises Power, Guard or Speed. Uses energy.
+Three short games that raise Power, Guard or Speed. Uses energy.
 Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.
 Lights up when your pet can fuse with one from your farm. Tap it to choose a partner, which is then used up.
 Other buttons
@@ -2861,7 +2948,7 @@ Skip
 Back
 Next
 Done. Each one shows again when you open its page.
-The Pet, Farm, Album and Your packs pages each explain themselves the first time you open them.
+The Pet, Farm, Album and Your packs pages and the training games each explain themselves the first time you open them.
 {1} needs cleaning up
 {1} has waited too long for care
 {1} hatched
@@ -2951,8 +3038,8 @@ function insertCard(b,done){if(cardEnd)return;cardAt=performance.now();const sec
   if(cardEnd!==end)return;end();if(pane.scrollTop)pane.scrollTo({top:0,behavior:'smooth'});$('spr').animate([{opacity:0},{opacity:1}],{duration:420,easing:'steps(4)'})})().catch(end)}
 document.addEventListener('click',e=>{if(!cardEnd)return;if(!e.target.closest?.('#nav')){e.preventDefault();e.stopImmediatePropagation()}if(performance.now()-cardAt>350||e.target.closest?.('#nav'))cardEnd()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cardEnd?.()});addEventListener('popstate',()=>cardEnd?.());
-document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)return st.classList.toggle('open');const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.go){io=null;fileMsg='';sel=tsel=nsel=lsel=trsel=grsel=who=pick=colOf=mpick=null;iconKey=sure=find=sub='';ped=sheet=null;moving=false;return go(d.go)}
- if(d.act==='battle'&&S.pet||d.act==='train'&&S.pet&&!why(S)){catchUp();beep(d.act);return openArena(d.act)}if(d.act){sure='';catchUp();const said=act(S,d.act);flash(said);react(d.act,said);beep(d.act==='pause'&&S.pet?S.paused?'pause':'go':TONES[said]||'no');save();return drawPet()}if(d.egg){const{egg,tree}=d;return insertCard(b,()=>{if(S.pet||!eggsOf(S).some(e=>e.ok&&e.n.m===egg&&e.t.id===tree))return drawAll();hatch(S,tree,egg,Date.now());if(S.skins.some(k=>k.id===S.treeSkins[tree]))S.skin=S.treeSkins[tree];awayNote='';flash('Take good care of it');beep('play');save();drawPet()})}
+document.addEventListener('click',e=>{const st=e.target.closest('.stat');if(st)return st.classList.toggle('open');const b=e.target.closest('button');if(!b)return;const down=downOn;downOn='';if(down&&down===b.id)return;if(T&&b.closest('#shell')&&b.id!=='a-mute'){if(b.closest('#acts'))trainPress(b.id.slice(2));return}const d=b.dataset;if(d.go){io=null;fileMsg='';sel=tsel=nsel=lsel=trsel=grsel=who=pick=colOf=mpick=null;iconKey=sure=find=sub='';ped=sheet=null;moving=false;return go(d.go)}
+ if(d.act==='battle'&&S.pet){catchUp();beep('battle');return openArena()}if(d.act==='train'&&!why(S)){catchUp();if(why(S))return drawPet();beep('train');openTrain();return drawAll()}if(d.act){sure='';catchUp();const said=act(S,d.act);flash(said);react(d.act,said);beep(d.act==='pause'&&S.pet?S.paused?'pause':'go':TONES[said]||'no');save();return drawPet()}if(d.egg){const{egg,tree}=d;return insertCard(b,()=>{if(S.pet||!eggsOf(S).some(e=>e.ok&&e.n.m===egg&&e.t.id===tree))return drawAll();hatch(S,tree,egg,Date.now());if(S.skins.some(k=>k.id===S.treeSkins[tree]))S.skin=S.treeSkins[tree];awayNote='';flash('Take good care of it');beep('play');save();drawPet()})}
  if(d.do){if(d.do!=='mute'&&b.closest('#v-pet'))beep(b.classList.contains('off')?'no':'tap');const was=sure,o=[tab,sel,tsel,nsel,lsel,trsel].join();Promise.resolve(DO[d.do](+d.i,d.id,+d.j)).then(()=>{if(sure===was&&was)sure='';save();drawAll();if(o!==[tab,sel,tsel,nsel,lsel,trsel].join())pane.scrollTo(0,0)})}});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset,v=t.value;if(t.id==='edup')return addPics([...t.files]);if(t.id==='edsheet')return openSheet(t.files[0]);if(t.id==='bgup0'||t.id==='bgup1')return addBgPic([...t.files],+t.id.slice(-1));if(t.id==='kup')return addShellPic(t.files[0]);if(d.sp)return addSkinPic(t.files[0],d.sp);if(t.id==='up')return addSprite([...t.files]);if(t.id==='iup')return addIcon(t.files[0]);if(t.id==='imp'){return pickFile(t)}
  if(t.id==='l-day'){noteDay=v;return}if(t.id==='f-sort'){sort=v;return drawList()}if(t.id==='f-dest'){dest=v;return}if(t.id==='f-find')return;
@@ -2976,7 +3063,7 @@ const cleanCode=t=>{const m=/#b=(\w+)/.exec(t);return(m?m[1]:t).toUpperCase().re
 // A move is first sent sealed: a hash of it and a secret. It is opened only when the other sealed move is here, so nobody can look first.
 const seal=async(host,g,r,m,x)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode([host?'host':'guest',g,r,m,x].join('|'))))].map(v=>v.toString(16).padStart(2,'0')).join('');
 const redraw=()=>{if(view==='arena')drawAll()};
-function netHome(code=''){netQuit();B=T=null;N={step:'home',typed:code,msg:''};if(view!=='arena')go('arena');else drawAll();pane.scrollTo(0,0)}
+function netHome(code=''){netQuit();trainQuit();B=null;N={step:'home',typed:code,msg:''};if(view!=='arena')go('arena');else drawAll();pane.scrollTo(0,0)}
 function netStart(host,code){netQuit();N={step:host?'wait':'seek',host,code,typed:code,sid:host?'':randHex(8),token:randHex(8),beat:0,g:1,out:[],in:new Map,mine:new Map,up:false,met:false,fails:0,sigAt:0,hiAt:0,pcAt:0,tryAt:0,heard:0};N.tick=setInterval(netTick,1000,N);sigOpen(N)}
 function shut(n){clearInterval(n.tick);const w=n.ws,pc=n.pc;n.ws=n.pc=n.ch=null;n.up=false;try{w?.close()}catch{}try{pc?.close()}catch{}}
 // Leaves the friend. The short wait lets the goodbye out before the line closes.
@@ -3086,7 +3173,7 @@ function qrSvg(text){const d=enc.encode(text),S1=29;if(d.length>53)return'';let 
 // Each beep is [pitch in Hz, length in seconds, pitch it slides to]. BUZZ holds vibration lengths in milliseconds.
 // TONES: which beep goes with the answer to a care button. Any other answer is a refusal.
 const TONES={Yum:'eat','That was fun':'play','All clean':'clean','Feeling better':'heal'};
-const BEEPS={tap:[[660,.04]],no:[[220,.07],[0,.03],[196,.1]],play:[[523,.06],[659,.06],[523,.06],[784,.1]],clean:[[600,.12,1300],[0,.03],[900,.1,1500]],heal:[[523,.08],[698,.08],[880,.16]],battle:[[294,.07],[0,.03],[294,.07],[440,.18]],train:[[330,.06],[0,.03],[440,.06],[0,.03],[554,.1]],pause:[[587,.07],[392,.11]],go:[[392,.07],[587,.11]],call:[[988,.09],[0,.05],[988,.09],[0,.05],[988,.16]],eat:[[392,.06],[0,.03],[523,.07]],card:[[165,.03],[0,.03],[247,.05]],win:[[523,.09],[659,.09],[784,.09],[1047,.22]],lose:[[392,.14],[330,.14],[262,.28,196]],evolve:[[392,.1],[494,.1],[587,.1],[784,.1],[0,.05],[784,.1],[988,.3,1175]]},BUZZ={tap:[10],no:[40],play:[25],clean:[25],heal:[25],battle:[40,40,40],train:[25],pause:[20],go:[20],call:[120,80,120],eat:[25],card:[30],win:[60,50,140],lose:[220],evolve:[60,50,60,50,240]};
+const BEEPS={tap:[[660,.04]],no:[[220,.07],[0,.03],[196,.1]],play:[[523,.06],[659,.06],[523,.06],[784,.1]],clean:[[600,.12,1300],[0,.03],[900,.1,1500]],heal:[[523,.08],[698,.08],[880,.16]],battle:[[294,.07],[0,.03],[294,.07],[440,.18]],train:[[330,.06],[0,.03],[440,.06],[0,.03],[554,.1]],pause:[[587,.07],[392,.11]],go:[[392,.07],[587,.11]],call:[[988,.09],[0,.05],[988,.09],[0,.05],[988,.16]],eat:[[392,.06],[0,.03],[523,.07]],card:[[165,.03],[0,.03],[247,.05]],win:[[523,.09],[659,.09],[784,.09],[1047,.22]],lose:[[392,.14],[330,.14],[262,.28,196]],perfect:[[784,.05],[1047,.1]],good:[[587,.07]],miss:[[220,.12,165]],evolve:[[392,.1],[494,.1],[587,.1],[784,.1],[0,.05],[784,.1],[988,.3,1175]]},BUZZ={tap:[10],no:[40],play:[25],clean:[25],heal:[25],battle:[40,40,40],train:[25],pause:[20],go:[20],call:[120,80,120],eat:[25],card:[30],win:[60,50,140],lose:[220],perfect:[20,30,30],good:[20],miss:[60],evolve:[60,50,60,50,240]};
 let sound=null,heard=null;const volume=()=>S.mute?0:Math.max(0,Math.min(100,+(S.vol??50)))/100,canBuzz=()=>!!navigator.vibrate;
 addEventListener('pointerup',()=>{try{sound||=new(window.AudioContext||window.webkitAudioContext)();if(sound.state!=='running')sound.resume().catch(()=>{})}catch{}},true);
 function beep(k){if(document.hidden)return;if(S.buzz!==false)try{navigator.vibrate?.(BUZZ[k])}catch{}
@@ -3149,7 +3236,7 @@ const TOURS={
 pet:[['Raise your pet',[['paw','Choose an egg','Tap one under the device. It hatches by itself.'],['meal','Look in three times a day','Feed it, play with it and clean up. A short visit is enough.'],['go','Time never waits','It goes on while the game is closed, for up to 24 hours.']]],
 ['Watch the three bars',[['meal','Food','Falls slowly. A full bar lasts about 12 hours.'],['mood','Mood','Falls just as fast. Playing fills it.'],['energy','Energy','Comes back by itself. Training and battles use it.'],['miss','Care mistakes','An hour with no food, no mood or a sickness counts as one.']]],
 ['Care for it',[['feed','','Fills food and makes your bond stronger.'],['play','','Lifts mood and makes your bond stronger.'],['clean','','Clears the mess. Too much mess makes your pet sick.'],['heal','','Cures a sick pet.']]],
-['Make it stronger',[['train','','Raises Power, Guard or Speed. Uses energy.'],['battle','','Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.'],['fuse','','Lights up when your pet can fuse with one from your farm. Tap it to choose a partner, which is then used up.']]],
+['Make it stronger',[['train','','Three short games that raise Power, Guard or Speed. Uses energy.'],['battle','','Climb a ladder of 20 opponents. Uses energy, and losing lowers mood.'],['fuse','','Lights up when your pet can fuse with one from your farm. Tap it to choose a partner, which is then used up.']]],
 ['Other buttons',[['pause','','Stops time until you tap it again.'],['place','','Goes to the next place. Some forms only come in a certain place, and the one it stays in most leaves a memory for later eggs.'],['mute','','Turns the sound off or on.'],['journal','','The story of its life so far.']]],
 ['Growing up',[['star','It evolves by itself','Care mistakes, training, wins and bond can all change what it becomes.'],['eyeoff','It sleeps at night','The lights go out by themselves, food and mood stop falling, and energy comes back twice as fast. The youngest pets stay awake.'],['house','It never dies','At the end it retires to your farm. Good care gives it a longer life, and Retire early sends it there sooner.']]]],
 farm:[['Your farm',[['house','A home for retired pets','A pet moves here at the end of its life. Each farm holds 20.'],['paw','Tap a pet','See its forms, give it a nickname or move it to another farm.'],['star','Favourite','A pet with a star cannot be used up in a fusion.'],['book','Life journal','Read everything that happened in its life.']]],
@@ -3158,28 +3245,34 @@ col:[['Your album',[['album','Every pet you find','A monster is added when your 
 ['Find them all',[['list','Read the hints','A hint tells what a monster needs, such as good care, training or a friend on a farm.'],['tree','Try another way','Raise the same egg differently, or pick another egg.'],['gear','Too easy?','Turn the hints off in Settings.']]]],
 packs:[['Add packs',[['tree','What a pack is','New eggs, monsters and evolutions that someone made and shared on GitHub.'],['search','Find packs','Tap Find packs, choose one and tap Get. With a link, use Import from GitHub.'],['list','You choose','Nothing changes until you tap Import. Your progress always stays.']]],
 ['Keep them up to date',[['search','The game looks for you','When a pack has an update, the Pet page tells you.'],['go','Update','Takes the new version of everything, also of what you changed yourself, unless you choose otherwise.'],['trash','Uninstall','Takes the pack out again. Your album, farms and progress stay.']]]]};
+// The three training games. Each one is shown before its first try, and all of them under How to play.
+{const last=['star','Three tries','The better they go, the more it gains: 1, 2 or 3.'],keys=(n,...l)=>`<div class="keys">${l.map((k,i)=>`<i class="${i===n?'on':''}">${pic(k)}</i>`).join('')}</div>`,demo=(k,h)=>()=>`<div class="demo d-${k}" aria-hidden="true">${S.pet?`<img ${face(S.pet.id)} alt="">`:''}${h()}</div>`;
+TOURS.trpower=[['Train Power',[['eye','Watch the marker','It moves from side to side on the screen.'],['power','Press the button with the sword','Stop the marker in the green part for a perfect try. Yellow is good.'],last],demo('power',()=>'<div class="tmeter"><i class="good"></i><i class="best"></i><b></b></div>'+keys(0,'power','guard','speed'))]];
+TOURS.trguard=[['Train Guard',[['battle','Watch both sides','Something flies at your pet from the left or the right.'],['right','Press that side','Just before it hits is perfect. Too early is a miss.'],last],demo('guard',()=>`<div class="tobj foe" style="left:72%">${pic('battle')}</div><div class="tobj guard" style="left:62%">${pic('guard')}</div>`+keys(2,'left','minus','right'))]];
+TOURS.trspeed=[['Train Speed',[['star','Wait for a light','One of the buttons lights up, and a star on the screen shows which one.'],['speed','Press it fast','The faster, the better. Too soon, and you wait again.'],last],demo('speed',()=>`<div class="tobj star" style="left:50%;top:4%">${pic('star')}</div>`+keys(1,'star','star','star'))]];
+TOURS.train=[...TOURS.trpower,...TOURS.trguard,...TOURS.trspeed]}
 let tours={},tour='',tourAt=0,tourMsg='';
 const loadTours=async()=>{try{tours={...await kv('readonly',s=>s.get('tutorials'))}}catch{}},keepTours=()=>kv('readwrite',s=>s.put({...tours},'tutorials')).catch(()=>{});
 function tourIcon(k){if(!ALLB.includes(k))return`<i class="ti">${pic(k)}</i>`;const u=skinPics(curSkin())['act-'+k];return u?`<i class="ti"><img src="${u}" alt=""></i>`:`<i class="ti dev">${pic(btnPic(k))}</i>`}
 // Waits a moment, so that a page opened only in passing shows nothing. Another window that is open comes first.
-const tourPage=()=>view==='set'&&sub==='packs'&&!window.claude?'packs':view;
+const tourPage=()=>T?.step==='ready'&&view==='pet'?'tr'+T.k:view==='set'&&sub==='packs'&&!window.claude?'packs':view;
 function askTour(v=tourPage()){if(tour&&tour!==v){tour='';$('mtut').close()}if(!TOURS[v]||tours[v]||tour)return;setTimeout(()=>{if(tourPage()===v&&!tour&&!tours[v]&&!document.querySelector('dialog[open]'))openTour(v)})}
 function openTour(v){tour=v;tourAt=0;const d=$('mtut'),c=getComputedStyle($('shell'));for(const k of['--btn','--bicon','--shell-c'])d.style.setProperty(k,c.getPropertyValue(k));d.classList.toggle('ring',$('shell').classList.contains('s-ring'));
- $('mt-body').innerHTML=TOURS[v].map(([t,rows])=>`<div class="tstep"><h2 tabindex="-1">${t}</h2>${rows.map(([k,n,x])=>`<div class="trow">${tourIcon(k)}<p><b>${n||btnName(k)}</b><span>${x}</span></p></div>`).join('')}</div>`).join('');drawTour();d.showModal();drawTour()}
-function drawTour(){const l=TOURS[tour],n=l.length;[...$('mt-body').children].forEach((e,i)=>e.classList.toggle('on',i===tourAt));$('mt-body').scrollTop=0;$('mt-n').textContent=`Step ${tourAt+1} of ${n}`;$('mt-back').hidden=!tourAt;$('mt-skip').hidden=tourAt===n-1;$('mt-next').textContent=tourAt===n-1?'Done':'Next';$('mt-body').children[tourAt].firstElementChild.focus({preventScroll:true})}
+ $('mt-body').innerHTML=TOURS[v].map(([t,rows,demo])=>`<div class="tstep"><h2 tabindex="-1">${t}</h2>${demo?demo():''}${rows.map(([k,n,x])=>`<div class="trow">${tourIcon(k)}<p><b>${n||btnName(k)}</b><span>${x}</span></p></div>`).join('')}</div>`).join('');drawTour();d.showModal();drawTour()}
+function drawTour(){const l=TOURS[tour],n=l.length;[...$('mt-body').children].forEach((e,i)=>e.classList.toggle('on',i===tourAt));$('mt-body').scrollTop=0;$('mt-n').textContent=`Step ${tourAt+1} of ${n}`;$('mt-n').parentNode.hidden=n<2;$('mt-back').hidden=!tourAt;$('mt-skip').hidden=tourAt===n-1;$('mt-next').textContent=tourAt<n-1?'Next':/^tr(p|g|s)/.test(tour)?'Start':'Done';$('mt-body').children[tourAt].firstElementChild.focus({preventScroll:true})}
 $('mtut').innerHTML='<div class="bar"><span id="mt-n" class="small"></span><button id="mt-skip" class="link">Skip</button></div><div id="mt-body"></div><div class="tfoot"><button id="mt-back">Back</button><button id="mt-next" class="main">Next</button></div>';
 $('mtut').addEventListener('click',e=>{const b=e.target.closest('button')?.id;if(b==='mt-skip'||b==='mt-next'&&tourAt===TOURS[tour].length-1)$('mtut').close();else if(b){tourAt+=b==='mt-next'?1:-1;drawTour()}});
 // Skip, Done and the phone's back button all end here.
 $('mtut').addEventListener('close',()=>{if(!tour)return;tours[tour]=1;tour='';keepTours()});
 DO.tourreset=()=>{tours={};tourMsg='Done. Each one shows again when you open its page.';return keepTours()};
-const tourCard=()=>`<div class="card"><h3>Tutorials</h3><p class="small">The Pet, Farm, Album and Your packs pages each explain themselves the first time you open them.</p><div class="tools"><button data-do="tourreset">${pic('undo')}Reset tutorials</button></div>${tourMsg?`<p class="small" role="status">${tourMsg}</p>`:''}</div>`;
+const tourCard=()=>`<div class="card"><h3>Tutorials</h3><p class="small">The Pet, Farm, Album and Your packs pages and the training games each explain themselves the first time you open them.</p><div class="tools"><button data-do="tourreset">${pic('undo')}Reset tutorials</button></div>${tourMsg?`<p class="small" role="status">${tourMsg}</p>`:''}</div>`;
 // ---------- The browser's back: Android's back button, the iPhone's swipe, and the arrows in a browser ----------
 // Every page, tab and opened item is one step in the browser's history. trail holds the steps as text, trailAt is the one on screen.
 // The game's own back buttons walk the same steps, so leaving a page either way does not leave it behind as an extra step.
 // Android closes an open window by itself; for the others, the first back closes the window and the page under it stays.
 let trail=null,trailAt=0,hop=0,tapKind='',tapY=0;
 function stepNow(){const p={v:view},or=x=>x||null;
- if(view==='pet')p.fuse=fuseOpen;if(view==='arena')p.at=B?'fight':T?'train':N?'net':'';if(view==='life'){p.of=lifeOf;p.back=[...lifeBack]}if(view==='col')p.of=or(colOf);if(view==='farm'){p.farm=here()?.id;p.who=or(who);p.pick=!!pick}
+ if(view==='pet')p.fuse=fuseOpen;if(view==='pet'&&T)p.tr=true;if(view==='arena')p.at=B?'fight':N?'net':'';if(view==='life'){p.of=lifeOf;p.back=[...lifeBack]}if(view==='col')p.of=or(colOf);if(view==='farm'){p.farm=here()?.id;p.who=or(who);p.pick=!!pick}
  if(view==='set'){if(io)p.io=true;else if(sub){p.sub=sub;if(sub==='skin'){p.skin=skinId;p.tab=skTab}if(sub==='lang')p.lang=langId;if(sub==='mpack')p.mk=mk.of}}
  if(view==='mon'){p.tab=tab;if(tab==='mons'){p.sel=sel&&mon(S,sel)?sel:null;p.ped=!!ped;p.sheet=!!sheet;if(mpick&&!p.sel)p.pick=true}if(tab==='trees'){const t=curTree();p.tsel=t?tsel:null;p.nsel=t&&curNode()?nsel:null;if(t&&!p.nsel&&pk?.t===tsel)p.pk=true}if(tab==='levels')p.lsel=curSet()?lsel:null;if(tab==='traits'){p.trsel=curTrait()?trsel:null;p.grsel=curGroup()?grsel:null}if(tab==='places')p.bg=edBg()?bgId:null}return p}
 function mark1(how,i,p,y=0){try{history[how]({vt:{i,p,y}},'')}catch{trail=null;return}trailAt=i;trail[i]=JSON.stringify(p)}
@@ -3191,12 +3284,12 @@ function follow(){if(!trail||hop)return;const p=stepNow(),k=JSON.stringify(p);if
  const was=history.state?.vt;if(was)mark1('replaceState',trailAt,was.p,tapY);if(trail){trail.length=trailAt+1;mark1('pushState',trailAt+1,p)}}
 // Opens a step again. What cannot be opened again, such as a battle or the drawing page, gives the page it was opened from.
 function revisit(p){if(p.v==='mon'&&!S.dev||p.v==='arena'&&!S.pet)p={v:'pet'};
- if(ped&&!p.ped)DO.animback();if(!p.sheet)sheet=null;if(B&&!B.done)settle(B,false);B=T=null;netQuit();if(!p.io)io=null;sure=iconKey=fileMsg='';moving=false;wipeStep=0;sel=tsel=nsel=lsel=trsel=grsel=who=pick=colOf=bgId=null;sub='';
- if(p.v==='arena'&&p.at==='train')T={step:'pick'};if(p.v==='life'){lifeOf=p.of;lifeBack=[...p.back];formAt=-1;noteDay=noteSure=''}if(p.v==='col'&&p.of){colOf=p.of;openView(p.of)}
+ if(ped&&!p.ped)DO.animback();if(!p.sheet)sheet=null;if(B&&!B.done)settle(B,false);B=null;trainQuit();netQuit();if(!p.io)io=null;sure=iconKey=fileMsg='';moving=false;wipeStep=0;sel=tsel=nsel=lsel=trsel=grsel=who=pick=colOf=bgId=null;sub='';
+ if(p.v==='life'){lifeOf=p.of;lifeBack=[...p.back];formAt=-1;noteDay=noteSure=''}if(p.v==='col'&&p.of){colOf=p.of;openView(p.of)}
  if(p.v==='farm'){farm=p.farm;who=p.who;if(p.pick)pick=new Set;if(who)openView(S.retired.find(x=>x.uid===who)?.id)}
  if(p.v==='set'&&p.sub){sub=p.sub;if(p.skin){skinId=p.skin;skTab=p.tab}if(p.lang)langId=p.lang;if(p.mk)mk.of=p.mk}
  if(p.v==='mon'){tab=p.tab;sel=p.sel||null;tsel=p.tsel||null;nsel=p.nsel||null;lsel=p.lsel||null;trsel=p.trsel||null;grsel=p.grsel||null;bgId=p.bg||null;pk=p.pk?pk?.t===tsel?pk:{t:tsel,off:new Set,msg:''}:null}mpick=p.v==='mon'&&p.pick?mpick||new Set:null;
- go(p.v);if(p.v==='pet'&&p.fuse){fuseOpen=true;drawPet()}}
+ go(p.v);if(p.v==='pet'&&p.fuse){fuseOpen=true;drawPet()}if(p.v==='pet'&&p.tr&&!why(S))openTrain()}
 // With nothing focused, the scrolling keys would go to the document, which no longer scrolls.
 document.addEventListener('keydown',e=>{if(document.activeElement===document.body&&/^( |Page|Home|End|Arrow)/.test(e.key))pane.focus({preventScroll:true})},true);
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');tapKind=b?.dataset.go?'go':b?.dataset.do||'tap';tapY=pane.scrollTop},true);
