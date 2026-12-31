@@ -6,6 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
+- **Find packs:** a page in Settings with packs that people made and shared. Search it, look at a pack and get it in a few taps. Anyone can [send in a pack](https://github.com/V-tama/packs). ([`52e9f04`](https://github.com/V-tama/V-tama/commit/52e9f04))
 - **The chosen egg goes in on a memory card:** the egg window shrinks into a card, the card slides into the bottom of the device, and then the egg appears. A tap skips it, and it stays out when your device asks for less motion. ([`f143a91`](https://github.com/V-tama/V-tama/commit/f143a91))
 
 ### Changed

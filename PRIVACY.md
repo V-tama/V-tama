@@ -1,6 +1,6 @@
 # Privacy policy
 
-*Last updated: 30 December 2026*
+*Last updated: 31 December 2026*
 
 **The short version: v-tama does not collect anything about you.** There are no accounts, no ads and no tracking. Your game stays on your own device, and the maker of v-tama cannot see it.
 
@@ -23,6 +23,7 @@ Whenever you visit any website, that website can see your **IP address**: the nu
 | :--- | :--- | :--- |
 | You open the game | GitHub | Downloads the game, and checks for a newer version |
 | You open the game | Google Fonts | Downloads the lettering the game uses |
+| You open **Find packs** | GitHub | Downloads the list of packs, and the name, icon and description of each one |
 | You add a pack, or the game checks your packs for updates | GitHub | Downloads the pack. The check runs by itself when you open the game or come back to it, and every few hours while it is open |
 | You battle a friend | PeerJS, Cloudflare and ExpressTURN | Connect the two of you, as explained below |
 
