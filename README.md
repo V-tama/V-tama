@@ -156,7 +156,7 @@ Mistakes, trainings and wins start again from zero with each new form. If more t
 
 ## Install it
 
-Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > About > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
+Open **[stavsaad.github.io/v-tama](https://stavsaad.github.io/v-tama/)**, then use **Settings > Game and alerts > Add to home screen** (or **Add to desktop**). If your browser cannot do it from the page, the button shows the steps.
 
 | Device | By hand |
 | --- | --- |
