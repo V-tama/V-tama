@@ -11,6 +11,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Find packs does not count secret monsters.** Packs exported from now on say how many of their monsters are secret. ([`464c644`](https://github.com/V-tama/V-tama/commit/464c644))
 - **The information box is gone while you have no creature**, and the eggs come right under the device. It still opens for news, such as a pack update. An egg can no longer retire early. ([`9144acf`](https://github.com/V-tama/V-tama/commit/9144acf))
 - **Retire early is on the pet page**, at the end of the creature's information box, and no longer in Settings. It lets you keep a form as a fusion partner before it evolves. It asks before anything happens. ([`0d0711d`](https://github.com/V-tama/V-tama/commit/0d0711d))
 - **Updating a pack removes its old secret monsters:** those that are no longer in the pack go, with their pictures, so they take no space. They stay if you changed them, or if a tree, your creature, your farms or another pack needs them. ([`e56806a`](https://github.com/V-tama/V-tama/commit/e56806a))
