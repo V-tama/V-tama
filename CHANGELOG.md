@@ -7,6 +7,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 ### Changed
 
 - **The place condition is about now, not the past:** an evolution that asked for the memory of a place now asks that the creature lives there at the moment it evolves. Trees and packs you already have change by themselves. Memories still bring gifts, and an egg can still ask for one. ([`e144b4c`](https://github.com/StavSaad/v-tama/commit/e144b4c))
+- **The pet page no longer shows what the next egg remembers** while you have no creature. The memories still work as before. ([`5ae7650`](https://github.com/StavSaad/v-tama/commit/5ae7650))
 
 ## 2026-12-30
 
