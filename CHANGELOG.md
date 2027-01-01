@@ -2,6 +2,12 @@
 
 Everything notable that changed in v-tama, newest first. The game has no version numbers: every push to `main` goes live, so changes are grouped by day (UTC). Each line links to the commit it came from.
 
+## 2027-01-01
+
+### Changed
+
+- **Album hints no longer name fusion partners:** they say that a monster fuses with a certain friend, and several fusions that lead to it share one hint. ([`1c2fe03`](https://github.com/V-tama/V-tama/commit/1c2fe03))
+
 ## 2026-12-31
 
 ### Added
