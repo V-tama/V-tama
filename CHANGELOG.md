@@ -10,6 +10,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
+- **Full screen shows your creature's name** above the bars, and a tap on it changes the nickname. The buttons sit higher, and training cards no longer touch the message. ([#12](https://github.com/V-tama/V-tama/pull/12))
 - **More room around the full screen view:** the buttons sit a little higher and the bars a little lower. ([#11](https://github.com/V-tama/V-tama/pull/11))
 - **Place and Mute moved to the bottom of the device**, into a small row with the new full screen button, on every skin. Names have more room now. You can still move them in the skin editor. ([#10](https://github.com/V-tama/V-tama/pull/10))
 - **Album hints no longer name fusion partners:** they say that a monster fuses with a certain friend, and several fusions that lead to it share one hint. ([`1c2fe03`](https://github.com/V-tama/V-tama/commit/1c2fe03))
