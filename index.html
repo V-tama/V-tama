@@ -653,7 +653,7 @@ document.addEventListener('pointerdown',e=>{downOn='';if(!T||e.button)return;con
 // ---------- Animations ----------
 // Idle frames are in sprites[id]. Everything else is in sprites['anim:'+id]: {face, idle:{fps,loop,hold}, walk:{f,fps,loop,hold}, ...}.
 // hold says how many steps each frame stays. An animation without frames shows the idle ones, and only a single idle picture gets extra movement.
-const FPS=[4,8,12,16,24],fps=()=>FPS.includes(S?.fps)?S.fps:12;
+const FPS=[4,8,12,16,24],fps=()=>FPS.includes(S?.fps)?S.fps:16;
 const POSES={idle:'Idle',walk:'Walking',attack:'Attacking',defeat:'Defeat'},MORE={eat:'Eating',play:'Playing',train:'Training',happy:'Happy',upset:'Upset',sleep:'Sleeping',heal:'Taking medicine',squeeze:'Egg squeeze'},ALL={...POSES,...MORE},LOOPS=new Set(['idle','walk','sleep']),FRAME_CAP=64;
 const animOf=id=>sprites['anim:'+id]||{},isGif=u=>/^data:image\/gif/.test(u),ownFrames=(id,k)=>(k==='idle'?sprites[id]:animOf(id)[k]?.f)||[],calm=matchMedia('(prefers-reduced-motion:reduce)');
 function poseOf(id,k){const a=animOf(id)[k]||{},own=ownFrames(id,k);if(!own.length&&k!=='idle'){if(k==='train'&&ownFrames(id,'attack').length)return{...poseOf(id,'attack'),own:false};const i=poseOf(id,'idle');return{...i,own:false,loop:true,stand:i.stand?k:''}}
