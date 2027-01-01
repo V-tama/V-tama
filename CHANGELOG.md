@@ -10,7 +10,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Changed
 
-- **Full screen shows Power, Guard and Speed** under the bars, as symbols and numbers. ([#13](https://github.com/V-tama/V-tama/pull/13))
+- **Full screen shows your creature's stats** under the bars, as symbols and numbers: Power, Guard, Speed, Bond, care mistakes, trainings and wins. ([#13](https://github.com/V-tama/V-tama/pull/13))
 - **The full screen button stays in its place without a creature**, dim, instead of leaving a gap. ([#13](https://github.com/V-tama/V-tama/pull/13))
 - **Full screen shows your creature's name** above the bars, and a tap on it changes the nickname. The buttons sit higher, and training cards no longer touch the message. ([#12](https://github.com/V-tama/V-tama/pull/12))
 - **More room around the full screen view:** the buttons sit a little higher and the bars a little lower. ([#11](https://github.com/V-tama/V-tama/pull/11))
