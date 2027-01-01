@@ -4,8 +4,13 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ## 2027-01-01
 
+### Added
+
+- **Full screen:** a small button at the bottom of the device lets the place fill your whole screen, with the bars and buttons on top and no information box. You can move or hide the button in the skin editor. The same button, or Back, leaves it. The game remembers your choice. ([#10](https://github.com/V-tama/V-tama/pull/10))
+
 ### Changed
 
+- **Place and Mute moved to the bottom of the device**, into a small row with the new full screen button, on every skin. Names have more room now. You can still move them in the skin editor. ([#10](https://github.com/V-tama/V-tama/pull/10))
 - **Album hints no longer name fusion partners:** they say that a monster fuses with a certain friend, and several fusions that lead to it share one hint. ([`1c2fe03`](https://github.com/V-tama/V-tama/commit/1c2fe03))
 - **Animations are a little faster:** sprites without a speed of their own play at 16 frames a second instead of 12. A speed picked in Settings stays. ([`ddca321`](https://github.com/V-tama/V-tama/commit/ddca321))
 
