@@ -6,7 +6,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ### Added
 
-- **Full screen:** a button in the corner of the device's screen lets the place fill your whole screen, with the bars and buttons on top and no information box. The same button, or Back, leaves it. The game remembers your choice. ([#10](https://github.com/V-tama/V-tama/pull/10))
+- **Full screen:** a small button at the bottom of the device lets the place fill your whole screen, with the bars and buttons on top and no information box. You can move or hide the button in the skin editor. The same button, or Back, leaves it. The game remembers your choice. ([#10](https://github.com/V-tama/V-tama/pull/10))
 
 ### Changed
 
