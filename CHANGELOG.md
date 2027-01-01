@@ -7,6 +7,7 @@ Everything notable that changed in v-tama, newest first. The game has no version
 ### Changed
 
 - **Album hints no longer name fusion partners:** they say that a monster fuses with a certain friend, and several fusions that lead to it share one hint. ([`1c2fe03`](https://github.com/V-tama/V-tama/commit/1c2fe03))
+- **Animations are a little faster:** sprites without a speed of their own play at 16 frames a second instead of 12. A speed picked in Settings stays. ([`ddca321`](https://github.com/V-tama/V-tama/commit/ddca321))
 
 ## 2026-12-31
 
