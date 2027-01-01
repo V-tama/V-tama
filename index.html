@@ -840,13 +840,15 @@ async function addIcon(f){const o=iconOwner();if(!f||!o)return;try{const b=await
 function albumLevels(){const rows=new Map(),seen=new Set(),all=S.lib.trees.flatMap(t=>setOf(S,t).levels.flatMap((v,rank)=>t.nodes.filter(n=>n.level===v.id&&mon(S,n.m)).map(n=>({v,rank,m:n.m}))));const known=new Set([...S.met,...S.collected]),inTree=new Set(all.map(x=>x.m));for(const m of S.lib.monsters)if(known.has(m.id)&&!inTree.has(m.id))all.push({...(usualOf(S,m)||{v:{label:'No level',icon:{bits:'0'.repeat(64)}},rank:1e9}),m:m.id});all.sort((a,b)=>a.rank-b.rank);
  for(const{v,m}of all){if(seen.has(m)||mon(S,m).secret)continue;seen.add(m);const k=v.label.trim().toLowerCase();if(!rows.has(k))rows.set(k,{v,l:[]});rows.get(k).l.push(m)}return[...rows.values()]}
 // ---------- Album hints: always written from the conditions of the evolutions that lead to a monster, without numbers. ----------
-// One route is the list of its conditions in words. A monster you have not found is never named in a hint.
+// One route is the list of its conditions in words. A monster you have not found is never named in a hint, and a fusion partner never is.
+const FUSES='Fuses with a certain friend';
 function hintOf(w={}){const o=[],met=i=>S.collected.includes(i)&&mon(S,i)?.name,who=c=>c.by==='monster'?met(c.id):nameOf(S,c);
- if(w.fuse)o.push(who(w.fuse)?`Fuses with ${who(w.fuse)}`:'Fuses with a certain friend');if(w.mistakesMin>0)o.push('Grows from neglect');if(w.mistakesMax!==undefined)o.push(+w.mistakesMax?'Needs good care':'Needs perfect care');if(w.trainingsMin>0)o.push('Likes to train');if(w.bondMin>0)o.push('Needs a close bond');if(w.winsMin>0)o.push(w.winsMin>=20?'Loves to win':'Likes to win');if(w.rate){const r=okRate(w.rate).min;o.push(r>=80?'Hardly ever loses':r>=50?'Wins more than it loses':'Wins now and then')}if(w.time)o.push(w.time==='night'?'Changes at night':'Changes in the '+w.time);
+ if(w.fuse)o.push(FUSES);if(w.mistakesMin>0)o.push('Grows from neglect');if(w.mistakesMax!==undefined)o.push(+w.mistakesMax?'Needs good care':'Needs perfect care');if(w.trainingsMin>0)o.push('Likes to train');if(w.bondMin>0)o.push('Needs a close bond');if(w.winsMin>0)o.push(w.winsMin>=20?'Loves to win':'Likes to win');if(w.rate){const r=okRate(w.rate).min;o.push(r>=80?'Hardly ever loses':r>=50?'Wins more than it loses':'Wins now and then')}if(w.time)o.push(w.time==='night'?'Changes at night':'Changes in the '+w.time);
  if(w.memory){const m=okMem(w.memory);o.push(bgOf(m.id)?`Remembers ${bgName(m.id)}`:'Remembers a lost place')}if(w.place)o.push(bgOf(w.place)?`Lives in ${bgName(w.place)}`:'Lives in a lost place');if(w.collected?.length)o.push('Comes after certain others');
  for(const c of w.farm||[])o.push(who(c)?`Wants ${who(c)} on a farm`:'Wants a certain friend on a farm');for(const c of w.recent||[])o.push(who(c)?`Follows a life as ${who(c)}`:'Follows a certain earlier life');
  return[...new Set(o)]}
-function routesTo(id){const out=new Map();for(const t of S.lib.trees){const own=nodeOf(t,id);if(!own)continue;const l=t.nodes.filter(n=>mon(S,n.m)).flatMap(n=>n.next.filter(e=>e.to===id).map(e=>hintOf(e.when)));if(levelAt(S,t,id)===0)l.push(['Waits in an egg',...hintOf(own.need?{memory:own.need}:{})]);for(const r of l){if(!r.length)r.push('Comes with time');out.set(r.join('|'),r)}}return[...out.values()].sort((a,b)=>a.length-b.length)}
+// All fusion routes, of every tree, become one hint: what each of them asks for.
+function routesTo(id){const out=new Map();for(const t of S.lib.trees){const own=nodeOf(t,id);if(!own)continue;const l=t.nodes.filter(n=>mon(S,n.m)).flatMap(n=>n.next.filter(e=>e.to===id).map(e=>hintOf(e.when)));if(levelAt(S,t,id)===0)l.push(['Waits in an egg',...hintOf(own.need?{memory:own.need}:{})]);for(const r of l){if(!r.length)r.push('Comes with time');out.set(r.join('|'),r)}}const all=[...out.values()],f=all.filter(r=>r[0]===FUSES);return[...all.filter(r=>r[0]!==FUSES),...(f.length?[f[0].filter(x=>f.every(r=>r.includes(x)))]:[])].sort((a,b)=>a.length-b.length)}
 function hiddenTile(m){const seen=S.met.includes(m.id),top=`<div class="mon off${seen?' met':''}"><img ${face(m.id)} alt="Not found">${seen?`<span>${esc(m.name)}</span>`:''}`;if(S.hints===false)return seen?top+'</div>':tile(m,'',true);const r=routesTo(m.id);return`${top}${(r.length?r:[['No way to reach it yet']]).slice(0,2).map(x=>`<span class="hint">${x.map(y=>`<span>${esc(y)}</span>`).join('')}</span>`).join('<i class="small">or</i>')}${r.length>2?'<i class="small">or another way</i>':''}</div>`}
 // The details page of a found monster. Nothing on it can be edited.
 let colOf=null,colY=0;
@@ -1990,7 +1992,6 @@ By fusion
 Partner by
 You start it yourself with the Fuse button. The partner comes from a farm and is used up.
 fusion with {1}
-Fuses with {1}
 Fuses with a certain friend
 Fused with
 Their journals stay here.
