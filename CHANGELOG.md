@@ -4,6 +4,10 @@ Everything notable that changed in v-tama, newest first. The game has no version
 
 ## 2027-01-01
 
+### Added
+
+- **Full screen:** a button in the corner of the device's screen lets the place fill your whole screen, with the bars and buttons on top and no information box. The same button, or Back, leaves it. The game remembers your choice. ([#10](https://github.com/V-tama/V-tama/pull/10))
+
 ### Changed
 
 - **Album hints no longer name fusion partners:** they say that a monster fuses with a certain friend, and several fusions that lead to it share one hint. ([`1c2fe03`](https://github.com/V-tama/V-tama/commit/1c2fe03))

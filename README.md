@@ -38,6 +38,7 @@ Look in about three times a day to feed, play with, clean and train your creatur
 - 🧬 **Fusion** with a retired creature, for families that use it
 - 📖 **An album and life journals:** hints for creatures you have not found, and the story of each life
 - 🌄 **Seven places** with day and night, each leaving its own memory
+- 📱 **Full screen** with one tap: only your creature, its place and the buttons
 - 🎨 **Five device skins**, or your own colours, fonts, pictures and button layout
 - 🛠️ **A full editor** for creatures, sprites, animations, levels and evolution trees
 - 🔔 **Sounds, vibration and care alerts**, all optional
